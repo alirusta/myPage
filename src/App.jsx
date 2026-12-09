@@ -1,7 +1,7 @@
-import HomePage from './pages/HomePage.jsx'
+import Page from './components/Page.jsx'
 
 function App() {
-  return <HomePage />
+  return <Page />
 }
 
 export default App
