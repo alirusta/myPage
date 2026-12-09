@@ -1,0 +1,46 @@
+import Reveal from '../components/Reveal.jsx'
+import AnimatedHeadline from '../components/AnimatedHeadline.jsx'
+import Button from '../components/Button.jsx'
+import { useHorizontal, useNav } from '../components/layoutContext.js'
+import { hero } from '../data/content.js'
+import styles from './Hero.module.css'
+
+function Hero() {
+  const { goTo } = useNav()
+  const horizontal = useHorizontal()
+
+  const jump = (id) => (event) => {
+    event.preventDefault()
+    goTo(id)
+  }
+
+  return (
+    <div className={styles.hero}>
+      <Reveal as="p" className={styles.eyebrow}>
+        {hero.eyebrow}
+      </Reveal>
+      <Reveal as="h1" delay={1} depth={1.3}>
+        {hero.name}
+      </Reveal>
+      <Reveal delay={2} depth={1.6}>
+        <AnimatedHeadline text={hero.tagline} className={styles.tagline} />
+      </Reveal>
+      <Reveal as="p" delay={3} depth={1.9} className={styles.text}>
+        {hero.text}
+      </Reveal>
+      <Reveal delay={4} depth={2.2} className={styles.actions}>
+        <Button href="#portfolio" onClick={jump('portfolio')}>
+          {hero.primaryCta}
+        </Button>
+        <Button href="#kontakt" variant="ghost" onClick={jump('kontakt')}>
+          {hero.secondaryCta}
+        </Button>
+      </Reveal>
+      <p className={styles.hint} aria-hidden="true">
+        {hero.scrollHint} {horizontal ? '→' : '↓'}
+      </p>
+    </div>
+  )
+}
+
+export default Hero
