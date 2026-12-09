@@ -26,14 +26,30 @@ npm install
 | `npm run format`       | Formatiert alle Dateien mit Prettier                     |
 | `npm run format:check` | Prüft die Formatierung, ohne Dateien zu ändern           |
 
-## Projektstruktur
+## Inhalte ändern
+
+Alle Texte, Skills, Stationen, Projekte und die Kontaktdaten (E-Mail, WhatsApp-Nummer) stehen in `src/data/content.js`. Nur dort anpassen.
+
+Bilder (Portrait, Projekt-Screenshots) in `public/` legen und in `content.js` mit Pfad eintragen, z. B. `image: '/ali.jpg'`.
+
+## Aufbau
+
+Einseiten-Layout mit den Sektionen Intro, Über mich, Skills, Erfahrung, Portfolio, Kontakt.
+
+- Ab 1024 px Breite im Querformat scrollt die Seite horizontal. Man scrollt ganz normal nach unten, die Sektionen fahren seitlich durch.
+- Tablet, Handy und Hochformat: normales vertikales Scrollen.
+- Mit `prefers-reduced-motion` gibt es kein Lenis und keine Animationen, die Seite scrollt normal vertikal.
 
 ```
 src/
-  components/   Wiederverwendbare UI-Komponenten
-  pages/        Seiten (z. B. HomePage)
-  App.jsx       Wurzel-Komponente der App
-  main.jsx      Einstiegspunkt, bindet React an #root
-  index.css     Globale Styles und CSS-Variablen (Light/Dark)
+  components/   Layout, Navigation, Animations-Bausteine
+  sections/     eine Datei pro Sektion, Reihenfolge in index.js
+  hooks/        Media-Query-Hooks
+  data/         content.js
+  styles/       global.css (Farben, Abstände, Schrift als CSS-Variablen)
+  App.jsx       Wurzel-Komponente
+  main.jsx      Einstiegspunkt
 public/         Statische Dateien (z. B. favicon.svg)
 ```
+
+Genutzt: [motion](https://motion.dev), [Lenis](https://lenis.darkroom.engineering), `BlurText` aus [React Bits](https://reactbits.dev) (kopiert nach `src/components/react-bits/`).
