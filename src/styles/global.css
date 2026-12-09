@@ -1,0 +1,88 @@
+:root {
+  --color-bg: #0d0f13;
+  --color-surface: #151922;
+  --color-surface-2: #1c212c;
+  --color-border: #262c3a;
+  --color-text: #a3acbb;
+  --color-heading: #f1f3f7;
+  --color-accent: #7aa2ff;
+  --color-accent-ink: #0b1020;
+
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.05rem, 0.9rem + 0.4vw, 1.25rem);
+  --fs-h2: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.6rem, 1.4rem + 4.5vw, 5.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  --radius: 14px;
+  --content-width: 1100px;
+  --nav-height: 4.5rem;
+
+  color-scheme: dark;
+  font: 400 var(--fs-base) / 1.6 var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
