@@ -44,6 +44,14 @@
 
 body {
   margin: 0;
+  background:
+    radial-gradient(
+        60rem 40rem at 10% 0%,
+        rgb(122 162 255 / 0.1),
+        transparent 70%
+      )
+      fixed,
+    var(--color-bg);
 }
 
 h1,
