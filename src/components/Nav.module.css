@@ -24,7 +24,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--color-border);
+  /* heller als --color-border, damit die Punkte auch inaktiv erkennbar sind */
+  background: #5b6577;
   transition:
     background-color 0.2s,
     transform 0.2s;
