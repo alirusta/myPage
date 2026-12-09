@@ -22,7 +22,7 @@ npm install
 | `npm run dev`          | Startet den Dev-Server (Standard: http://localhost:5173) |
 | `npm run build`        | Erstellt den Produktions-Build nach `dist/`              |
 | `npm run preview`      | Zeigt den Produktions-Build lokal an                     |
-| `npm run lint`         | Prüft den Code mit Oxlint (Linter aus dem Vite-Template) |
+| `npm run lint`         | Prüft den Code mit ESLint                                |
 | `npm run format`       | Formatiert alle Dateien mit Prettier                     |
 | `npm run format:check` | Prüft die Formatierung, ohne Dateien zu ändern           |
 
