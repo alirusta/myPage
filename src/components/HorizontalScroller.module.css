@@ -1,0 +1,20 @@
+.wrapper {
+  position: relative;
+  /* Fallback bis die Höhe per JS gesetzt ist */
+  min-height: 100dvh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  /* clip statt hidden: Fokus darf die Bühne nicht seitlich verschieben */
+  overflow: clip;
+}
+
+.track {
+  display: flex;
+  width: calc(var(--count) * 100%);
+  height: 100%;
+  will-change: transform;
+}
