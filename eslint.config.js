@@ -6,7 +6,7 @@ import prettier from 'eslint-config-prettier/flat'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'src/components/react-bits']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

@@ -1,0 +1,31 @@
+import Reveal from '../components/Reveal.jsx'
+import Picture from '../components/Picture.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
+import { about } from '../data/content.js'
+import styles from './About.module.css'
+
+function About() {
+  return (
+    <div className={styles.about}>
+      <Reveal className={styles.picture} depth={1.6}>
+        <Picture src={about.image} alt={about.imageAlt} />
+      </Reveal>
+      <div>
+        <SectionHeading eyebrow={about.eyebrow}>{about.title}</SectionHeading>
+        {about.paragraphs.map((text, i) => (
+          <Reveal
+            as="p"
+            key={text}
+            delay={i + 1}
+            depth={1.2 + i * 0.4}
+            className={styles.text}
+          >
+            {text}
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default About
