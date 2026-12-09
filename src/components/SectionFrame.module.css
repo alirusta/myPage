@@ -1,0 +1,27 @@
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-5);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--content-width);
+}
+
+.horizontal {
+  flex: 0 0 calc(100% / var(--count));
+  height: 100%;
+  padding: var(--nav-height) var(--space-7) var(--space-6);
+}
+
+.vertical.hero {
+  min-height: 100svh;
+}
+
+@media (min-width: 640px) {
+  .frame {
+    padding-inline: var(--space-7);
+  }
+}
