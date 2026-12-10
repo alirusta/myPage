@@ -166,3 +166,15 @@
     min-height: 1.1rem;
   }
 }
+
+/* Short horizontal windows (560-760 px high): a shorter message box and less
+   padding keep the form below the nav pill */
+@media (min-width: 1024px) and (orientation: landscape) and (min-height: 560px) and (max-height: 760px) {
+  .form {
+    padding: var(--space-3);
+  }
+
+  .field textarea {
+    height: 3.25rem;
+  }
+}

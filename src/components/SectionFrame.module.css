@@ -27,3 +27,11 @@
     padding-inline: var(--space-7);
   }
 }
+
+/* Short horizontal windows (560-760 px high): less room below the content, so
+   the centred content sits a bit lower and clears the nav pill at the top */
+@media (min-width: 1024px) and (orientation: landscape) and (min-height: 560px) and (max-height: 760px) {
+  .horizontal {
+    padding-bottom: var(--space-4);
+  }
+}
