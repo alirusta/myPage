@@ -2,12 +2,13 @@ import Reveal from '../components/Reveal.jsx'
 import AnimatedHeadline from '../components/AnimatedHeadline.jsx'
 import Button from '../components/Button.jsx'
 import { useHorizontal, useNav } from '../components/layoutContext.js'
-import { hero } from '../data/content.js'
+import { useContent } from '../hooks/useLanguage.js'
 import styles from './Hero.module.css'
 
 // Intro: name, tagline and the two buttons to portfolio and contact.
 
 function Hero() {
+  const { hero } = useContent()
   const { goTo } = useNav()
   const horizontal = useHorizontal()
 

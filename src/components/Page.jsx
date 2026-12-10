@@ -7,6 +7,7 @@ import {
 } from 'react'
 import HorizontalScroller from './HorizontalScroller.jsx'
 import Nav from './Nav.jsx'
+import LanguageToggle from './LanguageToggle.jsx'
 import SectionFrame from './SectionFrame.jsx'
 import SmoothScroll from './SmoothScroll.jsx'
 import { NavContext } from './layoutContext.js'
@@ -15,6 +16,7 @@ import {
   useMediaQuery,
   usePrefersReducedMotion,
 } from '../hooks/useMediaQuery.js'
+import { useContent } from '../hooks/useLanguage.js'
 import { sections } from '../sections/index.js'
 
 // Puts the page together: nav, smooth scroll and the sections,
@@ -47,6 +49,7 @@ function findCurrentSection(horizontal) {
 }
 
 function Page() {
+  const content = useContent()
   const reduced = usePrefersReducedMotion()
   // With reduced motion we stick to normal vertical scrolling
   const horizontal = useMediaQuery(HORIZONTAL_QUERY) && !reduced
@@ -209,7 +212,14 @@ function Page() {
     if (id) scrollToSection(id, { immediate: true, updateHash: false })
   }, [horizontal, reduced, scrollToSection])
 
-  const frames = sections.map(({ id, label, Component }, index) => (
+  // Labels come from the current language. The ids, order and the rest of the
+  // layout don't depend on it, so switching language doesn't move anything.
+  const items = sections.map((section) => ({
+    ...section,
+    label: content[section.key].label,
+  }))
+
+  const frames = items.map(({ id, label, Component }, index) => (
     <SectionFrame
       key={id}
       id={id}
@@ -225,11 +235,12 @@ function Page() {
     <NavContext.Provider value={{ goTo, lenisRef }}>
       <SmoothScroll lenisRef={lenisRef} />
       <Nav
-        items={sections}
+        items={items}
         active={active}
         horizontal={horizontal}
         onNavigate={goTo}
       />
+      <LanguageToggle />
       <main>
         {horizontal ? (
           <HorizontalScroller wrapperRef={wrapperRef} count={sections.length}>

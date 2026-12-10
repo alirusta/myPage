@@ -1,6 +1,6 @@
 import styles from './Picture.module.css'
 
-// Shows the image or, while none is set in content.js, a placeholder
+// Shows the image or, while none is set in the content files, a placeholder
 function Picture({ src, alt, className = '' }) {
   if (!src) {
     return (
