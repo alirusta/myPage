@@ -19,6 +19,6 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-  // Muss zuletzt stehen: schaltet ESLint-Regeln ab, die mit Prettier kollidieren
+  // Must come last: turns off ESLint rules that clash with Prettier
   prettier,
 ])
