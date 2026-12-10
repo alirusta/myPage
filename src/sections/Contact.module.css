@@ -1,7 +1,7 @@
 .contact {
   display: grid;
   gap: var(--space-6);
-  /* Platz für die Punkte-Navigation am Rand */
+  /* room for the dot navigation at the edge */
   padding-right: var(--space-3);
 }
 
@@ -38,7 +38,8 @@
   }
 }
 
-/* niedrige Querformat-Fenster: mehr Luft unter der Nav-Pille */
+/* low landscape windows (e.g. 1024x600): the nav pill would otherwise sit
+   too close to the content, so add a bit more space at the top */
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 680px) {
   .contact {
     padding-top: var(--space-7);

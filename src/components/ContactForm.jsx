@@ -7,10 +7,12 @@ import { usePrefersReducedMotion } from '../hooks/useMediaQuery.js'
 import { useHorizontal } from './layoutContext.js'
 import styles from './ContactForm.module.css'
 
+// Contact form: validates the input with zod and sends it to the backend.
+
 const { form: text } = contact
 const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
 
-// Nur laden, wenn ein Site-Key gesetzt ist
+// Only load when a site key is set
 const Turnstile = TURNSTILE_KEY
   ? lazy(() =>
       import('@marsidev/react-turnstile').then((m) => ({
@@ -21,6 +23,7 @@ const Turnstile = TURNSTILE_KEY
 const EMPTY = { name: '', email: '', subject: '', message: '' }
 const FIELD_ORDER = ['name', 'email', 'subject', 'message']
 
+// Error text below a field, fades in and out softly
 function FieldError({ id, children, reduced }) {
   return (
     <div className={styles.errorSlot}>
@@ -48,7 +51,9 @@ function ContactForm() {
   const reduced = usePrefersReducedMotion()
   const horizontal = useHorizontal()
   const formRef = useRef(null)
-  // Sperrt sofort, auch wenn React den State noch nicht neu gerendert hat
+  // Locks immediately, even if React hasn't re-rendered the state yet.
+  // disabled on the button only kicks in after the render, so a double click
+  // or pressing Enter twice would otherwise get through twice
   const sendingRef = useRef(false)
   const turnstileRef = useRef(null)
   const [turnstileToken, setTurnstileToken] = useState('')
@@ -75,7 +80,7 @@ function ContactForm() {
     const next = { ...values, [name]: value }
     setValues(next)
     if (status === 'success') setStatus('idle')
-    // Fehler, die schon angezeigt werden, live nachziehen
+    // Update errors that are already shown as the user types
     if (errors[name]) setFieldError(name, validate(next).errors[name])
   }
 
@@ -85,7 +90,9 @@ function ContactForm() {
     setFieldError(name, validate(values).errors[name])
   }
 
-  // Horizontal verschiebt der Seiten-Scroll die Spur, deshalb ohne Scrollen fokussieren
+  // preventScroll: otherwise the browser would scroll the field into view itself
+  // and, in horizontal mode, shift the track or the sticky stage.
+  // In vertical mode we center it ourselves afterwards
   const focusField = (name) => {
     const el = formRef.current?.elements[name]
     if (!el) return
@@ -133,7 +140,7 @@ function ContactForm() {
       sendingRef.current = false
     }
 
-    // Token ist nur einmal gültig
+    // The token is only valid once
     if (TURNSTILE_KEY) {
       turnstileRef.current?.reset()
       setTurnstileToken('')
@@ -144,6 +151,7 @@ function ContactForm() {
       setHoneypot('')
       setStatus('success')
     } else if (outcome.type === 'invalid') {
+      // 400 validation: show the backend's field messages directly on the fields
       setErrors(outcome.fieldErrors)
       setFormError(text.errorCheck)
       setStatus('error')
@@ -180,6 +188,8 @@ function ContactForm() {
   )
 
   return (
+    // noValidate: turns off the browser's own validation bubbles,
+    // we validate ourselves with zod
     <form
       ref={formRef}
       className={styles.form}
@@ -233,13 +243,14 @@ function ContactForm() {
             {values.message.length} / {MESSAGE_MAX}
           </span>,
         )}
+        {/* data-lenis-prevent: the wheel scrolls inside long text, not the page */}
         <textarea {...fieldProps('message')} rows={3} data-lenis-prevent />
         <FieldError id={errorId('message')} reduced={reduced}>
           {errors.message}
         </FieldError>
       </div>
 
-      {/* Honeypot: für Menschen unsichtbar, Bots füllen es aus */}
+      {/* Honeypot: invisible to people, bots fill it in */}
       <div className={styles.trap} aria-hidden="true">
         <label>
           {text.honeypotLabel}

@@ -17,11 +17,14 @@ import {
 } from '../hooks/useMediaQuery.js'
 import { sections } from '../sections/index.js'
 
+// Puts the page together: nav, smooth scroll and the sections,
+// inside the scroller (horizontal) or stacked (vertical).
+
 const clampIndex = (i) => Math.min(Math.max(i, 0), sections.length - 1)
 
-// Welche Sektion ist gerade im Bild? Horizontal wird aus der Scrollposition
-// gerechnet, weil die Spur dem Scrollen einen Frame hinterherläuft.
-// Vertikal gewinnt die Sektion, deren Anfang der Oberkante am nächsten ist.
+// Which section is on screen? Horizontal works it out from the scroll position,
+// because the track lags one frame behind the scrolling.
+// Vertical picks the section whose top is closest to the top edge.
 function findCurrentSection(horizontal) {
   if (horizontal) {
     const step = document.documentElement.clientWidth
@@ -45,18 +48,19 @@ function findCurrentSection(horizontal) {
 
 function Page() {
   const reduced = usePrefersReducedMotion()
-  // Mit reduced motion bleibt es beim normalen vertikalen Scrollen
+  // With reduced motion we stick to normal vertical scrolling
   const horizontal = useMediaQuery(HORIZONTAL_QUERY) && !reduced
   const [active, setActive] = useState(0)
   const wrapperRef = useRef(null)
   const lenisRef = useRef(null)
-  // Zuletzt sichtbare Sektion, um sie beim Moduswechsel wiederherzustellen
+  // Last visible section, to restore it when the mode switches
   const lastSectionRef = useRef(null)
+  // Refs for the resize listener, which would otherwise always see the mount-time values
   const horizontalRef = useRef(horizontal)
   const reducedRef = useRef(reduced)
-  // Beim resize gesichert, bevor der Browser die Scrollposition zurücksetzt
+  // Saved on resize before the browser resets the scroll position
   const savedBeforeResizeRef = useRef(null)
-  // Per Nav/Link angesprungene Sektion: bleibt markiert, bis der Nutzer selbst scrollt
+  // Section jumped to via nav/link: stays highlighted until the user scrolls
   const pinnedActiveRef = useRef(null)
 
   const scrollToSection = useCallback(
@@ -65,6 +69,8 @@ function Page() {
       if (index === -1) return
 
       let top
+      // Horizontal, the sections sit side by side in the track, so the target is
+      // one viewport width further down the page per section
       if (horizontal && wrapperRef.current) {
         const wrapperTop =
           wrapperRef.current.getBoundingClientRect().top + window.scrollY
@@ -76,7 +82,7 @@ function Page() {
       }
 
       if (lenisRef.current) {
-        // Lenis kennt die neue Seitenhöhe erst verzögert und würde sonst kürzen
+        // Lenis only learns the new page height with a delay and would otherwise clamp the target
         lenisRef.current.resize()
         lenisRef.current.scrollTo(top, { immediate })
       } else {
@@ -87,13 +93,15 @@ function Page() {
       }
       lastSectionRef.current = id
       pinnedActiveRef.current = index
+      // replaceState instead of location.hash: doesn't fire hashchange (no loop)
+      // and doesn't add a new entry to the browser history
       if (updateHash) window.history.replaceState(null, '', `#${id}`)
       return index
     },
     [horizontal, reduced],
   )
 
-  // Sprung per Nav, Link oder Hash: Sektion bleibt markiert, bis der Nutzer selbst scrollt
+  // Jump via nav, link or hash: section stays highlighted until the user scrolls
   const goTo = useCallback(
     (id, options) => {
       const index = scrollToSection(id, options)
@@ -113,7 +121,7 @@ function Page() {
     setActive(index)
   }, [horizontal])
 
-  // Eigenes Scrollen des Nutzers hebt die Markierung der angesprungenen Sektion auf
+  // When the user scrolls on their own, the jumped-to section stops being pinned
   useEffect(() => {
     const release = () => {
       pinnedActiveRef.current = null
@@ -156,12 +164,13 @@ function Page() {
           sections[findCurrentSection(horizontalRef.current)].id
       }
     }
+    // capture: true so saving runs before any other resize listeners
     window.addEventListener('resize', save, { capture: true })
     return () => window.removeEventListener('resize', save, { capture: true })
   }, [])
 
-  // Natives scroll statt motion useScroll: bei Sprüngen ohne Animation
-  // feuert das Scroll-Event, bevor die Spur verschoben ist.
+  // Native scroll instead of motion's useScroll: on jumps without animation
+  // the scroll event fires before the track has moved.
   useEffect(() => {
     const frame = requestAnimationFrame(updateActive)
     window.addEventListener('scroll', updateActive, { passive: true })
@@ -173,7 +182,9 @@ function Page() {
     }
   }, [updateActive])
 
-  // Hash-Wechsel in derselben Seite, z. B. /#kontakt direkt eingegeben
+  // Hash change on the same page, e.g. typing /#kontakt directly.
+  // The browser would jump to the section itself, but horizontal it sits
+  // off to the side in the track, so we take over with goTo
   useEffect(() => {
     const onHashChange = () => {
       const id = window.location.hash.slice(1)
@@ -183,7 +194,7 @@ function Page() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [goTo])
 
-  // Start: Hash aus der URL. Moduswechsel: vorherige Sektion behalten.
+  // Start: hash from the URL. Mode switch: keep the previous section.
   useLayoutEffect(() => {
     reducedRef.current = reduced
     const previousMode = horizontalRef.current
