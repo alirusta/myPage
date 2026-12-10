@@ -253,7 +253,7 @@ function Page() {
         horizontal={horizontal}
         onNavigate={goTo}
       />
-      <LanguageToggle />
+      <LanguageToggle autoHide={!horizontal} />
       <main>
         {horizontal ? (
           <HorizontalScroller wrapperRef={wrapperRef} layoutRef={layoutRef}>
