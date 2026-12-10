@@ -1,3 +1,4 @@
+import { useContent } from '../hooks/useLanguage.js'
 import styles from './Nav.module.css'
 
 // Section navigation: a pill at the top (horizontal), dots on the right (vertical).
@@ -10,6 +11,7 @@ import styles from './Nav.module.css'
  * @param {(id: string) => void} props.onNavigate goTo from Page
  */
 function Nav({ items, active, horizontal, onNavigate }) {
+  const { ui } = useContent()
   const handleClick = (event, id) => {
     // No native anchor jump: horizontal, the section sits off to the side in
     // the track, so goTo scrolls to the right spot
@@ -19,7 +21,7 @@ function Nav({ items, active, horizontal, onNavigate }) {
 
   return (
     <nav
-      aria-label="Seitennavigation"
+      aria-label={ui.navLabel}
       className={`${styles.nav} ${horizontal ? styles.bar : styles.dots}`}
     >
       <ul>

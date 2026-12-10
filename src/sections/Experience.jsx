@@ -1,10 +1,11 @@
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { experience } from '../data/content.js'
+import { useContent } from '../hooks/useLanguage.js'
 import styles from './Experience.module.css'
 
 // Experience: entries as a timeline.
 function Experience() {
+  const { experience } = useContent()
   return (
     <div>
       <SectionHeading eyebrow={experience.eyebrow}>
@@ -14,7 +15,8 @@ function Experience() {
         {experience.entries.map((entry, i) => (
           <Reveal
             as="li"
-            key={entry.period}
+            // index as key: the text changes with the language, the entry doesn't
+            key={i}
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.entry}

@@ -1,8 +1,13 @@
-// Root of the app, currently just the page itself.
+// Root of the app: language state around the page.
+import LanguageProvider from './components/LanguageProvider.jsx'
 import Page from './components/Page.jsx'
 
 function App() {
-  return <Page />
+  return (
+    <LanguageProvider>
+      <Page />
+    </LanguageProvider>
+  )
 }
 
 export default App
