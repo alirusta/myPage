@@ -11,11 +11,30 @@
   height: 100dvh;
   /* clip instead of hidden: focusing must not shift the stage sideways */
   overflow: clip;
+  /* soft edges left and right instead of per-card exit motion */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
 }
 
 .track {
+  /* offsetLeft of the sections is measured relative to the track */
+  position: relative;
   display: flex;
-  width: calc(var(--count) * 100%);
+  width: max-content;
   height: 100%;
+  /* fallback until JS sets the real stage width */
+  --stage-width: 100vw;
   will-change: transform;
 }

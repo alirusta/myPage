@@ -11,11 +11,24 @@
 }
 
 .horizontal {
-  /* one viewport width per section, --count comes from the track */
-  flex: 0 0 calc(100% / var(--count));
+  /* one stage width per section, --stage-width comes from the track */
+  flex: 0 0 var(--stage-width);
   height: 100%;
   /* room at the top for the nav pill */
   padding: var(--nav-height) var(--space-7) var(--space-6);
+}
+
+/* wide sections size themselves (e.g. the timeline), at least one stage */
+.horizontal.wide {
+  flex: 0 0 auto;
+  min-width: var(--stage-width);
+  padding: 0;
+}
+
+.horizontal.wide .inner {
+  width: auto;
+  max-width: none;
+  height: 100%;
 }
 
 .vertical.hero {
