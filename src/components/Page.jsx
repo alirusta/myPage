@@ -25,12 +25,17 @@ import { sections } from '../sections/index.js'
 const clampIndex = (i) => Math.min(Math.max(i, 0), sections.length - 1)
 
 // Which section is on screen? Horizontal works it out from the page scroll
-// position (scrollY), vertical picks the section whose top is closest to the
-// top edge.
-function findCurrentSection(horizontal) {
-  if (horizontal) {
-    const step = document.documentElement.clientWidth
-    return clampIndex(Math.round(window.scrollY / step))
+// position (scrollY) and the measured section offsets in the track: the last
+// section whose left edge has passed the middle of the stage. Vertical picks
+// the section whose top is closest to the top edge.
+function findCurrentSection(horizontal, layout) {
+  if (horizontal && layout) {
+    const scrolled = window.scrollY - layout.wrapperTop
+    let best = 0
+    layout.offsets.forEach((offset, i) => {
+      if (scrolled >= offset - layout.stageWidth / 2) best = i
+    })
+    return clampIndex(best)
   }
 
   const vh = window.innerHeight
@@ -56,6 +61,8 @@ function Page() {
   const [active, setActive] = useState(0)
   const wrapperRef = useRef(null)
   const lenisRef = useRef(null)
+  // Measured by HorizontalScroller on resize: section offsets in the track etc.
+  const layoutRef = useRef(null)
   // Last visible section, to restore it when the mode switches
   const lastSectionRef = useRef(null)
   // Refs for the resize listener, which would otherwise always see the mount-time values
@@ -72,12 +79,12 @@ function Page() {
       if (index === -1) return
 
       let top
-      // Horizontal, the sections sit side by side in the track, so the target is
-      // one viewport width further down the page per section
-      if (horizontal && wrapperRef.current) {
-        const wrapperTop =
-          wrapperRef.current.getBoundingClientRect().top + window.scrollY
-        top = wrapperTop + index * document.documentElement.clientWidth
+      // Horizontal, the sections sit side by side in the track. Scrolling 1 px
+      // moves the track 1 px, so the target is the section's offset in the
+      // track, measured from the top of the wrapper
+      const layout = layoutRef.current
+      if (horizontal && layout) {
+        top = layout.wrapperTop + Math.min(layout.offsets[index], layout.range)
       } else {
         top =
           document.getElementById(id).getBoundingClientRect().top +
@@ -115,7 +122,7 @@ function Page() {
   )
 
   const updateActive = useCallback(() => {
-    const index = findCurrentSection(horizontal)
+    const index = findCurrentSection(horizontal, layoutRef.current)
     if (pinnedActiveRef.current !== null) {
       setActive(pinnedActiveRef.current)
       return
@@ -164,7 +171,8 @@ function Page() {
       } else {
         savedBeforeResizeRef.current =
           lastSectionRef.current ??
-          sections[findCurrentSection(horizontalRef.current)].id
+          sections[findCurrentSection(horizontalRef.current, layoutRef.current)]
+            .id
       }
     }
     // capture: true so saving runs before any other resize listeners
@@ -223,13 +231,14 @@ function Page() {
     label: content[section.key].label,
   }))
 
-  const frames = items.map(({ id, label, Component }, index) => (
+  const frames = items.map(({ id, label, wide, Component }, index) => (
     <SectionFrame
       key={id}
       id={id}
       index={index}
       label={label}
       hero={index === 0}
+      wide={wide}
     >
       <Component />
     </SectionFrame>
@@ -247,7 +256,7 @@ function Page() {
       <LanguageToggle />
       <main>
         {horizontal ? (
-          <HorizontalScroller wrapperRef={wrapperRef} count={sections.length}>
+          <HorizontalScroller wrapperRef={wrapperRef} layoutRef={layoutRef}>
             {frames}
           </HorizontalScroller>
         ) : (
