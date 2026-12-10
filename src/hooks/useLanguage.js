@@ -1,11 +1,12 @@
 import { createContext, useContext } from 'react'
 import { content } from '../data/content.js'
+import { LANGUAGE_STORAGE_KEY } from '../data/meta.js'
 
 // Language state for the whole site. The provider is in LanguageProvider.jsx.
 
 export const LANGUAGES = Object.keys(content)
 export const DEFAULT_LANGUAGE = 'en'
-export const LANGUAGE_STORAGE_KEY = 'lang'
+export { LANGUAGE_STORAGE_KEY }
 
 // Only accept known languages, so a broken or old localStorage value can't
 // leave the site without content

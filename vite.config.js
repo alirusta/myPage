@@ -1,7 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { content } from './src/data/content.js'
-import { LANGUAGE_STORAGE_KEY } from './src/hooks/useLanguage.js'
+import { LANGUAGE_STORAGE_KEY, metaByLanguage } from './src/data/meta.js'
 
 // Runs in the page before anything else: if a language is saved, set
 // <html lang>, the title and the meta description right away, so the tab
@@ -10,8 +9,9 @@ import { LANGUAGE_STORAGE_KEY } from './src/hooks/useLanguage.js'
 function applySavedLanguage(key, meta) {
   try {
     const lang = window.localStorage.getItem(key)
+    // own keys only: a stored "constructor" or "__proto__" must not match
+    if (!Object.hasOwn(meta, lang)) return
     const text = meta[lang]
-    if (!text) return
     document.documentElement.lang = lang
     document.title = text.title
     document
@@ -22,17 +22,14 @@ function applySavedLanguage(key, meta) {
   }
 }
 
-// Injects applySavedLanguage with the titles from the content files
+// Injects applySavedLanguage with the titles from src/data/meta.js
 function savedLanguagePlugin() {
   return {
     name: 'saved-language',
     transformIndexHtml() {
-      const meta = Object.fromEntries(
-        Object.entries(content).map(([lang, text]) => [lang, text.meta]),
-      )
       // \u003c instead of < so no text can close the script tag early
       const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
-      const args = `${json(LANGUAGE_STORAGE_KEY)}, ${json(meta)}`
+      const args = `${json(LANGUAGE_STORAGE_KEY)}, ${json(metaByLanguage)}`
       return [
         {
           tag: 'script',
