@@ -84,9 +84,12 @@ export const experience = {
   label: 'Erfahrung',
   eyebrow: '03',
   title: 'Erfahrung',
+  // year: shown large and faint behind the entry in the timeline.
+  // text: keep it to 1-2 lines, the timeline cards cut off the rest.
   entries: [
     {
       id: 'company-a',
+      year: '2024',
       period: '2024 – heute',
       role: 'Platzhalter-Rolle',
       company: 'Firma A',
@@ -94,6 +97,7 @@ export const experience = {
     },
     {
       id: 'company-b',
+      year: '2022',
       period: '2022 – 2024',
       role: 'Platzhalter-Rolle',
       company: 'Firma B',
@@ -101,6 +105,7 @@ export const experience = {
     },
     {
       id: 'course',
+      year: '2021',
       period: '2021 – 2022',
       role: 'Weiterbildung Webentwicklung',
       company: 'Platzhalter',
