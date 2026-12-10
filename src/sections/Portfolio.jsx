@@ -16,8 +16,8 @@ function Portfolio() {
         {portfolio.projects.map((project, i) => (
           <Reveal
             as="li"
-            // index as key: the title changes with the language, the project doesn't
-            key={i}
+            // id as key: same in every language, so a language switch keeps the node
+            key={project.id}
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.card}
@@ -32,7 +32,7 @@ function Portfolio() {
             <p>{project.text}</p>
             <ul className={styles.tags}>
               {project.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
+                <li key={tag.id}>{tag.label}</li>
               ))}
             </ul>
             <a

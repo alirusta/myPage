@@ -15,8 +15,8 @@ function Experience() {
         {experience.entries.map((entry, i) => (
           <Reveal
             as="li"
-            // index as key: the text changes with the language, the entry doesn't
-            key={i}
+            // id as key: same in every language, so a language switch keeps the node
+            key={entry.id}
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.entry}
