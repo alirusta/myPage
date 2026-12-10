@@ -1,17 +1,39 @@
+.contact {
+  display: grid;
+  gap: var(--space-6);
+  /* Platz für die Punkte-Navigation am Rand */
+  padding-right: var(--space-3);
+}
+
 .text {
   max-width: 34rem;
   font-size: var(--fs-lg);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
 }
 
 .address {
   margin-top: var(--space-5);
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.or {
+  margin-right: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-8);
+    align-items: center;
+    padding-right: 0;
+  }
 }

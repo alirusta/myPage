@@ -1,5 +1,6 @@
 import Reveal from '../components/Reveal.jsx'
 import Button from '../components/Button.jsx'
+import ContactForm from '../components/ContactForm.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { contact } from '../data/content.js'
 import styles from './Contact.module.css'
@@ -10,19 +11,31 @@ function Contact() {
 
   return (
     <div className={styles.contact}>
-      <SectionHeading eyebrow={contact.eyebrow}>{contact.title}</SectionHeading>
-      <Reveal as="p" delay={1} depth={1.3} className={styles.text}>
-        {contact.text}
-      </Reveal>
-      <Reveal delay={2} depth={1.6} className={styles.actions}>
-        <Button href={mail}>{contact.emailLabel}</Button>
-        <Button href={whatsapp} variant="ghost" external>
-          {contact.whatsappLabel}
-        </Button>
-      </Reveal>
-      <Reveal as="p" delay={3} depth={1.9} className={styles.address}>
-        {contact.email}
-      </Reveal>
+      <div className={styles.intro}>
+        <SectionHeading eyebrow={contact.eyebrow}>
+          {contact.title}
+        </SectionHeading>
+        <Reveal as="p" delay={1} depth={1.3} className={styles.text}>
+          {contact.text}
+        </Reveal>
+        <Reveal as="p" delay={2} depth={1.5} className={styles.address}>
+          {contact.email}
+        </Reveal>
+      </div>
+      <div className={styles.formSide}>
+        <Reveal delay={2} depth={1.6}>
+          <ContactForm />
+        </Reveal>
+        <Reveal delay={3} depth={1.9} className={styles.actions}>
+          <span className={styles.or}>{contact.form.otherWays}</span>
+          <Button href={mail} variant="ghost">
+            {contact.emailLabel}
+          </Button>
+          <Button href={whatsapp} variant="ghost" external>
+            {contact.whatsappLabel}
+          </Button>
+        </Reveal>
+      </div>
     </div>
   )
 }

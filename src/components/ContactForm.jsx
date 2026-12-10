@@ -1,0 +1,239 @@
+import { useId, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { contact } from '../data/content.js'
+import { MESSAGE_MAX, validate } from '../lib/contactSchema.js'
+import { sendContact } from '../lib/sendContact.js'
+import { usePrefersReducedMotion } from '../hooks/useMediaQuery.js'
+import { useHorizontal } from './layoutContext.js'
+import styles from './ContactForm.module.css'
+
+const { form: text } = contact
+const EMPTY = { name: '', email: '', subject: '', message: '' }
+const FIELD_ORDER = ['name', 'email', 'subject', 'message']
+
+function FieldError({ id, children, reduced }) {
+  return (
+    <div className={styles.errorSlot}>
+      <AnimatePresence initial={false}>
+        {children && (
+          <motion.p
+            key={children}
+            id={id}
+            className={styles.error}
+            initial={reduced ? false : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            {children}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+function ContactForm() {
+  const uid = useId()
+  const reduced = usePrefersReducedMotion()
+  const horizontal = useHorizontal()
+  const formRef = useRef(null)
+  const [values, setValues] = useState(EMPTY)
+  const [honeypot, setHoneypot] = useState('')
+  const [errors, setErrors] = useState({})
+  // idle | sending | success | error | rate-limit
+  const [status, setStatus] = useState('idle')
+  const [formError, setFormError] = useState('')
+
+  const fieldId = (name) => `${uid}-${name}`
+  const errorId = (name) => `${uid}-${name}-error`
+
+  const setFieldError = (name, message) =>
+    setErrors((prev) => {
+      const next = { ...prev }
+      if (message) next[name] = message
+      else delete next[name]
+      return next
+    })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    const next = { ...values, [name]: value }
+    setValues(next)
+    if (status === 'success') setStatus('idle')
+    // Fehler, die schon angezeigt werden, live nachziehen
+    if (errors[name]) setFieldError(name, validate(next).errors[name])
+  }
+
+  const handleBlur = (event) => {
+    const { name } = event.target
+    if (!(name in EMPTY)) return
+    setFieldError(name, validate(values).errors[name])
+  }
+
+  // Horizontal verschiebt der Seiten-Scroll die Spur, deshalb ohne Scrollen fokussieren
+  const focusField = (name) => {
+    const el = formRef.current?.elements[name]
+    if (!el) return
+    el.focus({ preventScroll: true })
+    if (!horizontal) {
+      el.scrollIntoView({
+        block: 'center',
+        behavior: reduced ? 'auto' : 'smooth',
+      })
+    }
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    if (status === 'sending') return
+
+    const result = validate(values)
+    if (result.data === null) {
+      setErrors(result.errors)
+      setFormError(text.errorCheck)
+      setStatus('error')
+      focusField(FIELD_ORDER.find((name) => result.errors[name]))
+      return
+    }
+
+    setErrors({})
+    setFormError('')
+    setStatus('sending')
+
+    const outcome = await sendContact({ ...result.data, website: honeypot })
+
+    if (outcome.type === 'success') {
+      setValues(EMPTY)
+      setHoneypot('')
+      setStatus('success')
+    } else if (outcome.type === 'invalid') {
+      setErrors(outcome.fieldErrors)
+      setFormError(text.errorCheck)
+      setStatus('error')
+      focusField(FIELD_ORDER.find((name) => outcome.fieldErrors[name]))
+    } else if (outcome.type === 'rate-limit') {
+      setFormError(text.errorTooMany)
+      setStatus('rate-limit')
+    } else {
+      setFormError(text.errorGeneric)
+      setStatus('error')
+    }
+  }
+
+  const sending = status === 'sending'
+
+  const fieldProps = (name) => ({
+    id: fieldId(name),
+    name,
+    value: values[name],
+    onChange: handleChange,
+    onBlur: handleBlur,
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? errorId(name) : undefined,
+  })
+
+  const label = (name, extra) => (
+    <label htmlFor={fieldId(name)} className={styles.label}>
+      {text.fields[name].label}
+      {extra}
+    </label>
+  )
+
+  return (
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+      aria-label={text.title}
+    >
+      <div className={styles.row}>
+        <div className={styles.field}>
+          {label('name')}
+          <input
+            {...fieldProps('name')}
+            type="text"
+            autoComplete={text.fields.name.autoComplete}
+          />
+          <FieldError id={errorId('name')} reduced={reduced}>
+            {errors.name}
+          </FieldError>
+        </div>
+        <div className={styles.field}>
+          {label('email')}
+          <input
+            {...fieldProps('email')}
+            type="email"
+            inputMode="email"
+            autoComplete={text.fields.email.autoComplete}
+          />
+          <FieldError id={errorId('email')} reduced={reduced}>
+            {errors.email}
+          </FieldError>
+        </div>
+      </div>
+
+      <div className={styles.field}>
+        {label('subject')}
+        <input {...fieldProps('subject')} type="text" autoComplete="off" />
+        <FieldError id={errorId('subject')} reduced={reduced}>
+          {errors.subject}
+        </FieldError>
+      </div>
+
+      <div className={styles.field}>
+        {label(
+          'message',
+          <span
+            className={`${styles.counter} ${
+              values.message.length > MESSAGE_MAX ? styles.counterOver : ''
+            }`}
+            aria-hidden="true"
+          >
+            {values.message.length} / {MESSAGE_MAX}
+          </span>,
+        )}
+        <textarea {...fieldProps('message')} rows={3} data-lenis-prevent />
+        <FieldError id={errorId('message')} reduced={reduced}>
+          {errors.message}
+        </FieldError>
+      </div>
+
+      {/* Honeypot: für Menschen unsichtbar, Bots füllen es aus */}
+      <div className={styles.trap} aria-hidden="true">
+        <label>
+          {text.honeypotLabel}
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
+
+      <div className={styles.footer}>
+        <button type="submit" className={styles.submit} disabled={sending}>
+          {sending ? text.sending : text.submit}
+        </button>
+        <div className={styles.status}>
+          {status === 'success' && (
+            <p role="status" className={styles.success}>
+              {text.success}
+            </p>
+          )}
+          {(status === 'error' || status === 'rate-limit') && formError && (
+            <p role="alert" className={styles.formError}>
+              {formError}
+            </p>
+          )}
+        </div>
+      </div>
+    </form>
+  )
+}
+
+export default ContactForm

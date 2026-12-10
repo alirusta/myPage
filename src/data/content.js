@@ -112,4 +112,36 @@ export const contact = {
   whatsappText: 'Hallo Ali, ich habe eine Frage zu deiner Webseite.',
   emailLabel: 'E-Mail schreiben',
   whatsappLabel: 'WhatsApp',
+  form: {
+    title: 'Nachricht schreiben',
+    fields: {
+      name: { label: 'Name', autoComplete: 'name' },
+      email: { label: 'E-Mail', autoComplete: 'email' },
+      subject: { label: 'Betreff (optional)' },
+      message: { label: 'Nachricht' },
+    },
+    honeypotLabel: 'Website (bitte leer lassen)',
+    submit: 'Senden',
+    sending: 'Wird gesendet …',
+    otherWays: 'Oder direkt:',
+    success: 'Danke, deine Nachricht ist angekommen. Ich melde mich bald.',
+    errorGeneric:
+      'Das hat nicht geklappt. Bitte versuch es später noch mal oder schreib mir eine Mail.',
+    errorTooMany:
+      'Zu viele Anfragen. Bitte warte kurz und versuch es dann erneut.',
+    errorCheck: 'Bitte prüfe die markierten Felder.',
+    errorTurnstile: 'Bitte bestätige zuerst die Sicherheitsprüfung.',
+    validation: {
+      nameRequired: 'Bitte gib deinen Namen an.',
+      nameLength: 'Der Name braucht 2 bis 80 Zeichen.',
+      nameChars: "Im Namen sind nur Buchstaben, Leerzeichen und . - ' erlaubt.",
+      emailRequired: 'Bitte gib deine E-Mail-Adresse an.',
+      emailInvalid: 'Das ist keine gültige E-Mail-Adresse.',
+      emailLength: 'Die E-Mail-Adresse ist zu lang (max. 254 Zeichen).',
+      subjectLength: 'Der Betreff darf höchstens 120 Zeichen haben.',
+      subjectLines: 'Der Betreff darf keinen Zeilenumbruch enthalten.',
+      messageShort: 'Die Nachricht braucht mindestens 10 Zeichen.',
+      messageLong: 'Die Nachricht darf höchstens 2000 Zeichen haben.',
+    },
+  },
 }
