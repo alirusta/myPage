@@ -37,3 +37,10 @@
     padding-right: 0;
   }
 }
+
+/* niedrige Querformat-Fenster: mehr Luft unter der Nav-Pille */
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 680px) {
+  .contact {
+    padding-top: var(--space-7);
+  }
+}
