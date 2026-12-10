@@ -148,7 +148,7 @@
   }
 }
 
-/* low windows (e.g. 1024x600): tighten the spacing */
+/* short windows (e.g. 1280x720 in horizontal mode): tighten the spacing */
 @media (max-height: 760px) {
   .form {
     padding: var(--space-4);
