@@ -61,6 +61,14 @@
   /* scroll distance per step: 0.5 = the tip moves at half the line's speed
      across the screen, so it travels from the left third to the right */
   --pace: 0.5;
+  /* With many entries the tip would run off the right side of the stage at
+     that pace. It may drift right by this much at most, after that the scroll
+     per step grows so the tip (and the newest card) stays on screen */
+  --drift: calc(var(--stage-width) * 0.36);
+  --travel: max(
+    calc((var(--n) - 1) * var(--step) * var(--pace)),
+    calc((var(--n) - 1) * var(--step) - var(--drift))
+  );
   /* stem: vertical part from the line to the card, elbow: horizontal part */
   --stem: 40px;
   --elbow: 24px;
@@ -68,12 +76,9 @@
 
   position: relative;
   isolation: isolate;
-  /* One stage plus a paced step per extra entry plus the tail. The track
+  /* One stage plus the scroll travel of the line plus the tail. The track
      measures this width, so the scroll length follows the number of entries */
-  width: calc(
-    var(--stage-width) + (var(--n) - 1) * var(--step) * var(--pace) +
-      var(--tail)
-  );
+  width: calc(var(--stage-width) + var(--travel) + var(--tail));
   height: 100%;
 }
 
