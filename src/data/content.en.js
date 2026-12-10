@@ -2,10 +2,10 @@
 // same shape, so every change here needs the matching change there.
 // Everything marked "Placeholder" is still dummy content.
 
-export const meta = {
-  title: 'Ali – Web developer',
-  description: 'Ali – web developer: about me, skills, experience and projects',
-}
+import { metaByLanguage } from './meta.js'
+
+// Title and description live in meta.js (the build reads them from there)
+export const meta = metaByLanguage.en
 
 // Texts outside the sections: nav aria-label and the language toggle
 export const ui = {
