@@ -1,10 +1,6 @@
 // Alle Texte der Seite stehen hier. Nur diese Datei anpassen.
 // Alles mit "Platzhalter" ist noch Dummy-Inhalt.
 
-export const site = {
-  title: 'Ali – Webentwickler',
-}
-
 export const hero = {
   label: 'Intro',
   eyebrow: 'Webentwickler',
