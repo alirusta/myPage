@@ -48,6 +48,8 @@ function ContactForm() {
   const reduced = usePrefersReducedMotion()
   const horizontal = useHorizontal()
   const formRef = useRef(null)
+  // Sperrt sofort, auch wenn React den State noch nicht neu gerendert hat
+  const sendingRef = useRef(false)
   const turnstileRef = useRef(null)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [values, setValues] = useState(EMPTY)
@@ -98,7 +100,7 @@ function ContactForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (status === 'sending') return
+    if (sendingRef.current) return
 
     const result = validate(values)
     if (result.data === null) {
@@ -117,13 +119,19 @@ function ContactForm() {
 
     setErrors({})
     setFormError('')
+    sendingRef.current = true
     setStatus('sending')
 
-    const outcome = await sendContact({
-      ...result.data,
-      website: honeypot,
-      turnstileToken,
-    })
+    let outcome
+    try {
+      outcome = await sendContact({
+        ...result.data,
+        website: honeypot,
+        turnstileToken,
+      })
+    } finally {
+      sendingRef.current = false
+    }
 
     // Token ist nur einmal gültig
     if (TURNSTILE_KEY) {
