@@ -14,11 +14,11 @@ function About() {
       </Reveal>
       <div>
         <SectionHeading eyebrow={about.eyebrow}>{about.title}</SectionHeading>
-        {about.paragraphs.map((text, i) => (
+        {about.paragraphs.map(({ id, text }, i) => (
           <Reveal
             as="p"
-            // index as key: the text changes with the language, the item doesn't
-            key={i}
+            // id as key: same in every language, so a language switch keeps the node
+            key={id}
             delay={i + 1}
             depth={1.2 + i * 0.4}
             className={styles.text}

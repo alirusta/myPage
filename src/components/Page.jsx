@@ -198,19 +198,23 @@ function Page() {
   }, [goTo])
 
   // Start: hash from the URL. Mode switch: keep the previous section.
+  // goTo instead of scrollToSection so the nav highlight is set in the same
+  // layout pass, before the first paint. That means a setState in the effect,
+  // which is intended here.
   useLayoutEffect(() => {
     reducedRef.current = reduced
     const previousMode = horizontalRef.current
     horizontalRef.current = horizontal
     if (previousMode === horizontal) {
       const id = window.location.hash.slice(1)
-      if (id) scrollToSection(id, { immediate: true })
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (id) goTo(id, { immediate: true })
       return
     }
     const id = savedBeforeResizeRef.current ?? lastSectionRef.current
     savedBeforeResizeRef.current = null
-    if (id) scrollToSection(id, { immediate: true, updateHash: false })
-  }, [horizontal, reduced, scrollToSection])
+    if (id) goTo(id, { immediate: true, updateHash: false })
+  }, [horizontal, reduced, goTo])
 
   // Labels come from the current language. The ids, order and the rest of the
   // layout don't depend on it, so switching language doesn't move anything.

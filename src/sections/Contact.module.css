@@ -37,11 +37,3 @@
     padding-right: 0;
   }
 }
-
-/* low landscape windows (e.g. 1024x600): the nav pill would otherwise sit
-   too close to the content, so add a bit more space at the top */
-@media (min-width: 1024px) and (orientation: landscape) and (max-height: 680px) {
-  .contact {
-    padding-top: var(--space-7);
-  }
-}

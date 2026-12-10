@@ -16,8 +16,13 @@ export function useMediaQuery(query) {
   )
 }
 
+// Horizontal mode needs room: every section has to fit into one viewport
+// height. Below 560 px height the page scrolls vertically instead, which has no
+// height limit. Between 560 and 760 px height, compact-spacing rules in
+// SectionFrame, SectionHeading, Portfolio and ContactForm tighten the layout.
+// Keep the About.module.css media query in sync.
 export const HORIZONTAL_QUERY =
-  '(min-width: 1024px) and (orientation: landscape)'
+  '(min-width: 1024px) and (orientation: landscape) and (min-height: 560px)'
 
 export function usePrefersReducedMotion() {
   return useMediaQuery('(prefers-reduced-motion: reduce)')

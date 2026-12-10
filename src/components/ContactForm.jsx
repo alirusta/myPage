@@ -23,14 +23,15 @@ const Turnstile = TURNSTILE_KEY
 const EMPTY = { name: '', email: '', subject: '', message: '' }
 const FIELD_ORDER = ['name', 'email', 'subject', 'message']
 
-// Error text below a field, fades in and out softly
-function FieldError({ id, children, reduced }) {
+// Error text below a field, fades in and out softly. Keyed by the error code
+// (not the text), so a language switch changes the text without a new fade.
+function FieldError({ id, code, children, reduced }) {
   return (
     <div className={styles.errorSlot}>
       <AnimatePresence initial={false}>
         {children && (
           <motion.p
-            key={children}
+            key={code}
             id={id}
             className={styles.error}
             initial={reduced ? false : { opacity: 0, y: -4 }}
@@ -220,7 +221,7 @@ function ContactForm() {
             type="text"
             autoComplete={text.fields.name.autoComplete}
           />
-          <FieldError id={errorId('name')} reduced={reduced}>
+          <FieldError id={errorId('name')} code={errors.name} reduced={reduced}>
             {errorText('name')}
           </FieldError>
         </div>
@@ -232,7 +233,11 @@ function ContactForm() {
             inputMode="email"
             autoComplete={text.fields.email.autoComplete}
           />
-          <FieldError id={errorId('email')} reduced={reduced}>
+          <FieldError
+            id={errorId('email')}
+            code={errors.email}
+            reduced={reduced}
+          >
             {errorText('email')}
           </FieldError>
         </div>
@@ -241,7 +246,11 @@ function ContactForm() {
       <div className={styles.field}>
         {label('subject')}
         <input {...fieldProps('subject')} type="text" autoComplete="off" />
-        <FieldError id={errorId('subject')} reduced={reduced}>
+        <FieldError
+          id={errorId('subject')}
+          code={errors.subject}
+          reduced={reduced}
+        >
           {errorText('subject')}
         </FieldError>
       </div>
@@ -260,7 +269,11 @@ function ContactForm() {
         )}
         {/* data-lenis-prevent: the wheel scrolls inside long text, not the page */}
         <textarea {...fieldProps('message')} rows={3} data-lenis-prevent />
-        <FieldError id={errorId('message')} reduced={reduced}>
+        <FieldError
+          id={errorId('message')}
+          code={errors.message}
+          reduced={reduced}
+        >
           {errorText('message')}
         </FieldError>
       </div>
