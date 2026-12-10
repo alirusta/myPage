@@ -30,7 +30,7 @@
 }
 
 /* In horizontal mode everything has to fit into one viewport height */
-@media (min-width: 1024px) and (orientation: landscape) {
+@media (min-width: 1024px) and (orientation: landscape) and (min-height: 700px) {
   .picture {
     max-height: 50vh;
   }

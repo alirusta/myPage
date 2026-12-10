@@ -58,9 +58,9 @@ public/         static files (e.g. favicon.svg)
 
 ## Horizontal vs. vertical
 
-From 1024 px width in landscape the page scrolls horizontally. You scroll down as usual, and a tall wrapper provides the scroll distance. Inside it a viewport-high stage sticks (`position: sticky`), and the track with the sections is moved to the left with `translateX`. Scrolling one viewport width moves one section.
+From 1024 px width in landscape, and at least 700 px height, the page scrolls horizontally. You scroll down as usual, and a tall wrapper provides the scroll distance. Inside it a viewport-high stage sticks (`position: sticky`), and the track with the sections is moved to the left with `translateX`. Scrolling one viewport width moves one section.
 
-On tablet, phone and in portrait the page scrolls vertically as normal. Same with `prefers-reduced-motion`: then there's no Lenis and no animations.
+On tablet, phone, in portrait and in short windows (under 700 px height) the page scrolls vertically as normal. Horizontal mode clips everything to one viewport height, so short windows would cut sections off. The limit lives in `HORIZONTAL_QUERY` (`useMediaQuery.js`) and once more in `About.module.css`. Same with `prefers-reduced-motion`: then there's no Lenis and no animations.
 
 Jumps via the nav, links or the URL hash go through `goTo` in `Page.jsx`, because in horizontal mode the browser wouldn't jump to the right spot.
 

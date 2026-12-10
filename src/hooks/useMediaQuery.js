@@ -16,8 +16,11 @@ export function useMediaQuery(query) {
   )
 }
 
+// Horizontal mode needs room: every section has to fit into one viewport
+// height. Below 700 px height the page scrolls vertically instead, which has no
+// height limit. Keep the About.module.css media query in sync.
 export const HORIZONTAL_QUERY =
-  '(min-width: 1024px) and (orientation: landscape)'
+  '(min-width: 1024px) and (orientation: landscape) and (min-height: 700px)'
 
 export function usePrefersReducedMotion() {
   return useMediaQuery('(prefers-reduced-motion: reduce)')
