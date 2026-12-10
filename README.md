@@ -32,6 +32,15 @@ Alle Texte, Skills, Stationen, Projekte und die Kontaktdaten (E-Mail, WhatsApp-N
 
 Bilder (Portrait, Projekt-Screenshots) in `public/` legen und in `content.js` mit Pfad eintragen, z. B. `image: '/ali.jpg'`.
 
+## Kontaktformular
+
+Das Formular schickt per `POST` an `VITE_API_URL/api/contact` (siehe `myPage-backend`). Variablen aus `.env.example` nach `.env` kopieren:
+
+- `VITE_API_URL`: Adresse des Backends, Standard `http://localhost:3000`
+- `VITE_TURNSTILE_SITE_KEY`: optional, schaltet die Turnstile-Prüfung ein
+
+Texte und Fehlermeldungen stehen in `content.js`, die Regeln in `src/lib/contactSchema.js`.
+
 ## Aufbau
 
 Einseiten-Layout mit den Sektionen Intro, Über mich, Skills, Erfahrung, Portfolio, Kontakt.
