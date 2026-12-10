@@ -3,16 +3,17 @@ import { contact } from '../data/content.js'
 
 const t = contact.form.validation
 
-// Gleiche Regeln wie im Backend: src/validation/contact.js (myPage-backend)
+// Validation rules for the contact form, written with zod.
+// Same rules as the backend: src/validation/contact.js (myPage-backend)
 export const NAME_PATTERN = /^[\p{L}][\p{L}\s'\-.]*$/u
 
-// CR/LF sowie Unicode-Zeilentrenner (U+2028, U+2029) und NEL (U+0085)
+// CR/LF plus the Unicode line separators (U+2028, U+2029) and NEL (U+0085)
 const hasLineBreak = (value) => /[\r\n\u0085\u2028\u2029]/.test(value)
-// Steuerzeichen außer \n (Zeilenumbrüche werden vorher auf \n normalisiert)
-// eslint-disable-next-line no-control-regex -- gleiche Zeichenklasse wie im Backend
+// Control characters except \n (line breaks are normalized to \n beforehand)
+// eslint-disable-next-line no-control-regex -- same character class as the backend
 const CONTROL_CHARS = /[\u0000-\u0009\u000B\u000C\u000E-\u001F\u007F-\u009F]/g
-// Alle Steuerzeichen für Header-Felder (Name, Betreff)
-// eslint-disable-next-line no-control-regex -- gleiche Zeichenklasse wie im Backend
+// All control characters for header fields (name, subject)
+// eslint-disable-next-line no-control-regex -- same character class as the backend
 const HEADER_CONTROL_CHARS = /[\u0000-\u001F\u007F-\u009F]/
 
 const name = z
@@ -40,6 +41,7 @@ const subject = z
   .trim()
   .max(120, t.subjectLength)
 
+// The message may contain line breaks, other control characters are removed
 const message = z
   .string()
   .transform((value) =>
@@ -51,7 +53,7 @@ export const contactSchema = z.object({ name, email, subject, message })
 
 export const MESSAGE_MAX = 2000
 
-// Erste Fehlermeldung pro Feld: { name: '…', email: '…' }
+// First error message per field: { name: '…', email: '…' }
 export function validate(values) {
   const result = contactSchema.safeParse(values)
   if (result.success) return { data: result.data, errors: {} }

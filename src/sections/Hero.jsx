@@ -5,10 +5,13 @@ import { useHorizontal, useNav } from '../components/layoutContext.js'
 import { hero } from '../data/content.js'
 import styles from './Hero.module.css'
 
+// Intro: name, tagline and the two buttons to portfolio and contact.
+
 function Hero() {
   const { goTo } = useNav()
   const horizontal = useHorizontal()
 
+  // Same as the nav: no native anchor jump, goTo works out the position
   const jump = (id) => (event) => {
     event.preventDefault()
     goTo(id)

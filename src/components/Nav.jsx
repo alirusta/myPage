@@ -1,7 +1,18 @@
 import styles from './Nav.module.css'
 
+// Section navigation: a pill at the top (horizontal), dots on the right (vertical).
+
+/**
+ * @param {object} props
+ * @param {{ id: string, label: string }[]} props.items sections in order
+ * @param {number} props.active index of the highlighted section
+ * @param {boolean} props.horizontal
+ * @param {(id: string) => void} props.onNavigate goTo from Page
+ */
 function Nav({ items, active, horizontal, onNavigate }) {
   const handleClick = (event, id) => {
+    // No native anchor jump: horizontal, the section sits off to the side in
+    // the track, so goTo scrolls to the right spot
     event.preventDefault()
     onNavigate(id)
   }

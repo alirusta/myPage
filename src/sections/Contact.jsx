@@ -5,8 +5,10 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import { contact } from '../data/content.js'
 import styles from './Contact.module.css'
 
+// Contact: form, with mail and WhatsApp links below.
 function Contact() {
   const mail = `mailto:${contact.email}`
+  // encodeURIComponent so spaces and special characters survive in the prefilled text
   const whatsapp = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`
 
   return (
