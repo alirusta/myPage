@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { lazy, Suspense, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { contact } from '../data/content.js'
 import { MESSAGE_MAX, validate } from '../lib/contactSchema.js'
@@ -8,6 +8,16 @@ import { useHorizontal } from './layoutContext.js'
 import styles from './ContactForm.module.css'
 
 const { form: text } = contact
+const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
+
+// Nur laden, wenn ein Site-Key gesetzt ist
+const Turnstile = TURNSTILE_KEY
+  ? lazy(() =>
+      import('@marsidev/react-turnstile').then((m) => ({
+        default: m.Turnstile,
+      })),
+    )
+  : null
 const EMPTY = { name: '', email: '', subject: '', message: '' }
 const FIELD_ORDER = ['name', 'email', 'subject', 'message']
 
@@ -38,6 +48,8 @@ function ContactForm() {
   const reduced = usePrefersReducedMotion()
   const horizontal = useHorizontal()
   const formRef = useRef(null)
+  const turnstileRef = useRef(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
   const [values, setValues] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState({})
@@ -97,11 +109,27 @@ function ContactForm() {
       return
     }
 
+    if (TURNSTILE_KEY && !turnstileToken) {
+      setFormError(text.errorTurnstile)
+      setStatus('error')
+      return
+    }
+
     setErrors({})
     setFormError('')
     setStatus('sending')
 
-    const outcome = await sendContact({ ...result.data, website: honeypot })
+    const outcome = await sendContact({
+      ...result.data,
+      website: honeypot,
+      turnstileToken,
+    })
+
+    // Token ist nur einmal gültig
+    if (TURNSTILE_KEY) {
+      turnstileRef.current?.reset()
+      setTurnstileToken('')
+    }
 
     if (outcome.type === 'success') {
       setValues(EMPTY)
@@ -214,6 +242,21 @@ function ContactForm() {
           />
         </label>
       </div>
+
+      {Turnstile && (
+        <div className={styles.turnstile}>
+          <Suspense fallback={null}>
+            <Turnstile
+              ref={turnstileRef}
+              siteKey={TURNSTILE_KEY}
+              options={{ theme: 'dark', size: 'flexible' }}
+              onSuccess={setTurnstileToken}
+              onExpire={() => setTurnstileToken('')}
+              onError={() => setTurnstileToken('')}
+            />
+          </Suspense>
+        </div>
+      )}
 
       <div className={styles.footer}>
         <button type="submit" className={styles.submit} disabled={sending}>

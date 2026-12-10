@@ -83,6 +83,10 @@
   line-height: 1.3;
 }
 
+.turnstile {
+  margin-top: var(--space-2);
+}
+
 /* Honeypot: aus dem Bild, aber für Bots im DOM */
 .trap {
   position: absolute;
