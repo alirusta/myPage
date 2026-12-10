@@ -7,6 +7,7 @@ import {
 } from 'react'
 import HorizontalScroller from './HorizontalScroller.jsx'
 import Nav from './Nav.jsx'
+import LanguageToggle from './LanguageToggle.jsx'
 import SectionFrame from './SectionFrame.jsx'
 import SmoothScroll from './SmoothScroll.jsx'
 import { NavContext } from './layoutContext.js'
@@ -239,6 +240,7 @@ function Page() {
         horizontal={horizontal}
         onNavigate={goTo}
       />
+      <LanguageToggle />
       <main>
         {horizontal ? (
           <HorizontalScroller wrapperRef={wrapperRef} count={sections.length}>
