@@ -22,9 +22,9 @@ import { sections } from '../sections/index.js'
 
 const clampIndex = (i) => Math.min(Math.max(i, 0), sections.length - 1)
 
-// Which section is on screen? Horizontal works it out from the scroll position,
-// because the track lags one frame behind the scrolling.
-// Vertical picks the section whose top is closest to the top edge.
+// Which section is on screen? Horizontal works it out from the page scroll
+// position (scrollY), vertical picks the section whose top is closest to the
+// top edge.
 function findCurrentSection(horizontal) {
   if (horizontal) {
     const step = document.documentElement.clientWidth
