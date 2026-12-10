@@ -6,7 +6,8 @@ import Experience from './Experience.jsx'
 import Portfolio from './Portfolio.jsx'
 import Contact from './Contact.jsx'
 
-// Reihenfolge = Reihenfolge auf der Seite
+// List of sections, Page builds the page and the navigation from it.
+// Order here = order on the page
 export const sections = [
   { id: 'intro', label: content.hero.label, Component: Hero },
   { id: 'ueber-mich', label: content.about.label, Component: About },

@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import { portfolio } from '../data/content.js'
 import styles from './Portfolio.module.css'
 
+// Portfolio: project cards with image, tags and link.
 function Portfolio() {
   return (
     <div>

@@ -3,6 +3,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import { skills } from '../data/content.js'
 import styles from './Skills.module.css'
 
+// Skills: groups of tags.
 function Skills() {
   return (
     <div>

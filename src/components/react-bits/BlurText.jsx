@@ -1,4 +1,4 @@
-// React Bits – BlurText (reactbits.dev, DavidHDev/react-bits), JS-Variante, unverändert kopiert
+// React Bits – BlurText (reactbits.dev, DavidHDev/react-bits), JS version, copied unchanged
 'use client';
 
 import { motion, MotionConfig } from 'motion/react';

@@ -1,6 +1,10 @@
 import { useSyncExternalStore } from 'react'
 
+// Media queries as a hook, e.g. for switching between horizontal and vertical.
+
 export function useMediaQuery(query) {
+  // useSyncExternalStore instead of useEffect: the value is known on the first
+  // render, otherwise the wrong mode would flash briefly
   return useSyncExternalStore(
     (onChange) => {
       const mq = window.matchMedia(query)

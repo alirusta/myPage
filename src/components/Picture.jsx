@@ -1,6 +1,6 @@
 import styles from './Picture.module.css'
 
-// Zeigt das Bild oder, solange keins gesetzt ist, einen Platzhalter
+// Shows the image or, while none is set in content.js, a placeholder
 function Picture({ src, alt, className = '' }) {
   if (!src) {
     return (

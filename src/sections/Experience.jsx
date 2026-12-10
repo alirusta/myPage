@@ -3,6 +3,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import { experience } from '../data/content.js'
 import styles from './Experience.module.css'
 
+// Experience: entries as a timeline.
 function Experience() {
   return (
     <div>

@@ -72,7 +72,7 @@
   border-color: var(--color-danger);
 }
 
-/* feste Höhe, damit das Formular bei Fehlern nicht springt */
+/* fixed height so the form doesn't jump when errors appear */
 .errorSlot {
   min-height: 1.3rem;
 }
@@ -87,7 +87,7 @@
   margin-top: var(--space-2);
 }
 
-/* Honeypot: aus dem Bild, aber für Bots im DOM */
+/* Honeypot: off screen, but still in the DOM for bots */
 .trap {
   position: absolute;
   left: -9999px;
@@ -148,7 +148,7 @@
   }
 }
 
-/* niedrige Fenster (z. B. 1024x600): enger setzen */
+/* low windows (e.g. 1024x600): tighten the spacing */
 @media (max-height: 760px) {
   .form {
     padding: var(--space-4);

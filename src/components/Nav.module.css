@@ -24,7 +24,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  /* heller als --color-border, damit die Punkte auch inaktiv erkennbar sind */
+  /* lighter than --color-border so the dots are visible when inactive too */
   background: #5b6577;
   transition:
     background-color 0.2s,
@@ -36,7 +36,7 @@ a[aria-current='true'] .dot {
   transform: scale(1.4);
 }
 
-/* Horizontaler Modus: Leiste oben, nur Text */
+/* Horizontal mode: bar at the top, text only */
 .bar {
   top: var(--space-5);
   left: 50%;
@@ -67,7 +67,7 @@ a[aria-current='true'] .dot {
   display: none;
 }
 
-/* Vertikaler Modus: Punkte am rechten Rand */
+/* Vertical mode: dots on the right edge */
 .dots {
   top: 50%;
   right: var(--space-3);
@@ -81,7 +81,7 @@ a[aria-current='true'] .dot {
 .dots a {
   flex-direction: row-reverse;
   gap: var(--space-3);
-  /* größere Tippfläche */
+  /* bigger tap area */
   padding: var(--space-3) var(--space-2);
 }
 

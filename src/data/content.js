@@ -1,5 +1,5 @@
-// Alle Texte der Seite stehen hier. Nur diese Datei anpassen.
-// Alles mit "Platzhalter" ist noch Dummy-Inhalt.
+// All texts of the site live here. Only edit this file.
+// Everything marked "Platzhalter" is still dummy content.
 
 export const hero = {
   label: 'Intro',
@@ -20,7 +20,7 @@ export const about = {
     'Platzhalter: Hier steht, wer ich bin und wie ich zur Webentwicklung gekommen bin.',
     'Platzhalter: Was mir bei Projekten wichtig ist, und was ich privat so mache.',
   ],
-  // Pfad zu einem Bild (z. B. '/ali.jpg' aus public/). null zeigt einen Platzhalter.
+  // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
   image: null,
   imageAlt: 'Portrait von Ali',
 }
@@ -107,7 +107,7 @@ export const contact = {
   title: 'Kontakt',
   text: 'Platzhalter: Du hast ein Projekt oder eine Frage? Schreib mir einfach.',
   email: 'hallo@example.com',
-  // Nummer mit Ländervorwahl, nur Ziffern (z. B. 491701234567)
+  // Number with country code, digits only (e.g. 491701234567)
   whatsapp: '491700000000',
   whatsappText: 'Hallo Ali, ich habe eine Frage zu deiner Webseite.',
   emailLabel: 'E-Mail schreiben',
