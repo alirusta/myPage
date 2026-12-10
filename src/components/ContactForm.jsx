@@ -140,12 +140,15 @@ function ContactForm() {
       setFormError(text.errorCheck)
       setStatus('error')
       focusField(FIELD_ORDER.find((name) => outcome.fieldErrors[name]))
-    } else if (outcome.type === 'rate-limit') {
-      setFormError(text.errorTooMany)
-      setStatus('rate-limit')
     } else {
-      setFormError(text.errorGeneric)
-      setStatus('error')
+      const messages = {
+        'rate-limit': text.errorTooMany,
+        'too-large': text.errorTooLarge,
+        'mail-failed': text.errorMailFailed,
+        captcha: text.errorCaptcha,
+      }
+      setFormError(messages[outcome.type] ?? text.errorGeneric)
+      setStatus(outcome.type === 'rate-limit' ? 'rate-limit' : 'error')
     }
   }
 

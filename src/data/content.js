@@ -127,6 +127,11 @@ export const contact = {
     success: 'Danke, deine Nachricht ist angekommen. Ich melde mich bald.',
     errorGeneric:
       'Das hat nicht geklappt. Bitte versuch es später noch mal oder schreib mir eine Mail.',
+    errorMailFailed:
+      'Die Nachricht konnte nicht verschickt werden. Bitte versuch es später noch mal oder nutze Mail oder WhatsApp.',
+    errorTooLarge: 'Die Nachricht ist zu groß. Bitte kürze sie etwas.',
+    errorCaptcha:
+      'Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuch es noch mal.',
     errorTooMany:
       'Zu viele Anfragen. Bitte warte kurz und versuch es dann erneut.',
     errorCheck: 'Bitte prüfe die markierten Felder.',
@@ -135,10 +140,13 @@ export const contact = {
       nameRequired: 'Bitte gib deinen Namen an.',
       nameLength: 'Der Name braucht 2 bis 80 Zeichen.',
       nameChars: "Im Namen sind nur Buchstaben, Leerzeichen und . - ' erlaubt.",
+      nameLines: 'Der Name darf keinen Zeilenumbruch enthalten.',
       emailRequired: 'Bitte gib deine E-Mail-Adresse an.',
       emailInvalid: 'Das ist keine gültige E-Mail-Adresse.',
       emailLength: 'Die E-Mail-Adresse ist zu lang (max. 254 Zeichen).',
+      emailLines: 'Die E-Mail-Adresse darf keinen Zeilenumbruch enthalten.',
       subjectLength: 'Der Betreff darf höchstens 120 Zeichen haben.',
+      subjectChars: 'Im Betreff sind Steuerzeichen nicht erlaubt.',
       subjectLines: 'Der Betreff darf keinen Zeilenumbruch enthalten.',
       messageShort: 'Die Nachricht braucht mindestens 10 Zeichen.',
       messageLong: 'Die Nachricht darf höchstens 2000 Zeichen haben.',
