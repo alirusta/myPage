@@ -154,7 +154,7 @@ export const contact = {
     fieldErrorGeneric: 'Bitte prüfe diese Angabe.',
     fieldErrors: {
       name: {
-        required: 'Bitte gib deinen Namen an.',
+        required: 'Bitte gib deinen Namen ein.',
         too_short: 'Der Name braucht 2 bis 80 Zeichen.',
         too_long: 'Der Name braucht 2 bis 80 Zeichen.',
         invalid_chars:
@@ -162,7 +162,7 @@ export const contact = {
         line_breaks: 'Der Name darf keinen Zeilenumbruch enthalten.',
       },
       email: {
-        required: 'Bitte gib deine E-Mail-Adresse an.',
+        required: 'Bitte gib deine E-Mail-Adresse ein.',
         invalid_email: 'Das ist keine gültige E-Mail-Adresse.',
         too_long: 'Die E-Mail-Adresse ist zu lang (max. 254 Zeichen).',
         invalid_chars: 'Die E-Mail-Adresse enthält ungültige Zeichen.',
@@ -175,7 +175,7 @@ export const contact = {
         line_breaks: 'Der Betreff darf keinen Zeilenumbruch enthalten.',
       },
       message: {
-        required: 'Bitte schreib eine Nachricht.',
+        required: 'Bitte gib eine Nachricht ein.',
         too_short: 'Die Nachricht braucht mindestens 10 Zeichen.',
         too_long: 'Die Nachricht darf höchstens 2000 Zeichen haben.',
       },

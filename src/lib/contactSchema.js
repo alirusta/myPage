@@ -18,8 +18,9 @@ const HEADER_CONTROL_CHARS = /[\u0000-\u001F\u007F-\u009F]/
 const name = z
   .string()
   .trim()
-  // Empty gives too_short, like the backend (required only means "missing")
-  .min(1, E.tooShort)
+  // Empty counts as required here, checked before the other rules.
+  // The backend trims and then applies min(2), so it answers too_short for "".
+  .min(1, E.required)
   .refine((value) => !hasLineBreak(value), E.lineBreaks)
   .refine((value) => !HEADER_CONTROL_CHARS.test(value), E.invalidChars)
   .min(2, E.tooShort)
@@ -29,8 +30,9 @@ const name = z
 const email = z
   .string()
   .trim()
-  // Empty gives invalid_email, like the backend
-  .min(1, E.invalidEmail)
+  // Empty counts as required here, checked before the format.
+  // The backend has no such check, so it answers invalid_email for "".
+  .min(1, E.required)
   .refine((value) => !hasLineBreak(value), E.lineBreaks)
   .max(254, E.tooLong)
   .pipe(z.email(E.invalidEmail))
@@ -48,7 +50,10 @@ const message = z
   .transform((value) =>
     value.replace(/\r\n?/g, '\n').replace(CONTROL_CHARS, '').trim(),
   )
-  .pipe(z.string().min(10, E.tooShort).max(2000, E.tooLong))
+  .pipe(
+    // Empty counts as required, checked before the minimum length
+    z.string().min(1, E.required).min(10, E.tooShort).max(2000, E.tooLong),
+  )
 
 export const contactSchema = z.object({ name, email, subject, message })
 

@@ -98,7 +98,11 @@ function ContactForm() {
   const handleBlur = (event) => {
     const { name } = event.target
     if (!(name in EMPTY)) return
-    setFieldError(name, validate(values).errors[name])
+    // Blur adds client errors but never removes one. A server-only error (e.g.
+    // subject checked before trim) would otherwise vanish when focus moves to
+    // the language toggle. Typing in the field re-checks it via handleChange.
+    const clientError = validate(values).errors[name]
+    if (clientError) setFieldError(name, clientError)
   }
 
   // preventScroll: otherwise the browser would scroll the field into view itself
