@@ -172,7 +172,7 @@ export const contact = {
         line_breaks: "The subject can't contain a line break.",
       },
       message: {
-        required: 'Please write a message.',
+        required: 'Please enter a message.',
         too_short: 'The message needs at least 10 characters.',
         too_long: 'The message can have 2000 characters at most.',
       },
