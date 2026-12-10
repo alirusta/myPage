@@ -1,11 +1,12 @@
 import Reveal from '../components/Reveal.jsx'
 import Picture from '../components/Picture.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { portfolio } from '../data/content.js'
+import { useContent } from '../hooks/useLanguage.js'
 import styles from './Portfolio.module.css'
 
 // Portfolio: project cards with image, tags and link.
 function Portfolio() {
+  const { portfolio } = useContent()
   return (
     <div>
       <SectionHeading eyebrow={portfolio.eyebrow}>
@@ -15,13 +16,17 @@ function Portfolio() {
         {portfolio.projects.map((project, i) => (
           <Reveal
             as="li"
-            key={project.title}
+            // index as key: the title changes with the language, the project doesn't
+            key={i}
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.card}
           >
             <div className={styles.image}>
-              <Picture src={project.image} alt={`Vorschau: ${project.title}`} />
+              <Picture
+                src={project.image}
+                alt={`${portfolio.previewAlt} ${project.title}`}
+              />
             </div>
             <h3>{project.title}</h3>
             <p>{project.text}</p>
