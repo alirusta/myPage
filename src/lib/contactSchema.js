@@ -1,10 +1,9 @@
 import { z } from 'zod'
-import { contact } from '../data/content.js'
-
-const t = contact.form.validation
+import { FIELD_ERROR as E } from './fieldErrors.js'
 
 // Validation rules for the contact form, written with zod.
-// Same rules as the backend: src/validation/contact.js (myPage-backend)
+// Same rules as the backend: src/validation/contact.js (myPage-backend).
+// The messages are error codes, the form turns them into text per language.
 export const NAME_PATTERN = /^[\p{L}][\p{L}\s'\-.]*$/u
 
 // CR/LF plus the Unicode line separators (U+2028, U+2029) and NEL (U+0085)
@@ -19,27 +18,31 @@ const HEADER_CONTROL_CHARS = /[\u0000-\u001F\u007F-\u009F]/
 const name = z
   .string()
   .trim()
-  .min(1, t.nameRequired)
-  .refine((value) => !hasLineBreak(value), t.nameLines)
-  .refine((value) => !HEADER_CONTROL_CHARS.test(value), t.nameChars)
-  .min(2, t.nameLength)
-  .max(80, t.nameLength)
-  .regex(NAME_PATTERN, t.nameChars)
+  // Empty counts as required here, checked before the other rules.
+  // The backend trims and then applies min(2), so it answers too_short for "".
+  .min(1, E.required)
+  .refine((value) => !hasLineBreak(value), E.lineBreaks)
+  .refine((value) => !HEADER_CONTROL_CHARS.test(value), E.invalidChars)
+  .min(2, E.tooShort)
+  .max(80, E.tooLong)
+  .regex(NAME_PATTERN, E.invalidChars)
 
 const email = z
   .string()
   .trim()
-  .min(1, t.emailRequired)
-  .refine((value) => !hasLineBreak(value), t.emailLines)
-  .max(254, t.emailLength)
-  .pipe(z.email(t.emailInvalid))
+  // Empty counts as required here, checked before the format.
+  // The backend has no such check, so it answers invalid_email for "".
+  .min(1, E.required)
+  .refine((value) => !hasLineBreak(value), E.lineBreaks)
+  .max(254, E.tooLong)
+  .pipe(z.email(E.invalidEmail))
 
 const subject = z
   .string()
-  .refine((value) => !hasLineBreak(value), t.subjectLines)
-  .refine((value) => !HEADER_CONTROL_CHARS.test(value), t.subjectChars)
+  .refine((value) => !hasLineBreak(value), E.lineBreaks)
+  .refine((value) => !HEADER_CONTROL_CHARS.test(value), E.invalidChars)
   .trim()
-  .max(120, t.subjectLength)
+  .max(120, E.tooLong)
 
 // The message may contain line breaks, other control characters are removed
 const message = z
@@ -47,13 +50,16 @@ const message = z
   .transform((value) =>
     value.replace(/\r\n?/g, '\n').replace(CONTROL_CHARS, '').trim(),
   )
-  .pipe(z.string().min(10, t.messageShort).max(2000, t.messageLong))
+  .pipe(
+    // Empty counts as required, checked before the minimum length
+    z.string().min(1, E.required).min(10, E.tooShort).max(2000, E.tooLong),
+  )
 
 export const contactSchema = z.object({ name, email, subject, message })
 
 export const MESSAGE_MAX = 2000
 
-// First error message per field: { name: '…', email: '…' }
+// First error code per field: { name: 'too_short', email: 'invalid_email' }
 export function validate(values) {
   const result = contactSchema.safeParse(values)
   if (result.success) return { data: result.data, errors: {} }

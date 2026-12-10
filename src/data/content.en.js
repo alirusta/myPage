@@ -1,0 +1,181 @@
+// English texts of the site (the default language). content.de.js has the
+// same shape, so every change here needs the matching change there.
+// Everything marked "Placeholder" is still dummy content.
+
+export const meta = {
+  title: 'Ali – Web developer',
+  description: 'Ali – web developer: about me, skills, experience and projects',
+}
+
+// Texts outside the sections: nav aria-label and the language toggle
+export const ui = {
+  navLabel: 'Section navigation',
+  // Describes the action, so it names the language you switch to
+  switchLanguage: 'Switch to German',
+}
+
+export const hero = {
+  label: 'Intro',
+  eyebrow: 'Web developer',
+  name: "Hi, I'm Ali.",
+  tagline: 'I build websites that feel good.',
+  text: "Placeholder: A sentence or two on what I do and what I'm working on right now.",
+  scrollHint: 'Scroll',
+  primaryCta: 'See projects',
+  secondaryCta: 'Contact',
+}
+
+export const about = {
+  label: 'About',
+  eyebrow: '01',
+  title: 'About me',
+  paragraphs: [
+    'Placeholder: Who I am and how I got into web development.',
+    'Placeholder: What matters to me in projects, and what I do in my free time.',
+  ],
+  // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
+  image: null,
+  imageAlt: 'Portrait of Ali',
+}
+
+export const skills = {
+  label: 'Skills',
+  eyebrow: '02',
+  title: 'Skills',
+  groups: [
+    {
+      name: 'Frontend',
+      items: ['React', 'JavaScript', 'HTML & CSS', 'Vite'],
+    },
+    {
+      name: 'Backend',
+      items: ['Node.js', 'Express', 'PostgreSQL'],
+    },
+    {
+      name: 'Tools',
+      items: ['Git & GitHub', 'ESLint', 'Prettier'],
+    },
+  ],
+}
+
+export const experience = {
+  label: 'Experience',
+  eyebrow: '03',
+  title: 'Experience',
+  entries: [
+    {
+      period: '2024 – present',
+      role: 'Placeholder role',
+      company: 'Company A',
+      text: 'Short description of what was done there.',
+    },
+    {
+      period: '2022 – 2024',
+      role: 'Placeholder role',
+      company: 'Company B',
+      text: 'Short description of what was done there.',
+    },
+    {
+      period: '2021 – 2022',
+      role: 'Web development course',
+      company: 'Placeholder',
+      text: 'Short description of the content.',
+    },
+  ],
+}
+
+export const portfolio = {
+  label: 'Portfolio',
+  eyebrow: '04',
+  title: 'Portfolio',
+  projects: [
+    {
+      title: 'Project One',
+      text: 'Placeholder: what it is about and what I built.',
+      tags: ['React', 'Vite'],
+      href: 'https://github.com/alirusta',
+      image: null,
+    },
+    {
+      title: 'Project Two',
+      text: 'Placeholder: what it is about and what I built.',
+      tags: ['JavaScript', 'CSS'],
+      href: 'https://github.com/alirusta',
+      image: null,
+    },
+    {
+      title: 'Project Three',
+      text: 'Placeholder: what it is about and what I built.',
+      tags: ['Node.js', 'PostgreSQL'],
+      href: 'https://github.com/alirusta',
+      image: null,
+    },
+  ],
+  linkLabel: 'View',
+  previewAlt: 'Preview:',
+}
+
+export const contact = {
+  label: 'Contact',
+  eyebrow: '05',
+  title: 'Contact',
+  text: 'Placeholder: Got a project or a question? Just write to me.',
+  email: 'hallo@example.com',
+  // Number with country code, digits only (e.g. 491701234567)
+  whatsapp: '491700000000',
+  whatsappText: 'Hi Ali, I have a question about your website.',
+  emailLabel: 'Send an email',
+  whatsappLabel: 'WhatsApp',
+  form: {
+    title: 'Write a message',
+    fields: {
+      name: { label: 'Name', autoComplete: 'name' },
+      email: { label: 'Email', autoComplete: 'email' },
+      subject: { label: 'Subject (optional)' },
+      message: { label: 'Message' },
+    },
+    honeypotLabel: 'Website (please leave empty)',
+    submit: 'Send',
+    sending: 'Sending …',
+    otherWays: 'Or directly:',
+    success: "Thanks, your message arrived. I'll get back to you soon.",
+    errorGeneric:
+      "That didn't work. Please try again later or send me an email.",
+    errorMailFailed:
+      "The message couldn't be sent. Please try again later or use email or WhatsApp.",
+    errorTooLarge: 'The message is too large. Please shorten it a bit.',
+    errorCaptcha: 'The security check failed. Please try again.',
+    errorTooMany: 'Too many requests. Please wait a moment and try again.',
+    errorCheck: 'Please check the marked fields.',
+    errorTurnstile: 'Please complete the security check first.',
+    // Field errors by code (see src/lib/fieldErrors.js). Missing entry = generic text.
+    fieldErrorGeneric: 'Please check this field.',
+    fieldErrors: {
+      name: {
+        required: 'Please enter your name.',
+        too_short: 'The name needs 2 to 80 characters.',
+        too_long: 'The name needs 2 to 80 characters.',
+        invalid_chars: "The name may only contain letters, spaces and . - '",
+        line_breaks: "The name can't contain a line break.",
+      },
+      email: {
+        required: 'Please enter your email address.',
+        invalid_email: "That's not a valid email address.",
+        too_long: 'The email address is too long (max. 254 characters).',
+        invalid_chars: 'The email address contains invalid characters.',
+        line_breaks: "The email address can't contain a line break.",
+      },
+      subject: {
+        too_long: 'The subject can have 120 characters at most.',
+        invalid_type: 'The subject is invalid.',
+        invalid_chars: "The subject can't contain control characters.",
+        line_breaks: "The subject can't contain a line break.",
+      },
+      message: {
+        required: 'Please enter a message.',
+        too_short: 'The message needs at least 10 characters.',
+        too_long: 'The message can have 2000 characters at most.',
+      },
+    },
+  },
+}
