@@ -1,15 +1,15 @@
 import { lazy, Suspense, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { contact } from '../data/content.js'
 import { MESSAGE_MAX, validate } from '../lib/contactSchema.js'
+import { fieldErrorText } from '../lib/fieldErrors.js'
 import { sendContact } from '../lib/sendContact.js'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery.js'
+import { useLanguage } from '../hooks/useLanguage.js'
 import { useHorizontal } from './layoutContext.js'
 import styles from './ContactForm.module.css'
 
 // Contact form: validates the input with zod and sends it to the backend.
 
-const { form: text } = contact
 const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
 
 // Only load when a site key is set
@@ -48,6 +48,8 @@ function FieldError({ id, children, reduced }) {
 
 function ContactForm() {
   const uid = useId()
+  const { lang, content } = useLanguage()
+  const text = content.contact.form
   const reduced = usePrefersReducedMotion()
   const horizontal = useHorizontal()
   const formRef = useRef(null)
@@ -56,16 +58,25 @@ function ContactForm() {
   // or pressing Enter twice would otherwise get through twice
   const sendingRef = useRef(false)
   const turnstileRef = useRef(null)
-  const [turnstileToken, setTurnstileToken] = useState('')
+  // The token is tied to the language the widget was rendered in: switching
+  // language re-renders the widget, which invalidates the old token
+  const [turnstileState, setTurnstileState] = useState({ token: '', lang })
+  const turnstileToken =
+    turnstileState.lang === lang ? turnstileState.token : ''
+  const setTurnstileToken = (token) => setTurnstileState({ token, lang })
   const [values, setValues] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState({})
   // idle | sending | success | error | rate-limit
   const [status, setStatus] = useState('idle')
+  // Key into the form texts (e.g. 'errorCheck'), not the text itself, so the
+  // message follows a language switch
   const [formError, setFormError] = useState('')
 
   const fieldId = (name) => `${uid}-${name}`
   const errorId = (name) => `${uid}-${name}-error`
+  // errors hold codes (or an old backend message), shown in the current language
+  const errorText = (name) => fieldErrorText(text, name, errors[name])
 
   const setFieldError = (name, message) =>
     setErrors((prev) => {
@@ -112,14 +123,14 @@ function ContactForm() {
     const result = validate(values)
     if (result.data === null) {
       setErrors(result.errors)
-      setFormError(text.errorCheck)
+      setFormError('errorCheck')
       setStatus('error')
       focusField(FIELD_ORDER.find((name) => result.errors[name]))
       return
     }
 
     if (TURNSTILE_KEY && !turnstileToken) {
-      setFormError(text.errorTurnstile)
+      setFormError('errorTurnstile')
       setStatus('error')
       return
     }
@@ -153,17 +164,17 @@ function ContactForm() {
     } else if (outcome.type === 'invalid') {
       // 400 validation: show the backend's field messages directly on the fields
       setErrors(outcome.fieldErrors)
-      setFormError(text.errorCheck)
+      setFormError('errorCheck')
       setStatus('error')
       focusField(FIELD_ORDER.find((name) => outcome.fieldErrors[name]))
     } else {
       const messages = {
-        'rate-limit': text.errorTooMany,
-        'too-large': text.errorTooLarge,
-        'mail-failed': text.errorMailFailed,
-        captcha: text.errorCaptcha,
+        'rate-limit': 'errorTooMany',
+        'too-large': 'errorTooLarge',
+        'mail-failed': 'errorMailFailed',
+        captcha: 'errorCaptcha',
       }
-      setFormError(messages[outcome.type] ?? text.errorGeneric)
+      setFormError(messages[outcome.type] ?? 'errorGeneric')
       setStatus(outcome.type === 'rate-limit' ? 'rate-limit' : 'error')
     }
   }
@@ -206,7 +217,7 @@ function ContactForm() {
             autoComplete={text.fields.name.autoComplete}
           />
           <FieldError id={errorId('name')} reduced={reduced}>
-            {errors.name}
+            {errorText('name')}
           </FieldError>
         </div>
         <div className={styles.field}>
@@ -218,7 +229,7 @@ function ContactForm() {
             autoComplete={text.fields.email.autoComplete}
           />
           <FieldError id={errorId('email')} reduced={reduced}>
-            {errors.email}
+            {errorText('email')}
           </FieldError>
         </div>
       </div>
@@ -227,7 +238,7 @@ function ContactForm() {
         {label('subject')}
         <input {...fieldProps('subject')} type="text" autoComplete="off" />
         <FieldError id={errorId('subject')} reduced={reduced}>
-          {errors.subject}
+          {errorText('subject')}
         </FieldError>
       </div>
 
@@ -246,7 +257,7 @@ function ContactForm() {
         {/* data-lenis-prevent: the wheel scrolls inside long text, not the page */}
         <textarea {...fieldProps('message')} rows={3} data-lenis-prevent />
         <FieldError id={errorId('message')} reduced={reduced}>
-          {errors.message}
+          {errorText('message')}
         </FieldError>
       </div>
 
@@ -271,7 +282,8 @@ function ContactForm() {
             <Turnstile
               ref={turnstileRef}
               siteKey={TURNSTILE_KEY}
-              options={{ theme: 'dark', size: 'flexible' }}
+              // language: the widget renders again when the language changes
+              options={{ theme: 'dark', size: 'flexible', language: lang }}
               onSuccess={setTurnstileToken}
               onExpire={() => setTurnstileToken('')}
               onError={() => setTurnstileToken('')}
@@ -292,7 +304,7 @@ function ContactForm() {
           )}
           {(status === 'error' || status === 'rate-limit') && formError && (
             <p role="alert" className={styles.formError}>
-              {formError}
+              {text[formError]}
             </p>
           )}
         </div>
