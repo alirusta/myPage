@@ -63,14 +63,11 @@ a[aria-current='true'] .dot {
   background: var(--color-surface-2);
 }
 
-.bar .dot {
-  display: none;
-}
-
-/* Vertical mode: dots on the right edge */
+/* Vertical mode: dots on the right edge, on top of the content edge (the
+   sections keep symmetric margins, no gutter is reserved for the dots) */
 .dots {
   top: 50%;
-  right: var(--space-3);
+  right: 0;
   transform: translateY(-50%);
 }
 
@@ -78,39 +75,45 @@ a[aria-current='true'] .dot {
   flex-direction: column;
 }
 
+/* 44 x 44 px hit area around each dot */
 .dots a {
-  flex-direction: row-reverse;
-  gap: var(--space-3);
-  /* bigger tap area */
-  padding: var(--space-3) var(--space-2);
+  position: relative;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
 }
 
-.dots .label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
+/* Tooltip with the section name, only for pointers that can hover */
 @media (hover: hover) {
-  .dots a:hover .label,
-  .dots a:focus-visible .label {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    padding: 2px 10px;
-    border-radius: 999px;
+  .dots a::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    padding: 2px 8px;
+    border-radius: 6px;
     background: var(--color-surface-2);
-    font-size: var(--fs-sm);
+    color: var(--color-heading);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(4px, -50%);
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+
+  .dots a:hover::after,
+  .dots a:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav a,
+  .nav a::after,
   .dot {
     transition: none;
   }

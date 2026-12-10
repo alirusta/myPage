@@ -2,6 +2,8 @@ import { useContent } from '../hooks/useLanguage.js'
 import styles from './Nav.module.css'
 
 // Section navigation: a pill at the top (horizontal), dots on the right (vertical).
+// The dots carry their section name as aria-label; hover-capable pointers also
+// get a small tooltip (CSS, from data-label).
 
 /**
  * @param {object} props
@@ -30,10 +32,15 @@ function Nav({ items, active, horizontal, onNavigate }) {
             <a
               href={`#${item.id}`}
               aria-current={i === active ? 'true' : undefined}
+              aria-label={horizontal ? undefined : item.label}
+              data-label={item.label}
               onClick={(event) => handleClick(event, item.id)}
             >
-              <span className={styles.label}>{item.label}</span>
-              <span className={styles.dot} aria-hidden="true" />
+              {horizontal ? (
+                item.label
+              ) : (
+                <span className={styles.dot} aria-hidden="true" />
+              )}
             </a>
           </li>
         ))}
