@@ -75,12 +75,14 @@ a[aria-current='true'] .dot {
   flex-direction: column;
 }
 
-/* 44 x 44 px hit area around each dot */
+/* 44 x 44 px hit area around each dot. The dot sits at its right edge, so it
+   stays inside the page margin and clear of cards and text */
 .dots a {
   position: relative;
-  justify-content: center;
+  justify-content: flex-end;
   width: 44px;
   height: 44px;
+  padding-right: 6px;
 }
 
 /* Tooltip with the section name, only for pointers that can hover */

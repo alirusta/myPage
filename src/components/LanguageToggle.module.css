@@ -15,7 +15,18 @@
   font: inherit;
   font-size: var(--fs-sm);
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s,
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s;
+}
+
+/* scrolled away (vertical mode); visibility keeps it out of the tab order */
+.away {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px);
 }
 
 .toggle:hover {
