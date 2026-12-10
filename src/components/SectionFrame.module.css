@@ -11,8 +11,10 @@
 }
 
 .horizontal {
+  /* one viewport width per section, --count comes from the track */
   flex: 0 0 calc(100% / var(--count));
   height: 100%;
+  /* room at the top for the nav pill */
   padding: var(--nav-height) var(--space-7) var(--space-6);
 }
 

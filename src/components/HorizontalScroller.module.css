@@ -1,14 +1,15 @@
 .wrapper {
   position: relative;
-  /* Fallback bis die Höhe per JS gesetzt ist */
+  /* fallback until JS sets the height */
   min-height: 100dvh;
 }
 
+/* stage stays put while scrolling, only the track inside moves */
 .sticky {
   position: sticky;
   top: 0;
   height: 100dvh;
-  /* clip statt hidden: Fokus darf die Bühne nicht seitlich verschieben */
+  /* clip instead of hidden: focusing must not shift the stage sideways */
   overflow: clip;
 }
 

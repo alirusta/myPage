@@ -1,9 +1,11 @@
 import { createContext, useContext } from 'react'
 
-// Gesetzt nur im horizontalen Modus: { progress, count }
+// Contexts that pass layout info down to the sections without threading props.
+
+// Only set in horizontal mode: { progress, count }
 export const HorizontalContext = createContext(null)
 
-// Index der aktuellen Sektion
+// Index of the current section
 export const SectionContext = createContext(0)
 
 // { goTo(id, options), lenisRef }

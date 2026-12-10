@@ -1,11 +1,15 @@
 import { SectionContext, useHorizontal, useNav } from './layoutContext.js'
 import styles from './SectionFrame.module.css'
 
+// Frame around each section: sets the id and label and passes its index on via context.
+
 function SectionFrame({ id, index, label, hero = false, children }) {
   const horizontal = useHorizontal()
   const { goTo } = useNav()
 
-  // Tab auf ein Element außerhalb des Bildschirms: Seite dorthin scrollen
+  // Tab to an element outside the viewport: scroll the page there.
+  // Otherwise focus would land on something hidden off to the side, or the
+  // browser would shift the sticky stage itself
   const handleFocus = (event) => {
     if (!horizontal) return
     const rect = event.currentTarget.getBoundingClientRect()

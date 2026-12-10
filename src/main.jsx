@@ -1,3 +1,4 @@
+// Entry point: mount React into #root and load the global styles.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/global.css'

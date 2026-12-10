@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import { about } from '../data/content.js'
 import styles from './About.module.css'
 
+// About: portrait and text.
 function About() {
   return (
     <div className={styles.about}>

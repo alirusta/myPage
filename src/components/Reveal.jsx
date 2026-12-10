@@ -2,8 +2,14 @@ import { motion, useTransform } from 'motion/react'
 import { useHorizontal, useSectionIndex } from './layoutContext.js'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery.js'
 
-// Einblenden je nach Modus: horizontal über den Scrollfortschritt der
-// Sektion, vertikal per whileInView. Mit reduced motion bleibt alles statisch.
+// Fades content in depending on the mode: horizontal via the section's scroll
+// progress, vertical via whileInView. With reduced motion everything stays static.
+/**
+ * @param {object} props
+ * @param {keyof JSX.IntrinsicElements} [props.as='div'] HTML tag, e.g. 'p' or 'li'
+ * @param {number} [props.delay=0] stagger, higher number comes in later
+ * @param {number} [props.depth=1] horizontal only: how far the element travels sideways
+ */
 function Reveal({ as = 'div', delay = 0, depth = 1, children, ...props }) {
   const horizontal = useHorizontal()
   const reduced = usePrefersReducedMotion()
@@ -38,8 +44,10 @@ function HorizontalReveal({ as, delay, depth, children, ...props }) {
   const index = useSectionIndex()
   const MotionTag = motion[as]
 
-  // s: 0 = Sektion kommt rechts an, 1 = füllt den Bildschirm, 2 = links weg
+  // s: 0 = section arrives from the right, 1 = fills the screen, 2 = gone to the left
   const s = useTransform(progress, (p) => p * (count - 1) - index + 1)
+  // Start of the fade-in, capped so that even with a large delay
+  // everything is visible before the section moves out again
   const a = Math.min(0.25 + delay * 0.08, 0.55)
   const range = [a, a + 0.4, 2 - a - 0.4, 2 - a]
   const opacity = useTransform(s, range, [0, 1, 1, 0])

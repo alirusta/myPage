@@ -1,3 +1,4 @@
+/* Global base: colors, fonts and spacing as CSS variables */
 :root {
   --color-bg: #0d0f13;
   --color-surface: #151922;
