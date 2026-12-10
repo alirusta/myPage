@@ -30,8 +30,14 @@ export const about = {
   eyebrow: '01',
   title: 'Über mich',
   paragraphs: [
-    'Platzhalter: Hier steht, wer ich bin und wie ich zur Webentwicklung gekommen bin.',
-    'Platzhalter: Was mir bei Projekten wichtig ist, und was ich privat so mache.',
+    {
+      id: 'background',
+      text: 'Platzhalter: Hier steht, wer ich bin und wie ich zur Webentwicklung gekommen bin.',
+    },
+    {
+      id: 'values',
+      text: 'Platzhalter: Was mir bei Projekten wichtig ist, und was ich privat so mache.',
+    },
   ],
   // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
   image: null,
@@ -44,16 +50,32 @@ export const skills = {
   title: 'Skills',
   groups: [
     {
+      id: 'frontend',
       name: 'Frontend',
-      items: ['React', 'JavaScript', 'HTML & CSS', 'Vite'],
+      items: [
+        { id: 'react', label: 'React' },
+        { id: 'javascript', label: 'JavaScript' },
+        { id: 'html-css', label: 'HTML & CSS' },
+        { id: 'vite', label: 'Vite' },
+      ],
     },
     {
+      id: 'backend',
       name: 'Backend',
-      items: ['Node.js', 'Express', 'PostgreSQL'],
+      items: [
+        { id: 'nodejs', label: 'Node.js' },
+        { id: 'express', label: 'Express' },
+        { id: 'postgresql', label: 'PostgreSQL' },
+      ],
     },
     {
+      id: 'tools',
       name: 'Tools',
-      items: ['Git & GitHub', 'ESLint', 'Prettier'],
+      items: [
+        { id: 'git-github', label: 'Git & GitHub' },
+        { id: 'eslint', label: 'ESLint' },
+        { id: 'prettier', label: 'Prettier' },
+      ],
     },
   ],
 }
@@ -64,18 +86,21 @@ export const experience = {
   title: 'Erfahrung',
   entries: [
     {
+      id: 'company-a',
       period: '2024 – heute',
       role: 'Platzhalter-Rolle',
       company: 'Firma A',
       text: 'Kurze Beschreibung, was dort gemacht wurde.',
     },
     {
+      id: 'company-b',
       period: '2022 – 2024',
       role: 'Platzhalter-Rolle',
       company: 'Firma B',
       text: 'Kurze Beschreibung, was dort gemacht wurde.',
     },
     {
+      id: 'course',
       period: '2021 – 2022',
       role: 'Weiterbildung Webentwicklung',
       company: 'Platzhalter',
@@ -90,23 +115,35 @@ export const portfolio = {
   title: 'Portfolio',
   projects: [
     {
+      id: 'project-one',
       title: 'Projekt Eins',
       text: 'Platzhalter: worum es geht und was ich dabei gebaut habe.',
-      tags: ['React', 'Vite'],
+      tags: [
+        { id: 'react', label: 'React' },
+        { id: 'vite', label: 'Vite' },
+      ],
       href: 'https://github.com/alirusta',
       image: null,
     },
     {
+      id: 'project-two',
       title: 'Projekt Zwei',
       text: 'Platzhalter: worum es geht und was ich dabei gebaut habe.',
-      tags: ['JavaScript', 'CSS'],
+      tags: [
+        { id: 'javascript', label: 'JavaScript' },
+        { id: 'css', label: 'CSS' },
+      ],
       href: 'https://github.com/alirusta',
       image: null,
     },
     {
+      id: 'project-three',
       title: 'Projekt Drei',
       text: 'Platzhalter: worum es geht und was ich dabei gebaut habe.',
-      tags: ['Node.js', 'PostgreSQL'],
+      tags: [
+        { id: 'nodejs', label: 'Node.js' },
+        { id: 'postgresql', label: 'PostgreSQL' },
+      ],
       href: 'https://github.com/alirusta',
       image: null,
     },

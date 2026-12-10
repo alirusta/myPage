@@ -12,8 +12,8 @@ function Skills() {
       <div className={styles.groups}>
         {skills.groups.map((group, i) => (
           <Reveal
-            // index as key: the name changes with the language, the group doesn't
-            key={i}
+            // id as key: same in every language, so a language switch keeps the node
+            key={group.id}
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.group}
@@ -21,7 +21,7 @@ function Skills() {
             <h3>{group.name}</h3>
             <ul className={styles.list}>
               {group.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.id}>{item.label}</li>
               ))}
             </ul>
           </Reveal>
