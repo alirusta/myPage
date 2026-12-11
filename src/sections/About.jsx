@@ -9,7 +9,14 @@ function About() {
   const { about } = useContent()
   return (
     <div className={styles.about}>
-      <Reveal className={styles.picture} depth={1.6}>
+      <Reveal
+        className={styles.picture}
+        depth={1.6}
+        // cover: the edge light and sheen are drawn on top, so they also work
+        // once a real photo is inside
+        data-lit="surface"
+        data-lit-cover
+      >
         <Picture src={about.image} alt={about.imageAlt} />
       </Reveal>
       <div>
