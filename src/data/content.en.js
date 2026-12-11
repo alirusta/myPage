@@ -2,16 +2,22 @@
 // same shape, so every change here needs the matching change there.
 // Everything marked "Placeholder" is still dummy content.
 
-import { metaByLanguage } from './meta.js'
+// Titles and descriptions live in meta.js (the build reads them from there)
 
-// Title and description live in meta.js (the build reads them from there)
-export const meta = metaByLanguage.en
+// Impressum and privacy policy: own file, used by the legal pages
+export { legal } from './legal.en.js'
 
-// Texts outside the sections: nav aria-label and the language toggle
+// Texts outside the sections: nav, language toggle, legal links
 export const ui = {
   navLabel: 'Section navigation',
   // Describes the action, so it names the language you switch to
   switchLanguage: 'Switch to German',
+  // Link pair to the legal pages, on every view
+  legalLabel: 'Legal',
+  impressum: 'Legal notice',
+  privacy: 'Privacy',
+  // Header link on the legal pages, back to the onepager
+  back: 'Back',
 }
 
 export const hero = {

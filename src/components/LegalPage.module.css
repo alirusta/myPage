@@ -1,0 +1,114 @@
+/* Legal pages: one readable column, max ~70 characters per line */
+
+.header {
+  display: flex;
+  align-items: center;
+  /* same height as the language toggle's row */
+  min-height: calc(var(--space-5) * 2 + 2.25rem);
+  padding-inline: var(--space-5);
+}
+
+.back {
+  padding: var(--space-2) 0;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back:hover,
+.back:focus-visible {
+  color: var(--color-heading);
+}
+
+.main {
+  padding: var(--space-6) var(--space-5) var(--space-7);
+}
+
+.article {
+  max-width: 70ch;
+  margin-inline: auto;
+  line-height: 1.75;
+}
+
+.article h1 {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+}
+
+.article h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.article h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  color: var(--color-heading);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.article p,
+.article ul {
+  margin: 0 0 var(--space-3);
+}
+
+.article a {
+  color: var(--color-accent);
+}
+
+.section {
+  margin-top: var(--space-7);
+}
+
+.subsection h3 {
+  margin-top: var(--space-5);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.list {
+  padding-left: 1.25rem;
+}
+
+.list li + li {
+  margin-top: var(--space-1);
+}
+
+/* translation note and placeholder note, quiet but clearly set apart */
+.note,
+.placeholder {
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  border-radius: 4px;
+  background: var(--color-surface);
+  font-size: var(--fs-sm);
+}
+
+.placeholder {
+  border-left-color: var(--color-border);
+}
+
+.updated {
+  margin-top: var(--space-7);
+  font-size: var(--fs-sm);
+  opacity: 0.8;
+}
+
+@media (min-width: 640px) {
+  .header,
+  .main {
+    padding-inline: var(--space-7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
+  }
+}
