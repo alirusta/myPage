@@ -18,7 +18,9 @@ export const ui = {
   impressum: 'Impressum',
   privacy: 'Datenschutz',
   // Header link on the legal pages, back to the onepager
-  back: 'Back',
+  back: 'Back to site',
+  // Round button on the legal pages that scrolls back up
+  backToTop: 'Back to top',
 }
 
 export const hero = {

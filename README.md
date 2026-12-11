@@ -57,9 +57,10 @@ src/
   legal.jsx     entry point of the legal pages
   legal.server.jsx  server render of the legal pages (build only)
 scripts/        prerender.mjs: writes the prerendered legal pages into dist/
+                seo.mjs: SEO tags, robots.txt and sitemap.xml (build)
 index.html      the onepager
 impressum.html, datenschutz.html   the legal pages
-public/         static files (e.g. favicon.svg)
+public/         static files (e.g. favicon.svg, og-image.png for link previews)
 ```
 
 ## Horizontal vs. vertical
@@ -95,7 +96,7 @@ An `IntersectionObserver` keeps a set of lit elements that are on screen (plus 2
 | Variable                                        | Default                  | What it does                                                                       |
 | ----------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------- |
 | `--light-color`                                 | `255 255 255`            | Colour of the light (RGB, neutral white)                                           |
-| `--light-bg`                                    | `0.09`                   | Peak strength of the background glow (applied as the glow's opacity)               |
+| `--light-bg`                                    | `0.11`                   | Peak strength of the background glow (applied as the glow's opacity)               |
 | `--light-edge`                                  | `0.7`                    | Peak strength of a card's lit border                                               |
 | `--light-sheen`                                 | `0.06`                   | Peak strength of the light on a card's surface                                     |
 | `--light-inset`                                 | `0.6`                    | Strength of an inset's edge relative to `--light-edge`                             |
@@ -137,7 +138,7 @@ The section ids (`#kontakt`, `#ueber-mich`, ...) are the same in both languages 
 
 Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Pages serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
 
-Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a slim header with "← Back" to the onepager. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
+Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a fixed "← Back to site" pill top left that stays visible while scrolling, and a round back-to-top button bottom right that shows after about 400 px of scrolling. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
 
 The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable from every view. The labels are "Impressum · Datenschutz" in both languages, since those are the terms people and courts look for. In horizontal mode they're a pill fixed in the bottom left corner (bottom right got too close to the Contact buttons at 560 px height), in vertical mode a pill in the footer under Contact. The legal pages have the same footer. Both pills and the note boxes on the legal pages are lit (`data-lit="surface"`).
 
@@ -146,6 +147,12 @@ The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable fro
 The two legal pages are prerendered at build time so they work without JavaScript and for crawlers. `npm run build` runs `vite build` and then `scripts/prerender.mjs`, which bundles `src/legal.server.jsx`, renders each page with `react-dom/server` (`renderToString`) and writes the result into `dist/impressum.html` and `dist/datenschutz.html`. No extra dependency. The onepager is not prerendered. The dev server renders the legal pages in the browser as before.
 
 In the browser `legal.jsx` hydrates the prerendered HTML (`hydrateRoot`). The prerendered HTML is always English, the default. Hydration must start with the same text, so `LanguageProvider` (with `prerendered`) starts in English and switches to the saved language in a layout effect, before the first paint after hydration. Until then the browser could paint the English HTML, so the inline pre-paint script hides `#root` (class `lang-pending`) if the saved language isn't English, and the layout effect shows it again. English and no-JS visitors see the page right away. If the script bundle never loads, a 3 s timeout in the pre-paint script shows the page anyway.
+
+## SEO
+
+Each page gets its SEO tags straight in the HTML at build time (and in dev), from the `seo` plugin in `vite.config.js` and `scripts/seo.mjs`: canonical link, hreflang alternates for en, de and x-default (all one URL for now), Open Graph and Twitter card tags with `og-image.png`, and on the onepager a JSON-LD `Person`. Titles and descriptions come from `src/data/meta.js` (English, the default language). The same plugin writes `robots.txt` and `sitemap.xml` into `dist/`.
+
+All absolute URLs use `SITE_URL` in `src/data/site.js`. It's a placeholder (`https://example.com`) for now: **TODO** put the real domain there once it exists, nowhere else.
 
 ## Form errors
 
