@@ -74,14 +74,27 @@ Each entry needs `id`, `year`, `period`, `role`, `company` and `text` (1-2 lines
 
 ## Cursor light
 
-The cursor works as a soft white light (the native cursor stays). `CursorLight.jsx` puts two layers under the page: a large glow and a fine dot grid that's almost invisible until the light comes near. `src/lib/cursorLight.js` is the one shared tracker: the pointer and touch listeners only store the position, an rAF loop eases the light after it (about 100 ms), writes `--lx`/`--ly`/`--li` on `<html>` and stops once everything has settled.
+The cursor works as a soft white light (the native cursor stays). `CursorLight.jsx` puts two layers under the page: a large glow and a fine dot grid that's almost invisible until the light comes near. `src/lib/cursorLight.js` is the one shared tracker: the pointer and touch listeners only store the position, an rAF loop eases the light after it (about 100 ms), writes `--lx`/`--ly`/`--li` on the layer element (not on `<html>`: a custom property on the root would restyle the whole document every frame) and stops once everything has settled.
 
 Elements opt in with `data-lit`:
 
 - `data-lit="surface"` for cards (skill groups, portfolio cards, timeline cards, the form panel): the border lights up on the side nearest the light, plus a faint sheen.
 - `data-lit="inset"` for parts inside cards (pills, previews, inputs, contact buttons, the send button): their own edge light at about 60 %, and a faint shadow on the far side, so they look slightly recessed. Add `data-lit-overlay` where the content would cover the effect, like images.
 
-The tracker caches their rects, refreshes them on resize and scroll (also while the horizontal track moves under a still cursor), and only updates elements near the light. On touch screens the light blooms at the finger, follows it, and fades out after release. It's off with reduced motion, fades when the mouse leaves the window and pauses in hidden tabs. The look is tuned with the `--light-*` variables in `global.css`.
+The tracker caches their rects, refreshes them on resize and scroll (also while the horizontal track moves under a still cursor), and only updates elements near the light. On touch screens the light blooms at the finger, follows it, and fades out after release. It's off with reduced motion, fades when the mouse leaves the window and pauses in hidden tabs. The look is tuned with the `--light-*` variables in `global.css`:
+
+| Variable                                  | Default                  | What it does                                                        |
+| ----------------------------------------- | ------------------------ | ------------------------------------------------------------------- |
+| `--light-color`                           | `255 255 255`            | Colour of the light (RGB, neutral white)                            |
+| `--light-bg`                              | `0.09`                   | Peak strength of the background glow                                |
+| `--light-edge`                            | `0.55`                   | Peak strength of a card's lit border                                |
+| `--light-sheen`                           | `0.06`                   | Peak strength of the light on a card's surface                      |
+| `--light-inset`                           | `0.6`                    | Strength of an inset's edge relative to `--light-edge`              |
+| `--light-radius` / `--light-radius-touch` | `360px` / `460px`        | How far the light reaches onto cards (mouse / finger)               |
+| `--light-glow-size`                       | `1100px`                 | Diameter of the background glow                                     |
+| `--light-grid` / `--light-dot`            | `23px` / white at `0.26` | Spacing and colour of the dots                                      |
+| `--light-grid-base`                       | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible) |
+| `--light-reveal`                          | `300px`                  | Radius in which the light reveals the grid                          |
 
 ## Editing content
 
