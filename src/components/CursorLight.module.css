@@ -1,0 +1,87 @@
+/* Background layers of the cursor light, under all content. Everything here
+   moves with transform only, so following the cursor needs no repaint. */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Dot grid, almost invisible on its own */
+.grid,
+.revealGrid {
+  position: absolute;
+  background-image: radial-gradient(
+    circle,
+    var(--light-dot) 0.9px,
+    transparent 1.4px
+  );
+  background-size: var(--light-grid) var(--light-grid);
+}
+
+.grid {
+  inset: 0;
+  opacity: var(--light-grid-base);
+}
+
+/* Large soft glow, centred on the light */
+.glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--light-glow-size);
+  height: var(--light-glow-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--light-color) / var(--light-bg)),
+    rgb(var(--light-color) / calc(var(--light-bg) * 0.4)) 35%,
+    rgb(var(--light-color) / calc(var(--light-bg) * 0.12)) 70%,
+    transparent
+  );
+  opacity: var(--li, 0);
+  transform: translate(
+    calc(var(--lx, -100vw) - 50%),
+    calc(var(--ly, -100vh) - 50%)
+  );
+  will-change: transform, opacity;
+}
+
+/* Round window (~300 px radius) with a soft edge that reveals the grid */
+.reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--light-reveal) * 2);
+  height: calc(var(--light-reveal) * 2);
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  opacity: var(--li, 0);
+  transform: translate(
+    calc(var(--lx, -100vw) - var(--light-reveal)),
+    calc(var(--ly, -100vh) - var(--light-reveal))
+  );
+  will-change: transform, opacity;
+}
+
+/* Viewport-sized grid, shifted back by the window's offset so the dots don't
+   move with the light */
+.revealGrid {
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(
+    calc(var(--light-reveal) - var(--lx, 0px)),
+    calc(var(--light-reveal) - var(--ly, 0px))
+  );
+}
+
+/* Phones: a bigger light around the thumb */
+:global(html[data-light='touch']) .glow {
+  width: calc(var(--light-glow-size) * 0.8);
+  height: calc(var(--light-glow-size) * 0.8);
+}

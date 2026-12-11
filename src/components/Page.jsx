@@ -10,6 +10,7 @@ import Nav from './Nav.jsx'
 import LanguageToggle from './LanguageToggle.jsx'
 import SectionFrame from './SectionFrame.jsx'
 import SmoothScroll from './SmoothScroll.jsx'
+import CursorLight from './CursorLight.jsx'
 import { NavContext } from './layoutContext.js'
 import {
   HORIZONTAL_QUERY,
@@ -247,6 +248,7 @@ function Page() {
   return (
     <NavContext.Provider value={{ goTo, lenisRef }}>
       <SmoothScroll lenisRef={lenisRef} />
+      <CursorLight />
       <Nav
         items={items}
         active={active}

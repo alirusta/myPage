@@ -194,6 +194,7 @@ function ContactForm() {
     onBlur: handleBlur,
     'aria-invalid': errors[name] ? true : undefined,
     'aria-describedby': errors[name] ? errorId(name) : undefined,
+    'data-lit': 'inset',
   })
 
   const label = (name, extra) => (
@@ -209,6 +210,7 @@ function ContactForm() {
     <form
       ref={formRef}
       className={styles.form}
+      data-lit="surface"
       onSubmit={handleSubmit}
       noValidate
       aria-label={text.title}
@@ -310,7 +312,12 @@ function ContactForm() {
       )}
 
       <div className={styles.footer}>
-        <button type="submit" className={styles.submit} disabled={sending}>
+        <button
+          type="submit"
+          className={styles.submit}
+          data-lit="inset"
+          disabled={sending}
+        >
           {sending ? text.sending : text.submit}
         </button>
         <div className={styles.status}>

@@ -21,8 +21,9 @@ function Portfolio() {
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.card}
+            data-lit="surface"
           >
-            <div className={styles.image}>
+            <div className={styles.image} data-lit="inset" data-lit-overlay>
               <Picture
                 src={project.image}
                 alt={`${portfolio.previewAlt} ${project.title}`}

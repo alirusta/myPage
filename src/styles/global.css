@@ -33,10 +33,34 @@
   --content-width: 1100px;
   --nav-height: 4.5rem;
 
+  /* Cursor light (see CursorLight.jsx / lib/cursorLight.js) */
+  --light-color: 255 255 255;
+  --light-bg: 0.09;
+  --light-edge: 0.55;
+  --light-sheen: 0.06;
+  --light-inset: 0.6;
+  --light-radius: 360px;
+  --light-radius-touch: 460px;
+  --light-glow-size: 1100px;
+  --light-reveal: 300px;
+  --light-grid: 23px;
+  /* Grid opacity away from the light: just a trace (about +2 of 255 levels) */
+  --light-grid-base: 0.03;
+  --light-dot: rgb(255 255 255 / 0.26);
+
   color-scheme: dark;
   font: 400 var(--fs-base) / 1.6 var(--font-sans);
   color: var(--color-text);
-  background: var(--color-bg);
+  /* On the root, not on body: the root background is painted under
+     everything, also under the cursor light layer (z-index -1) */
+  background:
+    radial-gradient(
+        60rem 40rem at 10% 0%,
+        rgb(122 162 255 / 0.1),
+        transparent 70%
+      )
+      fixed,
+    var(--color-bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -47,14 +71,6 @@
 
 body {
   margin: 0;
-  background:
-    radial-gradient(
-        60rem 40rem at 10% 0%,
-        rgb(122 162 255 / 0.1),
-        transparent 70%
-      )
-      fixed,
-    var(--color-bg);
 }
 
 h1,
@@ -96,4 +112,100 @@ a {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* --- Cursor light on cards and their parts -------------------------------
+   The tracker sets --mx/--my (light relative to the element), --dx/--dy
+   (direction to the light) and --lit (0..1) on elements near the light.
+   The light layers sit under the content, so text contrast never drops. */
+
+/* Surfaces (cards): edge light on the side nearest the light, faint sheen */
+:where([data-lit='surface']) {
+  position: relative;
+}
+
+[data-lit='surface'] {
+  isolation: isolate;
+}
+
+[data-lit='surface']::before,
+[data-lit='surface']::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  opacity: var(--lit, 0);
+  pointer-events: none;
+}
+
+/* the 1 px border ring: a radial gradient masked to the border only */
+[data-lit='surface']::before {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(
+    circle var(--light-radius) at calc(var(--mx, -999px) + 1px)
+      calc(var(--my, -999px) + 1px),
+    rgb(var(--light-color) / var(--light-edge)),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* sheen on the surface, behind the card's content (z-index -1 inside the
+   isolated card) */
+[data-lit='surface']::after {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle calc(var(--light-radius) * 0.8) at var(--mx, -999px)
+      var(--my, -999px),
+    rgb(var(--light-color) / var(--light-sheen)),
+    transparent 70%
+  );
+}
+
+/* Insets (parts inside cards): their own edge light at ~60 % strength on the
+   side facing the light, and a very faint shadow on the side facing away, so
+   they read as slightly recessed. Inset shadows paint under the content. */
+[data-lit='inset'] {
+  --lit-shadow:
+    inset calc(var(--dx, 0) * -1px) calc(var(--dy, 0) * -1px) 0
+      rgb(
+        var(--light-color) /
+          calc(var(--lit, 0) * var(--light-edge) * var(--light-inset))
+      ),
+    inset calc(var(--dx, 0) * 3px) calc(var(--dy, 0) * 3px) 6px -2px
+      rgb(0 0 0 / calc(var(--lit, 0) * 0.35));
+
+  box-shadow: var(--lit-shadow);
+}
+
+/* Insets whose content would cover the shadow (e.g. images): the light goes
+   on an overlay above it instead. Only for parts without text */
+[data-lit-overlay] {
+  position: relative;
+  box-shadow: none;
+}
+
+[data-lit-overlay]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--lit-shadow);
+  background: radial-gradient(
+    circle calc(var(--light-radius) * 0.7) at var(--mx, -999px)
+      var(--my, -999px),
+    rgb(
+      var(--light-color) /
+        calc(var(--lit, 0) * var(--light-sheen) * var(--light-inset) * 2)
+    ),
+    transparent 70%
+  );
+  pointer-events: none;
 }
