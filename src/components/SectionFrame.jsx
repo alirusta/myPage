@@ -1,4 +1,5 @@
 import { SectionContext, useHorizontal, useNav } from './layoutContext.js'
+import HeroDots from './HeroDots.jsx'
 import styles from './SectionFrame.module.css'
 
 // Frame around each section: sets the id and label and passes its index on via context.
@@ -40,6 +41,7 @@ function SectionFrame({
         className={className}
         onFocus={handleFocus}
       >
+        {hero && <HeroDots />}
         <div className={styles.inner}>{children}</div>
       </section>
     </SectionContext.Provider>
