@@ -1,0 +1,60 @@
+.links {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+.sep {
+  padding-inline: var(--space-1);
+  opacity: 0.6;
+}
+
+/* padding for a usable hit area, the text itself stays small */
+.links a {
+  padding: var(--space-2) var(--space-1);
+  color: var(--color-text);
+  opacity: 0.75;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.links a:hover,
+.links a:focus-visible,
+.links a[aria-current='page'] {
+  opacity: 1;
+  color: var(--color-heading);
+}
+
+/* Horizontal mode: bottom left corner, in the stage's bottom padding. Bottom
+   right would sit next to the Contact buttons at short heights. A faint
+   backing keeps it readable when a card slides past underneath */
+.corner {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-2);
+  z-index: 10;
+  padding-inline: var(--space-2);
+  border-radius: 999px;
+  background: rgb(13 15 19 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.footerWrap {
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.footer {
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a {
+    transition: none;
+  }
+}

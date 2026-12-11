@@ -49,10 +49,16 @@ src/
   sections/     one file per section, order in index.js
   hooks/        media query hooks, useLanguage (language state)
   lib/          contact form: validation rules (zod), error codes, sending to the backend
-  data/         content.en.js and content.de.js with all texts, content.js registers them
+  data/         content.en.js and content.de.js with all texts, content.js registers them,
+                legal.de.js / legal.en.js (Impressum, privacy), meta.js (page titles)
   styles/       global.css (colors, spacing, fonts as CSS variables)
   App.jsx       root component
-  main.jsx      entry point
+  main.jsx      entry point of the onepager
+  legal.jsx     entry point of the legal pages
+  legal.server.jsx  server render of the legal pages (build only)
+scripts/        prerender.mjs: writes the prerendered legal pages into dist/
+index.html      the onepager
+impressum.html, datenschutz.html   the legal pages
 public/         static files (e.g. favicon.svg)
 ```
 
@@ -102,17 +108,33 @@ All texts, skills, experience entries, projects and contact details (email, What
 
 Put images (portrait, project screenshots) in `public/` and add the path in both files, e.g. `image: '/ali.jpg'`.
 
-The page title and description per language are in `src/data/meta.js` (the content files point to it). They live apart on purpose: `vite.config.js` imports that file, and changing a file the config imports restarts the dev server.
+The page titles and descriptions per page and language are in `src/data/meta.js`. They live apart on purpose: `vite.config.js` imports that file, and changing a file the config imports restarts the dev server.
+
+Impressum and privacy policy texts are in `src/data/legal.de.js` (German, binding) and `src/data/legal.en.js` (translation). They're templates for now: everything in `[brackets]` is a placeholder and needs real data and a legal check before going live.
 
 The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and must match `src/validation/contact.js` in the backend.
 
 ## Language
 
-The site is English by default. The "EN / DE" button in the top right switches to German. The choice is saved in `localStorage` (key `lang`), and `<html lang>`, the page title and the meta description follow it. A small inline script (added to `index.html` by a plugin in `vite.config.js`, titles taken from `src/data/meta.js`) sets them from the saved language before the app loads, so the tab doesn't flash the English title. On a switch the hero tagline crossfades; its word-by-word animation only plays on the first load. `src/hooks/useLanguage.js` holds the state, `LanguageProvider` wraps the app. Components get their texts with `useContent()`.
+The site is English by default. The "EN / DE" button in the top right switches to German. The choice is saved in `localStorage` (key `lang`), and `<html lang>`, the page title and the meta description follow it. A small inline script (added to every HTML page by a plugin in `vite.config.js`, titles taken from `src/data/meta.js`) sets them from the saved language before the app loads, so the tab doesn't flash the English title. On a switch the hero tagline crossfades; its word-by-word animation only plays on the first load. `src/hooks/useLanguage.js` holds the state, `LanguageProvider` wraps the app. Components get their texts with `useContent()`.
 
 To add a language: create `content.xx.js` with the same shape, register it in `src/data/content.js`. The toggle flips between two languages, so a third one needs a small change in `LanguageToggle`.
 
 The section ids (`#kontakt`, `#ueber-mich`, ...) are the same in both languages so links keep working.
+
+## Legal pages
+
+Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Pages serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
+
+Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a slim header with "← Back" to the onepager. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
+
+The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable from every view. The labels are "Impressum · Datenschutz" in both languages, since those are the terms people and courts look for. In horizontal mode they're fixed in the bottom left corner (bottom right got too close to the Contact buttons at 560 px height), in vertical mode they're a footer under Contact. The legal pages have the same footer.
+
+### Prerendering
+
+The two legal pages are prerendered at build time so they work without JavaScript and for crawlers. `npm run build` runs `vite build` and then `scripts/prerender.mjs`, which bundles `src/legal.server.jsx`, renders each page with `react-dom/server` (`renderToString`) and writes the result into `dist/impressum.html` and `dist/datenschutz.html`. No extra dependency. The onepager is not prerendered. The dev server renders the legal pages in the browser as before.
+
+In the browser `legal.jsx` hydrates the prerendered HTML (`hydrateRoot`). The prerendered HTML is always English, the default. Hydration must start with the same text, so `LanguageProvider` (with `prerendered`) starts in English and switches to the saved language in a layout effect, before the first paint after hydration. Until then the browser could paint the English HTML, so the inline pre-paint script hides `#root` (class `lang-pending`) if the saved language isn't English, and the layout effect shows it again. English and no-JS visitors see the page right away. If the script bundle never loads, a 3 s timeout in the pre-paint script shows the page anyway.
 
 ## Form errors
 
@@ -146,8 +168,12 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | Reveal                    | Fades content in once when it comes into view, from a small offset, then leaves it in place                                                                          |
 | AnimatedHeadline          | Hero tagline: BlurText on first load, a short crossfade on language switch, no animation with reduced motion                                                         |
 | --pace / --drift / --step | CSS variables of the timeline: scroll per step, the most the glowing tip may drift right, and the distance between dots                                              |
-| Saved-language plugin     | Small Vite plugin in `vite.config.js`. Writes an inline script into `index.html` that sets title, meta description and `lang` from `localStorage` before first paint |
-| meta.js                   | `src/data/meta.js`: page title and description per language, plus the `lang` storage key. Kept small so editing content doesn't restart the dev server               |
+| Impressum                 | Legal notice German law requires on a website: who runs it and how to reach them (§ 5 DDG)                                                                           |
+| Datenschutzerklärung      | Privacy policy under the GDPR (DSGVO): what data the site processes, why, and your rights                                                                            |
+| Prerender / hydration     | Prerender: render React to HTML at build time. Hydration: React attaches to that HTML in the browser instead of rebuilding it, so the two have to match              |
+| Multi-page build          | Vite building several HTML entries at once (here the onepager and the two legal pages) that share code                                                               |
+| Saved-language plugin     | Small Vite plugin in `vite.config.js`. Writes an inline script into every page, which sets title, meta description and `lang` from `localStorage` before first paint |
+| meta.js                   | `src/data/meta.js`: title and description per page and language, plus the `lang` storage key. Kept small so editing content doesn't restart the dev server           |
 | Timeline                  | The Experience section as a scroll-drawn "metro" line with stops (dot, stem, card)                                                                                   |
 | Stop / stem / elbow       | In `Timeline`: a stop is one entry; the stem is the line from its dot to the card, the elbow its 90° bend                                                            |
 | Cursor light              | The white light that follows the cursor (or finger). `CursorLight.jsx` draws the glow and dot grid, `lib/cursorLight.js` tracks the position                         |

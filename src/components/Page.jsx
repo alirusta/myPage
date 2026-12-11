@@ -11,6 +11,7 @@ import LanguageToggle from './LanguageToggle.jsx'
 import SectionFrame from './SectionFrame.jsx'
 import SmoothScroll from './SmoothScroll.jsx'
 import CursorLight from './CursorLight.jsx'
+import LegalLinks from './LegalLinks.jsx'
 import { NavContext } from './layoutContext.js'
 import {
   HORIZONTAL_QUERY,
@@ -265,6 +266,9 @@ function Page() {
           frames
         )}
       </main>
+      {/* Impressum · Datenschutz: corner in horizontal mode, footer under
+          Contact in vertical mode */}
+      <LegalLinks variant={horizontal ? 'corner' : 'footer'} />
     </NavContext.Provider>
   )
 }
