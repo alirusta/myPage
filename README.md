@@ -89,7 +89,7 @@ An `IntersectionObserver` keeps a set of lit elements that are on screen (plus 2
 | Variable                                  | Default                  | What it does                                                           |
 | ----------------------------------------- | ------------------------ | ---------------------------------------------------------------------- |
 | `--light-color`                           | `255 255 255`            | Colour of the light (RGB, neutral white)                               |
-| `--light-bg`                              | `0.09`                   | Peak strength of the background glow                                   |
+| `--light-bg`                              | `0.09`                   | Peak strength of the background glow (applied as the glow's opacity)   |
 | `--light-edge`                            | `0.7`                    | Peak strength of a card's lit border                                   |
 | `--light-sheen`                           | `0.06`                   | Peak strength of the light on a card's surface                         |
 | `--light-inset`                           | `0.6`                    | Strength of an inset's edge relative to `--light-edge`                 |
@@ -98,6 +98,8 @@ An `IntersectionObserver` keeps a set of lit elements that are on screen (plus 2
 | `--light-grid` / `--light-dot`            | `23px` / white at `0.34` | Spacing and colour of the dots                                         |
 | `--light-grid-base`                       | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible)    |
 | `--light-reveal`                          | `170px`                  | Radius in which the light reveals the grid (fades out from the middle) |
+
+Why the glow's gradient is full white and `--light-bg` is its opacity: very low alpha values in a gradient tail round to black in 8 bit, which drew a faint dark ring (1 level) around the light. The light must only ever add brightness.
 
 ## Editing content
 
