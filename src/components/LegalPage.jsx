@@ -50,12 +50,14 @@ function LegalPage({ page }) {
   return (
     <>
       <CursorLight />
-      <LanguageToggle autoHide />
+      {/* Back first in the DOM so it is the first Tab stop (the toggle is
+          positioned top right by its own CSS) */}
       <header className={styles.header}>
         <a href="/" className={styles.back}>
           <span aria-hidden="true">←</span> {ui.back}
         </a>
       </header>
+      <LanguageToggle autoHide />
       <main className={styles.main}>
         <article className={styles.article}>
           <h1>{doc.title}</h1>
