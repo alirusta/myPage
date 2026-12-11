@@ -113,6 +113,23 @@ The gradient itself is full white and each element's opacity sets the strength (
 
 The light isn't snapped to the dots. With the flat middle of the falloff, the dot nearest the cursor is the brightest anyway, and snapping would make the light jump in 23 px steps.
 
+## Hero dots and portrait
+
+Two effects ride on the cursor light, without a pointer loop of their own.
+
+**Hero dot field** (`HeroDots.jsx`, in the hero frame). The idle dots are a CSS gradient on the same 23 px grid. A small canvas, only as big as the light's reach, draws the dots near the light: brighter, a bit bigger, with a slow wave running outwards (about 2.5 px push), faded with the same falloff. It gets the position from `subscribeLight` in `cursorLight.js`. The loop only runs while the hero is on screen, the tab is visible and the light is on, and the canvas is cleared when it stops. DPR is capped at 2. On touch the field is static and reacts while a finger is down. With reduced motion there's no wave and no easing: the dots just brighten near the pointer (plain pointer events, because the tracker is off).
+
+**Portrait** (`About.jsx`). Two stacked copies of the picture: grey underneath, colour on top. The colour layer is masked with a radial gradient at `--mx`/`--my` and its opacity is `--lit`, so it fades in and out with the light (on touch: tap or drag colours it, slow fade back to grey). With reduced motion the light is off, so hovering swaps to colour instantly. There's no photo yet: `about.image` is `null`, so the placeholder is shown. Put the photo in `public/` and set the path in both content files.
+
+| Token                | Where                            | Default | What it does                                                                                                         |
+| -------------------- | -------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `--portrait-reveal`  | `About.module.css` (`.picture`)  | `160px` | Radius of the colour circle on the portrait, about 2x the glow's diameter. The soft edge reaches about 1.35x further |
+| `--hero-dots-base`   | `HeroDots.module.css` (`.field`) | `0.4`   | Opacity of the idle dots (times `--light-dot`)                                                                       |
+| `--hero-dots-peak`   | `HeroDots.module.css` (`.field`) | `0.55`  | Peak alpha of the dots at the light                                                                                  |
+| `--hero-dots-ripple` | `HeroDots.module.css` (`.field`) | `2.5px` | How far the wave pushes the dots                                                                                     |
+
+The dots use `--light-grid`, `--light-radius` and the same falloff as the light.
+
 ## Editing content
 
 All texts, skills, experience entries, projects and contact details (email, WhatsApp number) are in two files, one per language: `src/data/content.en.js` and `src/data/content.de.js`. They have the same shape, so change both when you edit something. The form texts, error messages and the WhatsApp prefill text are in there too.
@@ -190,6 +207,7 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | Cursor light              | The white light that follows the cursor (or finger). `CursorLight.jsx` draws the glow and dot grid, `lib/cursorLight.js` tracks the position                         |
 | data-lit                  | Attribute that opts an element into the cursor light: `surface` (containers), `inset` (parts inside them) or `rim` (filled buttons)                                  |
 | IntersectionObserver      | Browser API that reports when elements enter or leave the viewport. The light uses it to only measure lit elements that are on screen                                |
+| Dot field                 | The hero background: the light's dot grid, with dots near the cursor brighter and a slow wave running outwards. HeroDots.jsx                                         |
 | Lerp                      | Moving a fraction of the remaining distance each frame (here 0.18), so the light eases after the cursor                                                              |
 | rAF                       | `requestAnimationFrame`: runs code right before the next frame. The light's loop uses it and stops when there's nothing to do                                        |
 | Wide section              | Section marked `wide` in `sections/index.js`. In horizontal mode it can be wider than the stage                                                                      |
