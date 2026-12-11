@@ -9,6 +9,45 @@
   aspect-ratio: 4 / 5;
   /* same as the picture, so the lit edge follows its corners */
   border-radius: var(--radius);
+  /* Radius of the colour circle around the light. The soft edge reaches a
+     little further (about 1.35x). Roughly 2x the glow's diameter, so it's
+     clearly bigger than the light */
+  --portrait-reveal: 160px;
+}
+
+.picture .grey,
+.picture .colour {
+  position: absolute;
+  inset: 0;
+}
+
+.picture .grey {
+  filter: grayscale(1);
+}
+
+/* Colour layer: only visible inside the light. --lit (0..1) fades it in and
+   out, --mx/--my place the circle. Same falloff as the other light effects */
+.picture .colour {
+  opacity: var(--lit, 0);
+  -webkit-mask-image: radial-gradient(
+    circle calc(var(--portrait-reveal) * 1.35) at var(--mx, -999px)
+      var(--my, -999px),
+    var(--light-falloff)
+  );
+  mask-image: radial-gradient(
+    circle calc(var(--portrait-reveal) * 1.35) at var(--mx, -999px)
+      var(--my, -999px),
+    var(--light-falloff)
+  );
+}
+
+/* Reduced motion: the light is off, so hovering swaps to colour, no fade */
+@media (prefers-reduced-motion: reduce) {
+  .picture:hover .colour {
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 .text {
