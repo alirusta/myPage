@@ -37,8 +37,10 @@
   background: radial-gradient(
     closest-side,
     rgb(var(--light-color) / var(--light-bg)),
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.4)) 35%,
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.12)) 70%,
+    rgb(var(--light-color) / calc(var(--light-bg) * 0.6)) 22%,
+    rgb(var(--light-color) / calc(var(--light-bg) * 0.3)) 45%,
+    rgb(var(--light-color) / calc(var(--light-bg) * 0.1)) 70%,
+    rgb(var(--light-color) / calc(var(--light-bg) * 0.02)) 88%,
     transparent
   );
   opacity: var(--li, 0);
@@ -49,7 +51,8 @@
   will-change: transform, opacity;
 }
 
-/* Round window (~300 px radius) with a soft edge that reveals the grid */
+/* Round window (--light-reveal radius) that reveals the grid. The mask fades
+   from the middle out, so the dots pop in softly instead of at a hard edge */
 .reveal {
   position: absolute;
   top: 0;
@@ -57,8 +60,20 @@
   width: calc(var(--light-reveal) * 2);
   height: calc(var(--light-reveal) * 2);
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
-  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgb(0 0 0 / 0.75) 40%,
+    rgb(0 0 0 / 0.3) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgb(0 0 0 / 0.75) 40%,
+    rgb(0 0 0 / 0.3) 75%,
+    transparent 100%
+  );
   opacity: var(--li, 0);
   transform: translate(
     calc(var(--lx, -100vw) - var(--light-reveal)),
