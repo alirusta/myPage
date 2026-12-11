@@ -73,6 +73,12 @@ body {
   margin: 0;
 }
 
+/* Prerendered legal pages while the saved language differs from the prerendered
+   one: hidden until hydration has switched (class set by the pre-paint script) */
+html.lang-pending #root {
+  visibility: hidden;
+}
+
 h1,
 h2,
 h3 {
