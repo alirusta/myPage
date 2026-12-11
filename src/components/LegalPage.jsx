@@ -1,0 +1,86 @@
+import CursorLight from './CursorLight.jsx'
+import LanguageToggle from './LanguageToggle.jsx'
+import LegalLinks from './LegalLinks.jsx'
+import { useContent } from '../hooks/useLanguage.js'
+import styles from './LegalPage.module.css'
+
+// One block of legal text: paragraph, lines (an address), list or link
+function Block({ block }) {
+  if (block.lines) {
+    return (
+      <p className={styles.lines}>
+        {block.lines.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
+      </p>
+    )
+  }
+  if (block.items) {
+    return (
+      <ul className={styles.list}>
+        {block.items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+  if (block.href) {
+    return (
+      <p>
+        <a href={block.href} target="_blank" rel="noreferrer noopener">
+          {block.text}
+        </a>
+      </p>
+    )
+  }
+  return <p>{block.text}</p>
+}
+
+const Blocks = ({ blocks = [] }) =>
+  blocks.map((block) => <Block key={block.id} block={block} />)
+
+// Impressum or Datenschutz: its own page (impressum.html / datenschutz.html)
+// with normal top-to-bottom scrolling, the same background, cursor light and
+// language toggle as the onepager, and a slim header back to it.
+// The texts come from legal.de.js / legal.en.js.
+function LegalPage({ page }) {
+  const { ui, legal } = useContent()
+  const doc = legal[page]
+
+  return (
+    <>
+      <CursorLight />
+      <LanguageToggle autoHide />
+      <header className={styles.header}>
+        <a href="/" className={styles.back}>
+          <span aria-hidden="true">←</span> {ui.back}
+        </a>
+      </header>
+      <main className={styles.main}>
+        <article className={styles.article}>
+          <h1>{doc.title}</h1>
+          {legal.bindingNote && (
+            <p className={styles.note}>{legal.bindingNote}</p>
+          )}
+          <p className={styles.placeholder}>{legal.placeholderNote}</p>
+          {doc.sections.map((section) => (
+            <section key={section.id} className={styles.section}>
+              <h2>{section.title}</h2>
+              <Blocks blocks={section.blocks} />
+              {section.subsections?.map((sub) => (
+                <div key={sub.id} className={styles.subsection}>
+                  <h3>{sub.title}</h3>
+                  <Blocks blocks={sub.blocks} />
+                </div>
+              ))}
+            </section>
+          ))}
+          <p className={styles.updated}>{legal.updated}</p>
+        </article>
+      </main>
+      <LegalLinks variant="footer" current={page} />
+    </>
+  )
+}
+
+export default LegalPage

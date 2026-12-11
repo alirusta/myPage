@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { content } from '../data/content.js'
+import { metaByPage } from '../data/meta.js'
 import {
   LanguageContext,
   isLanguage,
@@ -9,7 +10,8 @@ import {
 
 // Holds the current language, saves it and keeps <html lang>, the page title
 // and the meta description in sync.
-function LanguageProvider({ children }) {
+// `page` picks the title from meta.js: "home", "impressum" or "datenschutz".
+function LanguageProvider({ page = 'home', children }) {
   const [lang, setLangState] = useState(readStoredLanguage)
 
   const setLang = useCallback((next) => {
@@ -26,11 +28,12 @@ function LanguageProvider({ children }) {
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang
-    document.title = text.meta.title
+    const meta = metaByPage[page][lang]
+    document.title = meta.title
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', text.meta.description)
-  }, [lang, text])
+      ?.setAttribute('content', meta.description)
+  }, [lang, page])
 
   const value = useMemo(
     () => ({ lang, setLang, content: text }),
