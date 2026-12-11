@@ -39,14 +39,27 @@
   --light-edge: 0.7;
   --light-sheen: 0.06;
   --light-inset: 0.6;
-  --light-radius: 230px;
-  --light-radius-touch: 300px;
-  --light-glow-size: 450px;
-  --light-reveal: 170px;
+  --light-radius: 110px;
+  --light-radius-touch: 160px;
+  --light-glow-size: 110px;
+  --light-glow-size-touch: 140px;
+  --light-reveal: 40px;
+  --light-reveal-touch: 56px;
   --light-grid: 23px;
   /* Grid opacity away from the light: just a trace (about +2 of 255 levels) */
   --light-grid-base: 0.03;
   --light-dot: rgb(255 255 255 / 0.34);
+  /* Falloff of every light gradient: a gaussian e^(-4.2r²) eased to 0 by
+     (1 - r⁴), in 10 % steps. Soft core, long thin tail, no kink at the end,
+     so there's no visible edge. Full white; the strength goes on the
+     element's opacity, so tiny alpha values can't round to a dark ring */
+  --light-falloff:
+    rgb(var(--light-color) / 1) 0%, rgb(var(--light-color) / 0.959) 10%,
+    rgb(var(--light-color) / 0.844) 20%, rgb(var(--light-color) / 0.68) 30%,
+    rgb(var(--light-color) / 0.498) 40%, rgb(var(--light-color) / 0.328) 50%,
+    rgb(var(--light-color) / 0.192) 60%, rgb(var(--light-color) / 0.097) 70%,
+    rgb(var(--light-color) / 0.04) 80%, rgb(var(--light-color) / 0.011) 90%,
+    rgb(var(--light-color) / 0) 100%;
 
   color-scheme: dark;
   font: 400 var(--fs-base) / 1.6 var(--font-sans);
@@ -145,7 +158,6 @@ a {
   content: '';
   position: absolute;
   border-radius: inherit;
-  opacity: var(--lit, 0);
   pointer-events: none;
 }
 
@@ -156,9 +168,9 @@ a {
   background: radial-gradient(
     circle var(--light-radius) at calc(var(--mx, -999px) + 1px)
       calc(var(--my, -999px) + 1px),
-    rgb(var(--light-color) / var(--light-edge)),
-    transparent 70%
+    var(--light-falloff)
   );
+  opacity: calc(var(--lit, 0) * var(--light-edge));
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -176,9 +188,9 @@ a {
   background: radial-gradient(
     circle calc(var(--light-radius) * 0.8) at var(--mx, -999px)
       var(--my, -999px),
-    rgb(var(--light-color) / var(--light-sheen)),
-    transparent 70%
+    var(--light-falloff)
   );
+  opacity: calc(var(--lit, 0) * var(--light-sheen));
 }
 
 /* Insets (parts inside cards): their own edge light at ~60 % strength on the
@@ -204,22 +216,27 @@ a {
   box-shadow: none;
 }
 
+[data-lit-overlay]::before,
 [data-lit-overlay]::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: var(--lit-shadow);
+  pointer-events: none;
+}
+
+/* sheen and edge shadow as two layers: the sheen's strength is its opacity */
+[data-lit-overlay]::before {
   background: radial-gradient(
     circle calc(var(--light-radius) * 0.7) at var(--mx, -999px)
       var(--my, -999px),
-    rgb(
-      var(--light-color) /
-        calc(var(--lit, 0) * var(--light-sheen) * var(--light-inset) * 2)
-    ),
-    transparent 70%
+    var(--light-falloff)
   );
-  pointer-events: none;
+  opacity: calc(var(--lit, 0) * var(--light-sheen) * var(--light-inset) * 2);
+}
+
+[data-lit-overlay]::after {
+  box-shadow: var(--lit-shadow);
 }
 
 /* Filled buttons (accent colour): only a white rim from the light, no sheen,
@@ -236,8 +253,7 @@ a {
   border-radius: inherit;
   background: radial-gradient(
     circle var(--light-radius) at var(--mx, -999px) var(--my, -999px),
-    rgb(var(--light-color) / var(--light-edge)),
-    transparent 70%
+    var(--light-falloff)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -246,7 +262,7 @@ a {
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  opacity: var(--lit, 0);
+  opacity: calc(var(--lit, 0) * var(--light-edge));
   pointer-events: none;
 }
 
