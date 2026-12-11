@@ -3,7 +3,14 @@ import styles from './SectionFrame.module.css'
 
 // Frame around each section: sets the id and label and passes its index on via context.
 
-function SectionFrame({ id, index, label, hero = false, children }) {
+function SectionFrame({
+  id,
+  index,
+  label,
+  hero = false,
+  wide = false,
+  children,
+}) {
   const horizontal = useHorizontal()
   const { goTo } = useNav()
 
@@ -22,6 +29,7 @@ function SectionFrame({ id, index, label, hero = false, children }) {
     styles.frame,
     horizontal ? styles.horizontal : styles.vertical,
     hero ? styles.hero : '',
+    wide ? styles.wide : '',
   ].join(' ')
 
   return (

@@ -58,11 +58,19 @@ public/         static files (e.g. favicon.svg)
 
 ## Horizontal vs. vertical
 
-From 1024 px width in landscape, and at least 560 px height, the page scrolls horizontally. You scroll down as usual, and a tall wrapper provides the scroll distance. Inside it a viewport-high stage sticks (`position: sticky`), and the track with the sections is moved to the left with `translateX`. Scrolling one viewport width moves one section.
+From 1024 px width in landscape, and at least 560 px height, the page scrolls horizontally. You scroll down as usual, and a tall wrapper provides the scroll distance. Inside it a viewport-high stage sticks (`position: sticky`), and the track with the sections is moved to the left with `translateX`. Scrolling 1 px down moves the track 1 px left. Most sections are one stage wide; Experience is wider and grows with its entries. `HorizontalScroller` measures the track and the section offsets on resize, sets the scroll length from that, and `goTo` and the nav highlight use the measured offsets. The stage has soft left and right edges (`mask-image`). Content fades in once when it comes into view and then stays put.
 
 On tablet, phone, in portrait and in short windows (under 560 px height) the page scrolls vertically as normal. Horizontal mode clips everything to one viewport height, so very short windows would cut sections off. Between 560 and 760 px height, compact-spacing rules (in `SectionFrame`, `SectionHeading`, `Portfolio` and `ContactForm`) reduce gaps, the portfolio previews and the message box, so every section still fits. The limit lives in `HORIZONTAL_QUERY` (`useMediaQuery.js`) and once more in `About.module.css`. Same with `prefers-reduced-motion`: then there's no Lenis and no animations.
 
 Jumps via the nav, links or the URL hash go through `goTo` in `Page.jsx`, because in horizontal mode the browser wouldn't jump to the right spot.
+
+In vertical mode the nav is a column of dots on the right edge, on top of the content (no gutter is reserved). Each dot has a 44 px hit area and an `aria-label`; devices that can hover also get a small tooltip.
+
+## Experience timeline
+
+`Timeline.jsx` shows the experience entries as a "metro" line. In horizontal mode the line runs through the middle of the stage with entries alternating above and below; in vertical mode it runs downwards. While you scroll, the line draws itself, and when its glowing tip reaches a stop the dot pops, the stem draws and the card fades in. Scrolling back reverses it. A large faint year sits behind each stop with a slight parallax. With reduced motion everything is static and visible.
+
+Each entry needs `id`, `year`, `period`, `role`, `company` and `text` (1-2 lines) in both content files. More entries make the section wider, nothing else has to change. The look is tuned with a few CSS variables at the top of `.metro` in `Timeline.module.css`: `--step` (distance between dots), `--pace` (scroll per step, 0.5 = half a step), `--drift` (how far the tip may move right; with many entries the scroll per step grows so the newest card stays on screen), `--tail` (extra scroll for the last card).
 
 ## Editing content
 
@@ -70,11 +78,13 @@ All texts, skills, experience entries, projects and contact details (email, What
 
 Put images (portrait, project screenshots) in `public/` and add the path in both files, e.g. `image: '/ali.jpg'`.
 
+The page title and description per language are in `src/data/meta.js` (the content files point to it). They live apart on purpose: `vite.config.js` imports that file, and changing a file the config imports restarts the dev server.
+
 The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and must match `src/validation/contact.js` in the backend.
 
 ## Language
 
-The site is English by default. The "EN / DE" button in the top right switches to German. The choice is saved in `localStorage` (key `lang`), and `<html lang>`, the page title and the meta description follow it. `src/hooks/useLanguage.js` holds the state, `LanguageProvider` wraps the app. Components get their texts with `useContent()`.
+The site is English by default. The "EN / DE" button in the top right switches to German. The choice is saved in `localStorage` (key `lang`), and `<html lang>`, the page title and the meta description follow it. A small inline script (added to `index.html` by a plugin in `vite.config.js`, titles taken from `src/data/meta.js`) sets them from the saved language before the app loads, so the tab doesn't flash the English title. On a switch the hero tagline crossfades; its word-by-word animation only plays on the first load. `src/hooks/useLanguage.js` holds the state, `LanguageProvider` wraps the app. Components get their texts with `useContent()`.
 
 To add a language: create `content.xx.js` with the same shape, register it in `src/data/content.js`. The toggle flips between two languages, so a third one needs a small change in `LanguageToggle`.
 
@@ -86,34 +96,41 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 
 ## Glossary
 
-| Term                     | Meaning                                                                                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lenis                    | Smooth scrolling library. Scrolls natively, so the scrollbar and keyboard keep working as usual                                                     |
-| Motion                   | Animation library (formerly Framer Motion), imported from `motion/react`                                                                            |
-| useScroll                | Motion hook that gives the scroll progress (0 to 1) for an element                                                                                  |
-| useTransform             | Motion hook that maps one value to another, e.g. scroll progress to a shift                                                                         |
-| Sticky stage / track     | In `HorizontalScroller`: the tall wrapper holds a viewport-high stage that sticks while scrolling. Inside it the track with the sections moves left |
-| translateX               | CSS shift left/right. Motion sets it on the track via `style={{ x }}`                                                                               |
-| CSS Modules              | `*.module.css`: class names only apply in the component that imports them                                                                           |
-| Honeypot                 | Hidden `website` field. People leave it empty, bots fill it in and get filtered out by the backend                                                  |
-| Turnstile                | Cloudflare captcha, optional. Returns a token that is sent along as `turnstileToken`                                                                |
-| zod                      | Library for validating data. Used here for the form fields                                                                                          |
-| aria-invalid             | Tells screen readers a field has an error. Also turns the field red                                                                                 |
-| aria-describedby         | Links a field to its error text so screen readers read it out                                                                                       |
-| Hash (URL #)             | The part of the URL after `#`, e.g. `/#kontakt`. Points to the section with that id                                                                 |
-| hashchange               | Browser event when the hash changes. `Page.jsx` then jumps to the section via `goTo`                                                                |
-| prefers-reduced-motion   | System setting "reduce motion". Then vertical, without Lenis and without animations                                                                 |
-| VITE_ env vars           | Env vars starting with `VITE_` end up in the frontend at build time, so they're public. No secrets here                                             |
-| React Bits / BlurText    | Collection of ready-made animations. BlurText brings the hero tagline in word by word out of a blur                                                 |
-| Page                     | Puts the page together and handles mode, nav jumps, hash and mode switches                                                                          |
-| HorizontalScroller       | Builds the horizontal mode (tall wrapper, sticky stage, track with `translateX`)                                                                    |
-| SmoothScroll             | Starts and stops Lenis                                                                                                                              |
-| SectionFrame             | Frame around a section with id and label, brings it into view on keyboard focus                                                                     |
-| Reveal                   | Fades content in while scrolling, tied to the scroll progress in horizontal mode                                                                    |
-| AnimatedHeadline         | Hero tagline with BlurText, no animation with reduced motion                                                                                        |
-| layoutContext            | Contexts for mode, section index and `goTo`, so props don't have to be passed through                                                               |
-| LanguageProvider         | Holds the current language (`en` or `de`), saves it in `localStorage` and sets `<html lang>`                                                        |
-| useLanguage / useContent | Hooks to read the language or just the texts for it, e.g. `const { contact } = useContent()`                                                        |
-| LanguageToggle           | The "EN / DE" button                                                                                                                                |
-| Field error code         | Short code like `too_short` that the backend and the zod schema use instead of text. The form translates it                                         |
-| localStorage             | Small storage in the browser that survives reloads. Used to remember the language                                                                   |
+| Term                      | Meaning                                                                                                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lenis                     | Smooth scrolling library. Scrolls natively, so the scrollbar and keyboard keep working as usual                                                                      |
+| Motion                    | Animation library (formerly Framer Motion), imported from `motion/react`                                                                                             |
+| useScroll                 | Motion hook that gives the scroll progress (0 to 1) for an element                                                                                                   |
+| useTransform              | Motion hook that maps one value to another, e.g. scroll progress to a shift                                                                                          |
+| Sticky stage / track      | In `HorizontalScroller`: the tall wrapper holds a viewport-high stage that sticks while scrolling. Inside it the track with the sections moves left                  |
+| translateX                | CSS shift left/right. Motion sets it on the track via `style={{ x }}`                                                                                                |
+| CSS Modules               | `*.module.css`: class names only apply in the component that imports them                                                                                            |
+| Honeypot                  | Hidden `website` field. People leave it empty, bots fill it in and get filtered out by the backend                                                                   |
+| Turnstile                 | Cloudflare captcha, optional. Returns a token that is sent along as `turnstileToken`                                                                                 |
+| zod                       | Library for validating data. Used here for the form fields                                                                                                           |
+| aria-invalid              | Tells screen readers a field has an error. Also turns the field red                                                                                                  |
+| aria-describedby          | Links a field to its error text so screen readers read it out                                                                                                        |
+| Hash (URL #)              | The part of the URL after `#`, e.g. `/#kontakt`. Points to the section with that id                                                                                  |
+| hashchange                | Browser event when the hash changes. `Page.jsx` then jumps to the section via `goTo`                                                                                 |
+| prefers-reduced-motion    | System setting "reduce motion". Then vertical, without Lenis and without animations                                                                                  |
+| VITE_ env vars            | Env vars starting with `VITE_` end up in the frontend at build time, so they're public. No secrets here                                                              |
+| React Bits / BlurText     | Collection of ready-made animations. BlurText brings the hero tagline in word by word out of a blur                                                                  |
+| Page                      | Puts the page together and handles mode, nav jumps, hash and mode switches                                                                                           |
+| HorizontalScroller        | Builds the horizontal mode (tall wrapper, sticky stage, track with `translateX`)                                                                                     |
+| SmoothScroll              | Starts and stops Lenis                                                                                                                                               |
+| SectionFrame              | Frame around a section with id and label, brings it into view on keyboard focus                                                                                      |
+| Reveal                    | Fades content in once when it comes into view, from a small offset, then leaves it in place                                                                          |
+| AnimatedHeadline          | Hero tagline: BlurText on first load, a short crossfade on language switch, no animation with reduced motion                                                         |
+| --pace / --drift / --step | CSS variables of the timeline: scroll per step, the most the glowing tip may drift right, and the distance between dots                                              |
+| Saved-language plugin     | Small Vite plugin in `vite.config.js`. Writes an inline script into `index.html` that sets title, meta description and `lang` from `localStorage` before first paint |
+| meta.js                   | `src/data/meta.js`: page title and description per language, plus the `lang` storage key. Kept small so editing content doesn't restart the dev server               |
+| Timeline                  | The Experience section as a scroll-drawn "metro" line with stops (dot, stem, card)                                                                                   |
+| Stop / stem / elbow       | In `Timeline`: a stop is one entry; the stem is the line from its dot to the card, the elbow its 90° bend                                                            |
+| Wide section              | Section marked `wide` in `sections/index.js`. In horizontal mode it can be wider than the stage                                                                      |
+| mask-image                | CSS mask. Fades the stage out at its left and right edges in horizontal mode                                                                                         |
+| layoutContext             | Contexts for mode, measured layout, section index and `goTo`, so props don't have to be passed through                                                               |
+| LanguageProvider          | Holds the current language (`en` or `de`), saves it in `localStorage` and sets `<html lang>`                                                                         |
+| useLanguage / useContent  | Hooks to read the language or just the texts for it, e.g. `const { contact } = useContent()`                                                                         |
+| LanguageToggle            | The "EN / DE" button. In vertical mode it slides away while scrolling down and returns on scroll up, so it never covers text                                         |
+| Field error code          | Short code like `too_short` that the backend and the zod schema use instead of text. The form translates it                                                          |
+| localStorage              | Small storage in the browser that survives reloads. Used to remember the language                                                                                    |

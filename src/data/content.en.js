@@ -2,10 +2,10 @@
 // same shape, so every change here needs the matching change there.
 // Everything marked "Placeholder" is still dummy content.
 
-export const meta = {
-  title: 'Ali – Web developer',
-  description: 'Ali – web developer: about me, skills, experience and projects',
-}
+import { metaByLanguage } from './meta.js'
+
+// Title and description live in meta.js (the build reads them from there)
+export const meta = metaByLanguage.en
 
 // Texts outside the sections: nav aria-label and the language toggle
 export const ui = {
@@ -84,9 +84,12 @@ export const experience = {
   label: 'Experience',
   eyebrow: '03',
   title: 'Experience',
+  // year: shown large and faint behind the entry in the timeline.
+  // text: keep it to 1-2 lines, the timeline cards cut off the rest.
   entries: [
     {
       id: 'company-a',
+      year: '2024',
       period: '2024 – present',
       role: 'Placeholder role',
       company: 'Company A',
@@ -94,6 +97,7 @@ export const experience = {
     },
     {
       id: 'company-b',
+      year: '2022',
       period: '2022 – 2024',
       role: 'Placeholder role',
       company: 'Company B',
@@ -101,6 +105,7 @@ export const experience = {
     },
     {
       id: 'course',
+      year: '2021',
       period: '2021 – 2022',
       role: 'Web development course',
       company: 'Placeholder',

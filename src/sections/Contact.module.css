@@ -1,8 +1,6 @@
 .contact {
   display: grid;
   gap: var(--space-6);
-  /* room for the dot navigation at the edge */
-  padding-right: var(--space-3);
 }
 
 .text {
@@ -34,6 +32,5 @@
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-8);
     align-items: center;
-    padding-right: 0;
   }
 }
