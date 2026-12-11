@@ -42,10 +42,11 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
       const sections = [...track.children]
       const offsets = sections.map((section) => section.offsetLeft)
       const widths = sections.map((section) => section.offsetWidth)
-      // The track's own laid-out width (max-content of the sections). Not
-      // scrollWidth: that would also count transformed children, e.g. the
-      // parallax years in the timeline
-      const trackWidth = track.offsetWidth
+      // End of the last section. Not track.offsetWidth: Firefox sizes the
+      // max-content track smaller than its flex sections. Not scrollWidth:
+      // that would also count transformed children, e.g. the timeline years
+      const last = sections.length - 1
+      const trackWidth = last < 0 ? 0 : offsets[last] + widths[last]
       const range = Math.max(0, trackWidth - stageWidth)
       maxX.set(range)
       // As much scroll distance as the track travels left, plus one viewport
@@ -63,6 +64,7 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
     const observer = new ResizeObserver(measure)
     observer.observe(sticky)
     observer.observe(track)
+    for (const section of track.children) observer.observe(section)
     return () => {
       observer.disconnect()
       layoutRef.current = null
