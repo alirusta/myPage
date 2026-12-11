@@ -37,6 +37,13 @@
   line-height: 1.15;
 }
 
+.article .subtitle {
+  margin: calc(var(--space-3) * -1) 0 var(--space-5);
+  color: var(--color-text);
+  font-size: var(--fs-lg);
+  font-style: italic;
+}
+
 .article h2 {
   margin: 0 0 var(--space-3);
   font-size: 1.35rem;

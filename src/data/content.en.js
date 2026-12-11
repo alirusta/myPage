@@ -14,8 +14,9 @@ export const ui = {
   switchLanguage: 'Switch to German',
   // Link pair to the legal pages, on every view
   legalLabel: 'Legal',
-  impressum: 'Legal notice',
-  privacy: 'Privacy',
+  // German terms in both languages: that's what the law and courts look for
+  impressum: 'Impressum',
+  privacy: 'Datenschutz',
   // Header link on the legal pages, back to the onepager
   back: 'Back',
 }
