@@ -55,6 +55,8 @@ src/
   App.jsx       root component
   main.jsx      entry point of the onepager
   legal.jsx     entry point of the legal pages
+  legal.server.jsx  server render of the legal pages (build only)
+scripts/        prerender.mjs: writes the prerendered legal pages into dist/
 index.html      the onepager
 impressum.html, datenschutz.html   the legal pages
 public/         static files (e.g. favicon.svg)
@@ -124,9 +126,15 @@ The section ids (`#kontakt`, `#ueber-mich`, ...) are the same in both languages 
 
 Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Pages serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
 
-Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a slim header with "← Back" to the onepager. The language choice is shared with the onepager. German is the main version; in English a note says only the German one is binding.
+Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a slim header with "← Back" to the onepager. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
 
-The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable from every view. In horizontal mode they're fixed in the bottom left corner (bottom right got too close to the Contact buttons at 560 px height), in vertical mode they're a footer under Contact. The legal pages have the same footer.
+The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable from every view. The labels are "Impressum · Datenschutz" in both languages, since those are the terms people and courts look for. In horizontal mode they're fixed in the bottom left corner (bottom right got too close to the Contact buttons at 560 px height), in vertical mode they're a footer under Contact. The legal pages have the same footer.
+
+### Prerendering
+
+The two legal pages are prerendered at build time so they work without JavaScript and for crawlers. `npm run build` runs `vite build` and then `scripts/prerender.mjs`, which bundles `src/legal.server.jsx`, renders each page with `react-dom/server` (`renderToString`) and writes the result into `dist/impressum.html` and `dist/datenschutz.html`. No extra dependency. The onepager is not prerendered. The dev server renders the legal pages in the browser as before.
+
+In the browser `legal.jsx` hydrates the prerendered HTML (`hydrateRoot`). The prerendered HTML is always English, the default. Hydration must start with the same text, so `LanguageProvider` (with `prerendered`) starts in English and switches to the saved language in a layout effect, before the first paint after hydration. Until then the browser could paint the English HTML, so the inline pre-paint script hides `#root` (class `lang-pending`) if the saved language isn't English, and the layout effect shows it again. English and no-JS visitors see the page right away. If the script bundle never loads, a 3 s timeout in the pre-paint script shows the page anyway.
 
 ## Form errors
 
@@ -162,6 +170,7 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | --pace / --drift / --step | CSS variables of the timeline: scroll per step, the most the glowing tip may drift right, and the distance between dots                                              |
 | Impressum                 | Legal notice German law requires on a website: who runs it and how to reach them (§ 5 DDG)                                                                           |
 | Datenschutzerklärung      | Privacy policy under the GDPR (DSGVO): what data the site processes, why, and your rights                                                                            |
+| Prerender / hydration     | Prerender: render React to HTML at build time. Hydration: React attaches to that HTML in the browser instead of rebuilding it, so the two have to match              |
 | Multi-page build          | Vite building several HTML entries at once (here the onepager and the two legal pages) that share code                                                               |
 | Saved-language plugin     | Small Vite plugin in `vite.config.js`. Writes an inline script into every page, which sets title, meta description and `lang` from `localStorage` before first paint |
 | meta.js                   | `src/data/meta.js`: title and description per page and language, plus the `lang` storage key. Kept small so editing content doesn't restart the dev server           |
