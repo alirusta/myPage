@@ -31,10 +31,10 @@ function Contact() {
         </Reveal>
         <Reveal delay={3} depth={1.9} className={styles.actions}>
           <span className={styles.or}>{contact.form.otherWays}</span>
-          <Button href={mail} variant="ghost">
+          <Button href={mail} variant="ghost" data-lit="inset">
             {contact.emailLabel}
           </Button>
-          <Button href={whatsapp} variant="ghost" external>
+          <Button href={whatsapp} variant="ghost" external data-lit="inset">
             {contact.whatsappLabel}
           </Button>
         </Reveal>
