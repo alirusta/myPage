@@ -99,10 +99,10 @@ An `IntersectionObserver` keeps a set of lit elements that are on screen (plus 2
 | `--light-edge`                                  | `0.7`                    | Peak strength of a card's lit border                                               |
 | `--light-sheen`                                 | `0.06`                   | Peak strength of the light on a card's surface                                     |
 | `--light-inset`                                 | `0.6`                    | Strength of an inset's edge relative to `--light-edge`                             |
-| `--light-radius` / `--light-radius-touch`       | `110px` / `160px`        | How far the light reaches onto cards (mouse / finger). Edges catch a small hotspot |
+| `--light-radius` / `--light-radius-touch`       | `150px` / `210px`        | How far the light reaches onto cards (mouse / finger). Edges catch a small hotspot |
 | `--light-edge-reach`                            | `200px`                  | How far from the cursor a card border or button rim still lights up                |
-| `--light-glow-size` / `--light-glow-size-touch` | `110px` / `140px`        | Diameter of the background glow; visibly gone about 40 px from the middle          |
-| `--light-reveal` / `--light-reveal-touch`       | `40px` / `56px`          | Radius in which the light reveals the grid. About the 3x3 dots around the cursor   |
+| `--light-glow-size` / `--light-glow-size-touch` | `150px` / `190px`        | Diameter of the background glow; visibly gone about 55 px from the middle          |
+| `--light-reveal` / `--light-reveal-touch`       | `55px` / `75px`          | Radius in which the light reveals the grid. About the 4x4 dots around the cursor   |
 | `--light-grid` / `--light-dot`                  | `23px` / white at `0.34` | Spacing and colour of the dots                                                     |
 | `--light-grid-base`                             | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible)                |
 | `--light-falloff`                               | 11 stops                 | Shared gradient for glow, reveal, edges and sheen (see below)                      |
