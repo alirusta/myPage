@@ -52,9 +52,11 @@ export function startCursorLight(layer, root = document.documentElement) {
   }
   readTokens()
 
-  // Lit elements and their cached viewport rects
+  // Lit elements. Only the ones on screen are measured (IntersectionObserver),
+  // their viewport rects are cached
   let elements = []
-  let rects = []
+  const visible = new Set()
+  const rects = new Map()
   const active = new Set()
   let listDirty = true
   let rectsDirty = true
@@ -72,11 +74,38 @@ export function startCursorLight(layer, root = document.documentElement) {
     rectsDirty = true
     kick()
   })
+  // A bit of margin, so elements just outside the viewport are ready when
+  // they scroll in
+  const intersectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          visible.add(entry.target)
+        } else {
+          visible.delete(entry.target)
+          rects.delete(entry.target)
+          if (active.delete(entry.target)) {
+            entry.target.style.setProperty('--lit', '0')
+          }
+        }
+      }
+      rectsDirty = true
+      kick()
+    },
+    { rootMargin: '200px' },
+  )
   const refreshList = () => {
     resizeObserver.disconnect()
+    intersectionObserver.disconnect()
+    visible.clear()
     elements = [...document.querySelectorAll('[data-lit]')]
-    elements.forEach((el) => resizeObserver.observe(el))
-    for (const el of active) if (!elements.includes(el)) active.delete(el)
+    elements.forEach((el) => {
+      resizeObserver.observe(el)
+      intersectionObserver.observe(el)
+    })
+    for (const el of active) {
+      if (!elements.includes(el)) active.delete(el)
+    }
     listDirty = false
     rectsDirty = true
   }
@@ -85,7 +114,13 @@ export function startCursorLight(layer, root = document.documentElement) {
     listDirty = true
     kick()
   })
-  mutationObserver.observe(document.body, { childList: true, subtree: true })
+  mutationObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+    // e.g. the active nav item gets data-lit when it becomes active
+    attributes: true,
+    attributeFilter: ['data-lit'],
+  })
 
   let frame = 0
   let lastTime = 0
@@ -118,10 +153,20 @@ export function startCursorLight(layer, root = document.documentElement) {
     layer.style.setProperty('--ly', `${pos.y.toFixed(1)}px`)
     layer.style.setProperty('--li', intensity.toFixed(3))
 
-    if (listDirty) refreshList()
+    if (listDirty) {
+      refreshList()
+      // Elements that were lit may have lost data-lit (nav item no longer
+      // active). The observer's attributeFilter can't tell which one changed
+      for (const el of active) {
+        if (!el.hasAttribute('data-lit')) {
+          el.style.removeProperty('--lit')
+          active.delete(el)
+        }
+      }
+    }
     if (rectsDirty || scrollFrames > 0) {
       // Read all rects first, then write: one layout per frame at most
-      rects = elements.map((el) => el.getBoundingClientRect())
+      for (const el of visible) rects.set(el, el.getBoundingClientRect())
       rectsDirty = false
       if (scrollFrames > 0) scrollFrames--
     }
@@ -134,9 +179,9 @@ export function startCursorLight(layer, root = document.documentElement) {
 
   function updateElements() {
     const r = touch ? touchRadius : radius
-    elements.forEach((el, i) => {
-      const rect = rects[i]
-      if (!rect) return
+    for (const el of visible) {
+      const rect = rects.get(el)
+      if (!rect) continue
       // Distance from the light to the nearest point of the element
       const nx = Math.max(rect.left, Math.min(pos.x, rect.right))
       const ny = Math.max(rect.top, Math.min(pos.y, rect.bottom))
@@ -146,7 +191,7 @@ export function startCursorLight(layer, root = document.documentElement) {
           el.style.setProperty('--lit', '0')
           active.delete(el)
         }
-        return
+        continue
       }
       const cx = rect.left + rect.width / 2
       const cy = rect.top + rect.height / 2
@@ -158,7 +203,7 @@ export function startCursorLight(layer, root = document.documentElement) {
       el.style.setProperty('--dy', ((pos.y - cy) / len).toFixed(3))
       el.style.setProperty('--lit', (falloff * falloff * intensity).toFixed(3))
       active.add(el)
-    })
+    }
   }
 
   // --- Input ------------------------------------------------------------
@@ -272,6 +317,7 @@ export function startCursorLight(layer, root = document.documentElement) {
     window.removeEventListener('resize', onResize)
     document.removeEventListener('visibilitychange', onVisibility)
     resizeObserver.disconnect()
+    intersectionObserver.disconnect()
     mutationObserver.disconnect()
     for (const name of ['--lx', '--ly', '--li'])
       layer.style.removeProperty(name)

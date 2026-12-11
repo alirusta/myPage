@@ -36,17 +36,17 @@
   /* Cursor light (see CursorLight.jsx / lib/cursorLight.js) */
   --light-color: 255 255 255;
   --light-bg: 0.09;
-  --light-edge: 0.55;
+  --light-edge: 0.7;
   --light-sheen: 0.06;
   --light-inset: 0.6;
-  --light-radius: 360px;
-  --light-radius-touch: 460px;
-  --light-glow-size: 1100px;
-  --light-reveal: 300px;
+  --light-radius: 230px;
+  --light-radius-touch: 300px;
+  --light-glow-size: 450px;
+  --light-reveal: 170px;
   --light-grid: 23px;
   /* Grid opacity away from the light: just a trace (about +2 of 255 levels) */
   --light-grid-base: 0.03;
-  --light-dot: rgb(255 255 255 / 0.26);
+  --light-dot: rgb(255 255 255 / 0.34);
 
   color-scheme: dark;
   font: 400 var(--fs-base) / 1.6 var(--font-sans);
@@ -134,6 +134,12 @@ a {
   isolation: isolate;
 }
 
+/* elements with a backdrop blur are stacking contexts already; isolation on
+   top would switch the blur off */
+[data-lit='surface'][data-lit-blur] {
+  isolation: auto;
+}
+
 [data-lit='surface']::before,
 [data-lit='surface']::after {
   content: '';
@@ -214,4 +220,47 @@ a {
     transparent 70%
   );
   pointer-events: none;
+}
+
+/* Filled buttons (accent colour): only a white rim from the light, no sheen,
+   so the button keeps its colour */
+[data-lit='rim'] {
+  position: relative;
+}
+
+[data-lit='rim']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle var(--light-radius) at var(--mx, -999px) var(--my, -999px),
+    rgb(var(--light-color) / var(--light-edge)),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: var(--lit, 0);
+  pointer-events: none;
+}
+
+/* Surfaces whose content fills them (images): the sheen and the edge light go
+   on overlays above the content. Only for elements without text */
+[data-lit-cover] {
+  position: relative;
+}
+
+[data-lit-cover]::after {
+  z-index: 1;
+}
+
+/* the edge ring of a covered surface, drawn by an overlay on top */
+[data-lit-cover]::before {
+  z-index: 1;
 }

@@ -37,6 +37,8 @@ function LanguageToggle({ autoHide = false }) {
     <button
       type="button"
       className={`${styles.toggle} ${autoHide && away ? styles.away : ''}`}
+      data-lit="surface"
+      data-lit-blur
       // The label names the action, so no aria-pressed
       aria-label={content.ui.switchLanguage}
       onClick={() => setLang(next)}

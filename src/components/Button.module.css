@@ -28,6 +28,8 @@
 
 .ghost {
   border-color: var(--color-border);
+  /* solid like the cards, so the dot grid doesn't show through */
+  background: var(--color-surface);
   color: var(--color-heading);
 }
 

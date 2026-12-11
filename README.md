@@ -80,27 +80,32 @@ Each entry needs `id`, `year`, `period`, `role`, `company` and `text` (1-2 lines
 
 ## Cursor light
 
-The cursor works as a soft white light (the native cursor stays). `CursorLight.jsx` puts two layers under the page: a large glow and a fine dot grid that's almost invisible until the light comes near. `src/lib/cursorLight.js` is the one shared tracker: the pointer and touch listeners only store the position, an rAF loop eases the light after it (about 100 ms), writes `--lx`/`--ly`/`--li` on the layer element (not on `<html>`: a custom property on the root would restyle the whole document every frame) and stops once everything has settled.
+The cursor works as a soft white light (the native cursor stays). `CursorLight.jsx` puts two layers under the page: a small glow and a fine dot grid that's almost invisible until the light comes near. `src/lib/cursorLight.js` is the one shared tracker: the pointer and touch listeners only store the position, an rAF loop eases the light after it (about 100 ms), writes `--lx`/`--ly`/`--li` on the layer element (not on `<html>`: a custom property on the root would restyle the whole document every frame) and stops once everything has settled.
 
 Elements opt in with `data-lit`:
 
-- `data-lit="surface"` for cards (skill groups, portfolio cards, timeline cards, the form panel): the border lights up on the side nearest the light, plus a faint sheen.
-- `data-lit="inset"` for parts inside cards (pills, previews, inputs, contact buttons, the send button): their own edge light at about 60 %, and a faint shadow on the far side, so they look slightly recessed. Add `data-lit-overlay` where the content would cover the effect, like images.
+- `data-lit="surface"` for anything that is a container: skill groups, portfolio cards, timeline cards, the form panel, the About picture, ghost buttons, the desktop nav pill and the EN/DE toggle. The border lights up on the side nearest the light, plus a faint sheen. Surfaces need a solid background, otherwise the grid shows through. The nav and toggle are translucent with a blur, so they also get `data-lit-blur` (no `isolation`, which would switch the blur off). `data-lit-cover` puts edge and sheen on top of the content, for surfaces filled by an image.
+- `data-lit="inset"` for parts inside cards (pills, previews, inputs, the active nav item): their own edge light at about 60 %, and a faint shadow on the far side, so they look slightly recessed. Add `data-lit-overlay` where the content would cover the effect, like images.
+- `data-lit="rim"` for filled buttons ("See projects", "Send"): only a thin white rim, so the accent colour stays.
 
-The tracker caches their rects, refreshes them on resize and scroll (also while the horizontal track moves under a still cursor), and only updates elements near the light. On touch screens the light blooms at the finger, follows it, and fades out after release. It's off with reduced motion, fades when the mouse leaves the window and pauses in hidden tabs. The look is tuned with the `--light-*` variables in `global.css`:
+Plain text, the scroll dots in vertical mode and the timeline markers stay unlit.
 
-| Variable                                  | Default                  | What it does                                                        |
-| ----------------------------------------- | ------------------------ | ------------------------------------------------------------------- |
-| `--light-color`                           | `255 255 255`            | Colour of the light (RGB, neutral white)                            |
-| `--light-bg`                              | `0.09`                   | Peak strength of the background glow                                |
-| `--light-edge`                            | `0.55`                   | Peak strength of a card's lit border                                |
-| `--light-sheen`                           | `0.06`                   | Peak strength of the light on a card's surface                      |
-| `--light-inset`                           | `0.6`                    | Strength of an inset's edge relative to `--light-edge`              |
-| `--light-radius` / `--light-radius-touch` | `360px` / `460px`        | How far the light reaches onto cards (mouse / finger)               |
-| `--light-glow-size`                       | `1100px`                 | Diameter of the background glow                                     |
-| `--light-grid` / `--light-dot`            | `23px` / white at `0.26` | Spacing and colour of the dots                                      |
-| `--light-grid-base`                       | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible) |
-| `--light-reveal`                          | `300px`                  | Radius in which the light reveals the grid                          |
+An `IntersectionObserver` keeps a set of lit elements that are on screen (plus 200 px). Only those get measured and updated, and of those only the ones near the light. Rects are cached and refreshed on resize and scroll (also while the horizontal track moves under a still cursor). While scrolling that's about 10 rect reads per frame instead of all ~30. On touch screens the light blooms at the finger, follows it, and fades out after release. It's off with reduced motion, fades when the mouse leaves the window and pauses in hidden tabs. The look is tuned with the `--light-*` variables in `global.css`:
+
+| Variable                                  | Default                  | What it does                                                           |
+| ----------------------------------------- | ------------------------ | ---------------------------------------------------------------------- |
+| `--light-color`                           | `255 255 255`            | Colour of the light (RGB, neutral white)                               |
+| `--light-bg`                              | `0.09`                   | Peak strength of the background glow (applied as the glow's opacity)   |
+| `--light-edge`                            | `0.7`                    | Peak strength of a card's lit border                                   |
+| `--light-sheen`                           | `0.06`                   | Peak strength of the light on a card's surface                         |
+| `--light-inset`                           | `0.6`                    | Strength of an inset's edge relative to `--light-edge`                 |
+| `--light-radius` / `--light-radius-touch` | `230px` / `300px`        | How far the light reaches onto cards (mouse / finger)                  |
+| `--light-glow-size`                       | `450px`                  | Diameter of the background glow                                        |
+| `--light-grid` / `--light-dot`            | `23px` / white at `0.34` | Spacing and colour of the dots                                         |
+| `--light-grid-base`                       | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible)    |
+| `--light-reveal`                          | `170px`                  | Radius in which the light reveals the grid (fades out from the middle) |
+
+Why the glow's gradient is full white and `--light-bg` is its opacity: very low alpha values in a gradient tail round to black in 8 bit, which drew a faint dark ring (1 level) around the light. The light must only ever add brightness.
 
 ## Editing content
 
@@ -177,7 +182,8 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | Timeline                  | The Experience section as a scroll-drawn "metro" line with stops (dot, stem, card)                                                                                   |
 | Stop / stem / elbow       | In `Timeline`: a stop is one entry; the stem is the line from its dot to the card, the elbow its 90° bend                                                            |
 | Cursor light              | The white light that follows the cursor (or finger). `CursorLight.jsx` draws the glow and dot grid, `lib/cursorLight.js` tracks the position                         |
-| data-lit                  | Attribute that opts an element into the cursor light: `surface` (cards) or `inset` (parts inside cards)                                                              |
+| data-lit                  | Attribute that opts an element into the cursor light: `surface` (containers), `inset` (parts inside them) or `rim` (filled buttons)                                  |
+| IntersectionObserver      | Browser API that reports when elements enter or leave the viewport. The light uses it to only measure lit elements that are on screen                                |
 | Lerp                      | Moving a fraction of the remaining distance each frame (here 0.18), so the light eases after the cursor                                                              |
 | rAF                       | `requestAnimationFrame`: runs code right before the next frame. The light's loop uses it and stops when there's nothing to do                                        |
 | Wide section              | Section marked `wide` in `sections/index.js`. In horizontal mode it can be wider than the stage                                                                      |

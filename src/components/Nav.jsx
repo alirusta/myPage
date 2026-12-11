@@ -25,6 +25,9 @@ function Nav({ items, active, horizontal, onNavigate }) {
     <nav
       aria-label={ui.navLabel}
       className={`${styles.nav} ${horizontal ? styles.bar : styles.dots}`}
+      // Only the desktop pill is a lit surface, the vertical dots stay plain
+      data-lit={horizontal ? 'surface' : undefined}
+      data-lit-blur={horizontal ? '' : undefined}
     >
       <ul>
         {items.map((item, i) => (
@@ -34,6 +37,7 @@ function Nav({ items, active, horizontal, onNavigate }) {
               aria-current={i === active ? 'true' : undefined}
               aria-label={horizontal ? undefined : item.label}
               data-label={item.label}
+              data-lit={horizontal && i === active ? 'inset' : undefined}
               onClick={(event) => handleClick(event, item.id)}
             >
               {horizontal ? (
