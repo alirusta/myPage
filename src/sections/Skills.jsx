@@ -17,11 +17,14 @@ function Skills() {
             delay={i + 1}
             depth={1 + i * 0.4}
             className={styles.group}
+            data-lit="surface"
           >
             <h3>{group.name}</h3>
             <ul className={styles.list}>
               {group.items.map((item) => (
-                <li key={item.id}>{item.label}</li>
+                <li key={item.id} data-lit="inset">
+                  {item.label}
+                </li>
               ))}
             </ul>
           </Reveal>

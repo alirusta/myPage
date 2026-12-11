@@ -153,7 +153,11 @@ function MetroStop({ entry, index, u, start, span }) {
         style={{ scaleX: stemH }}
         aria-hidden="true"
       />
-      <motion.div className={styles.card} style={{ opacity: card, y: cardY }}>
+      <motion.div
+        className={styles.card}
+        data-lit="surface"
+        style={{ opacity: card, y: cardY }}
+      >
         <Card entry={entry} />
       </motion.div>
     </li>
@@ -177,7 +181,7 @@ function VerticalTimeline({ heading, entries, still }) {
                 </span>
                 <span className={styles.vdot} />
                 <span className={styles.vstem} aria-hidden="true" />
-                <div className={styles.card}>
+                <div className={styles.card} data-lit="surface">
                   <p className={styles.period}>{entry.period}</p>
                   <Card entry={entry} />
                 </div>
@@ -276,7 +280,11 @@ function VerticalStop({ entry, p, start }) {
         style={{ scaleX: stem }}
         aria-hidden="true"
       />
-      <motion.div className={styles.card} style={{ opacity: card, y: cardY }}>
+      <motion.div
+        className={styles.card}
+        data-lit="surface"
+        style={{ opacity: card, y: cardY }}
+      >
         <p className={styles.period}>{entry.period}</p>
         <Card entry={entry} />
       </motion.div>
