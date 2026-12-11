@@ -1,0 +1,43 @@
+/* Dot field behind the hero. The idle dots are plain CSS (a repeating
+   gradient, same grid as the cursor light); the canvas only draws the dots
+   near the light and is moved with a transform. */
+
+.field {
+  /* local tokens, read by HeroDots.jsx */
+  --hero-dots-base: 0.4;
+  --hero-dots-peak: 0.55;
+  --hero-dots-ripple: 2.5px;
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* the field ends softly where the next section starts */
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+
+.vertical {
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, #000 85%, transparent);
+}
+
+.field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    var(--light-dot) 0.9px,
+    transparent 1.4px
+  );
+  background-size: var(--light-grid) var(--light-grid);
+  opacity: var(--hero-dots-base);
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

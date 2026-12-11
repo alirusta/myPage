@@ -26,6 +26,14 @@ const DRIFT_MS = 140
 // Elements a bit beyond the radius still get one last update to --lit: 0
 const REACH = 1.15
 
+// Other effects (the hero dot field) can follow the same light without their
+// own pointer loop: fn(x, y, intensity, touch) runs once per tracker frame
+const listeners = new Set()
+export function subscribeLight(fn) {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+
 const readPx = (styles, name, fallback) =>
   parseFloat(styles.getPropertyValue(name)) || fallback
 
@@ -171,6 +179,7 @@ export function startCursorLight(layer, root = document.documentElement) {
       if (scrollFrames > 0) scrollFrames--
     }
     updateElements()
+    for (const fn of listeners) fn(pos.x, pos.y, intensity, touch)
 
     const moving =
       pos.x !== target.x || pos.y !== target.y || t < 1 || scrollFrames > 0
