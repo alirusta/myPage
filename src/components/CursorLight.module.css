@@ -26,31 +26,29 @@
   opacity: var(--light-grid-base);
 }
 
-/* Soft glow, centred on the light. The falloff is (1 - r)^2.2: it reaches
-   zero without a kink. The gradient itself is full white and --light-bg is
-   applied as layer opacity: tiny alpha values in the gradient tail round to
-   black in 8 bit and made a 1-level dark ring around the light */
+/* Sizes in use: the touch values while a finger is down (data-light on <html>)
+   so the bloom peeks out from under the fingertip */
+.layer {
+  --glow: var(--light-glow-size);
+  --reveal: var(--light-reveal);
+}
+
+:global(html[data-light='touch']) .layer {
+  --glow: var(--light-glow-size-touch);
+  --reveal: var(--light-reveal-touch);
+}
+
+/* Small soft glow, centred on the light. Same falloff as everything else
+   (--light-falloff, no edge). The gradient is full white and --light-bg is
+   applied as layer opacity: tiny alpha values in the gradient tail would round
+   to black in 8 bit and make a dark ring */
 .glow {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--light-glow-size);
-  height: var(--light-glow-size);
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(var(--light-color) / 1),
-    rgb(var(--light-color) / 0.793) 10%,
-    rgb(var(--light-color) / 0.612) 20%,
-    rgb(var(--light-color) / 0.457) 30%,
-    rgb(var(--light-color) / 0.325) 40%,
-    rgb(var(--light-color) / 0.218) 50%,
-    rgb(var(--light-color) / 0.134) 60%,
-    rgb(var(--light-color) / 0.074) 70%,
-    rgb(var(--light-color) / 0.031) 80%,
-    rgb(var(--light-color) / 0.0079) 90%,
-    transparent
-  );
+  width: var(--glow);
+  height: var(--glow);
+  background: radial-gradient(closest-side, var(--light-falloff));
   opacity: calc(var(--li, 0) * var(--light-bg));
   transform: translate(
     calc(var(--lx, -100vw) - 50%),
@@ -59,33 +57,22 @@
   will-change: transform, opacity;
 }
 
-/* Round window (--light-reveal radius) that reveals the grid. The mask fades
-   from the middle out, so the dots pop in softly instead of at a hard edge */
+/* Round window (--reveal radius) that reveals the grid around the light,
+   about the 3x3 dots nearest the cursor. The mask uses the same falloff, so
+   the nearest dot is brightest and the others fade out with no circle edge */
 .reveal {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(var(--light-reveal) * 2);
-  height: calc(var(--light-reveal) * 2);
+  width: calc(var(--reveal) * 2);
+  height: calc(var(--reveal) * 2);
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(
-    closest-side,
-    #000 0%,
-    rgb(0 0 0 / 0.75) 40%,
-    rgb(0 0 0 / 0.3) 75%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    closest-side,
-    #000 0%,
-    rgb(0 0 0 / 0.75) 40%,
-    rgb(0 0 0 / 0.3) 75%,
-    transparent 100%
-  );
+  -webkit-mask-image: radial-gradient(closest-side, var(--light-falloff));
+  mask-image: radial-gradient(closest-side, var(--light-falloff));
   opacity: var(--li, 0);
   transform: translate(
-    calc(var(--lx, -100vw) - var(--light-reveal)),
-    calc(var(--ly, -100vh) - var(--light-reveal))
+    calc(var(--lx, -100vw) - var(--reveal)),
+    calc(var(--ly, -100vh) - var(--reveal))
   );
   will-change: transform, opacity;
 }
@@ -98,13 +85,7 @@
   width: 100vw;
   height: 100vh;
   transform: translate(
-    calc(var(--light-reveal) - var(--lx, 0px)),
-    calc(var(--light-reveal) - var(--ly, 0px))
+    calc(var(--reveal) - var(--lx, 0px)),
+    calc(var(--reveal) - var(--ly, 0px))
   );
-}
-
-/* Phones: a bigger light around the thumb */
-:global(html[data-light='touch']) .glow {
-  width: calc(var(--light-glow-size) * 0.8);
-  height: calc(var(--light-glow-size) * 0.8);
 }
