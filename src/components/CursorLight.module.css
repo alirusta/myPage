@@ -26,7 +26,10 @@
   opacity: var(--light-grid-base);
 }
 
-/* Large soft glow, centred on the light */
+/* Soft glow, centred on the light. The falloff is (1 - r)^2.2: it reaches
+   zero without a kink. The gradient itself is full white and --light-bg is
+   applied as layer opacity: tiny alpha values in the gradient tail round to
+   black in 8 bit and made a 1-level dark ring around the light */
 .glow {
   position: absolute;
   top: 0;
@@ -36,14 +39,19 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgb(var(--light-color) / var(--light-bg)),
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.6)) 22%,
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.3)) 45%,
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.1)) 70%,
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.02)) 88%,
+    rgb(var(--light-color) / 1),
+    rgb(var(--light-color) / 0.793) 10%,
+    rgb(var(--light-color) / 0.612) 20%,
+    rgb(var(--light-color) / 0.457) 30%,
+    rgb(var(--light-color) / 0.325) 40%,
+    rgb(var(--light-color) / 0.218) 50%,
+    rgb(var(--light-color) / 0.134) 60%,
+    rgb(var(--light-color) / 0.074) 70%,
+    rgb(var(--light-color) / 0.031) 80%,
+    rgb(var(--light-color) / 0.0079) 90%,
     transparent
   );
-  opacity: var(--li, 0);
+  opacity: calc(var(--li, 0) * var(--light-bg));
   transform: translate(
     calc(var(--lx, -100vw) - 50%),
     calc(var(--ly, -100vh) - 50%)
