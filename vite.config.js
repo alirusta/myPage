@@ -1,6 +1,7 @@
 import { basename, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { robotsTxt, seoTags, sitemapXml } from './scripts/seo.mjs'
 import { LANGUAGE_STORAGE_KEY, metaByPage } from './src/data/meta.js'
 
 // Runs in the page before anything else: if a language is saved, set
@@ -39,6 +40,33 @@ const pageOf = (file) => {
   return name === 'index' ? 'home' : name
 }
 
+// Adds the SEO tags (canonical, hreflang, Open Graph, JSON-LD) to each page
+// and writes robots.txt and sitemap.xml into dist, all from SITE_URL
+function seoPlugin() {
+  return {
+    name: 'seo',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, { filename }) {
+        const page = pageOf(filename)
+        return metaByPage[page] ? { html, tags: seoTags(page) } : html
+      },
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: robotsTxt(),
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: sitemapXml(),
+      })
+    },
+  }
+}
+
 // Injects applySavedLanguage with the titles of that page from src/data/meta.js
 function savedLanguagePlugin() {
   return {
@@ -68,7 +96,7 @@ function savedLanguagePlugin() {
 // share components and styles. Cloudflare Pages serves them as /impressum
 // and /datenschutz (without .html)
 export default defineConfig({
-  plugins: [react(), savedLanguagePlugin()],
+  plugins: [react(), savedLanguagePlugin(), seoPlugin()],
   build: {
     rolldownOptions: {
       input: {

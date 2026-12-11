@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react'
 import CursorLight from './CursorLight.jsx'
 import LanguageToggle from './LanguageToggle.jsx'
 import LegalLinks from './LegalLinks.jsx'
 import { useContent } from '../hooks/useLanguage.js'
 import styles from './LegalPage.module.css'
+
+// Scroll distance (px) after which the back-to-top button shows up
+const TOP_AFTER = 400
 
 // One block of legal text: paragraph, lines (an address), list or link
 function Block({ block }) {
@@ -41,11 +45,27 @@ const Blocks = ({ blocks = [] }) =>
 
 // Impressum or Datenschutz: its own page (impressum.html / datenschutz.html)
 // with normal top-to-bottom scrolling, the same background, cursor light and
-// language toggle as the onepager, and a slim header back to it.
+// language toggle as the onepager. A fixed pill top left leads back to the
+// onepager, and a round button bottom right scrolls back to the top.
 // The texts come from legal.de.js / legal.en.js.
 function LegalPage({ page }) {
   const { ui, legal } = useContent()
   const doc = legal[page]
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > TOP_AFTER)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const toTop = () => {
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
+  }
 
   return (
     <>
@@ -53,7 +73,7 @@ function LegalPage({ page }) {
       {/* Back first in the DOM so it is the first Tab stop (the toggle is
           positioned top right by its own CSS) */}
       <header className={styles.header}>
-        <a href="/" className={styles.back}>
+        <a href="/" className={styles.back} data-lit="surface" data-lit-blur>
           <span aria-hidden="true">←</span> {ui.back}
         </a>
       </header>
@@ -90,6 +110,16 @@ function LegalPage({ page }) {
         </article>
       </main>
       <LegalLinks variant="footer" current={page} />
+      <button
+        type="button"
+        className={`${styles.toTop} ${scrolled ? styles.toTopVisible : ''}`}
+        aria-label={ui.backToTop}
+        onClick={toTop}
+        data-lit="surface"
+        data-lit-blur
+      >
+        <span aria-hidden="true">↑</span>
+      </button>
     </>
   )
 }
