@@ -33,10 +33,15 @@ function Hero() {
         {hero.text}
       </Reveal>
       <Reveal delay={4} depth={2.2} className={styles.actions}>
-        <Button href="#portfolio" onClick={jump('portfolio')}>
+        <Button href="#portfolio" onClick={jump('portfolio')} data-lit="rim">
           {hero.primaryCta}
         </Button>
-        <Button href="#kontakt" variant="ghost" onClick={jump('kontakt')}>
+        <Button
+          href="#kontakt"
+          variant="ghost"
+          onClick={jump('kontakt')}
+          data-lit="surface"
+        >
           {hero.secondaryCta}
         </Button>
       </Reveal>

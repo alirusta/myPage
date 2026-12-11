@@ -26,7 +26,10 @@
   opacity: var(--light-grid-base);
 }
 
-/* Large soft glow, centred on the light */
+/* Soft glow, centred on the light. The falloff is (1 - r)^2.2: it reaches
+   zero without a kink. The gradient itself is full white and --light-bg is
+   applied as layer opacity: tiny alpha values in the gradient tail round to
+   black in 8 bit and made a 1-level dark ring around the light */
 .glow {
   position: absolute;
   top: 0;
@@ -36,12 +39,19 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgb(var(--light-color) / var(--light-bg)),
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.4)) 35%,
-    rgb(var(--light-color) / calc(var(--light-bg) * 0.12)) 70%,
+    rgb(var(--light-color) / 1),
+    rgb(var(--light-color) / 0.793) 10%,
+    rgb(var(--light-color) / 0.612) 20%,
+    rgb(var(--light-color) / 0.457) 30%,
+    rgb(var(--light-color) / 0.325) 40%,
+    rgb(var(--light-color) / 0.218) 50%,
+    rgb(var(--light-color) / 0.134) 60%,
+    rgb(var(--light-color) / 0.074) 70%,
+    rgb(var(--light-color) / 0.031) 80%,
+    rgb(var(--light-color) / 0.0079) 90%,
     transparent
   );
-  opacity: var(--li, 0);
+  opacity: calc(var(--li, 0) * var(--light-bg));
   transform: translate(
     calc(var(--lx, -100vw) - 50%),
     calc(var(--ly, -100vh) - 50%)
@@ -49,7 +59,8 @@
   will-change: transform, opacity;
 }
 
-/* Round window (~300 px radius) with a soft edge that reveals the grid */
+/* Round window (--light-reveal radius) that reveals the grid. The mask fades
+   from the middle out, so the dots pop in softly instead of at a hard edge */
 .reveal {
   position: absolute;
   top: 0;
@@ -57,8 +68,20 @@
   width: calc(var(--light-reveal) * 2);
   height: calc(var(--light-reveal) * 2);
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
-  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgb(0 0 0 / 0.75) 40%,
+    rgb(0 0 0 / 0.3) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgb(0 0 0 / 0.75) 40%,
+    rgb(0 0 0 / 0.3) 75%,
+    transparent 100%
+  );
   opacity: var(--li, 0);
   transform: translate(
     calc(var(--lx, -100vw) - var(--light-reveal)),

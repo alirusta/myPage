@@ -315,7 +315,7 @@ function ContactForm() {
         <button
           type="submit"
           className={styles.submit}
-          data-lit="inset"
+          data-lit="rim"
           disabled={sending}
         >
           {sending ? text.sending : text.submit}

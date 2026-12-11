@@ -7,6 +7,8 @@
 .picture {
   width: min(100%, 280px);
   aspect-ratio: 4 / 5;
+  /* same as the picture, so the lit edge follows its corners */
+  border-radius: var(--radius);
 }
 
 .text {
