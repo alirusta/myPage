@@ -15,6 +15,10 @@ function LegalLinks({ variant = 'footer', current }) {
     <nav
       className={`${styles.links} ${styles[variant]}`}
       aria-label={ui.legalLabel}
+      // A small lit pill in both variants. The corner one is translucent
+      // with a blur, so it skips isolation (see global.css)
+      data-lit="surface"
+      data-lit-blur={variant === 'corner' ? '' : undefined}
     >
       {links.map(({ id, href, label }, i) => (
         <span key={id} className={styles.item}>
