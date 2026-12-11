@@ -17,7 +17,19 @@ function About() {
         data-lit="surface"
         data-lit-cover
       >
-        <Picture src={about.image} alt={about.imageAlt} />
+        {/* grey picture, with the same picture in colour on top. The colour
+            layer is masked to a soft circle around the light (see the CSS) */}
+        <Picture
+          src={about.image}
+          alt={about.imageAlt}
+          className={styles.grey}
+        />
+        <Picture
+          src={about.image}
+          alt=""
+          decorative
+          className={styles.colour}
+        />
       </Reveal>
       <div>
         <SectionHeading eyebrow={about.eyebrow}>{about.title}</SectionHeading>
