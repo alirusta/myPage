@@ -9,7 +9,9 @@ export const legal = {
   updated: 'Last updated: [date]',
 
   impressum: {
-    title: 'Legal notice (Impressum)',
+    title: 'Legal notice',
+    // German term, shown under the heading
+    subtitle: 'Impressum',
     sections: [
       {
         id: 'provider',
@@ -46,6 +48,7 @@ export const legal = {
 
   datenschutz: {
     title: 'Privacy policy',
+    subtitle: 'Datenschutzerklärung',
     sections: [
       {
         id: 'controller',

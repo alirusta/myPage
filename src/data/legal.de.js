@@ -4,6 +4,7 @@
 // replaced and checked by someone who knows the law before going live.
 //
 // Shape: page -> sections (h2) -> blocks and subsections (h3) -> blocks.
+// Optional `subtitle` (English only): the German term under the heading.
 // A block is { id, text } (paragraph), { id, lines } (lines, e.g. an
 // address), { id, items } (list) or { id, text, href } (link).
 

@@ -59,6 +59,11 @@ function LegalPage({ page }) {
       <main className={styles.main}>
         <article className={styles.article}>
           <h1>{doc.title}</h1>
+          {doc.subtitle && (
+            <p className={styles.subtitle} lang="de">
+              {doc.subtitle}
+            </p>
+          )}
           {legal.bindingNote && (
             <p className={styles.note}>{legal.bindingNote}</p>
           )}
