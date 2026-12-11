@@ -39,14 +39,14 @@
   --light-edge: 0.7;
   --light-sheen: 0.06;
   --light-inset: 0.6;
-  --light-radius: 110px;
-  --light-radius-touch: 160px;
+  --light-radius: 150px;
+  --light-radius-touch: 210px;
   /* how far inside a card its border still catches the light */
   --light-edge-reach: 200px;
-  --light-glow-size: 110px;
-  --light-glow-size-touch: 140px;
-  --light-reveal: 40px;
-  --light-reveal-touch: 56px;
+  --light-glow-size: 150px;
+  --light-glow-size-touch: 190px;
+  --light-reveal: 55px;
+  --light-reveal-touch: 75px;
   --light-grid: 23px;
   /* Grid opacity away from the light: just a trace (about +2 of 255 levels) */
   --light-grid-base: 0.03;

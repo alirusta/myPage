@@ -43,12 +43,12 @@ export function startCursorLight(layer, root = document.documentElement) {
   let velocity = { x: 0, y: 0 }
   let lastMove = 0
 
-  let radius = 110
-  let touchRadius = 160
+  let radius = 150
+  let touchRadius = 210
   const readTokens = () => {
     const styles = getComputedStyle(root)
-    radius = readPx(styles, '--light-radius', 110)
-    touchRadius = readPx(styles, '--light-radius-touch', 160)
+    radius = readPx(styles, '--light-radius', 150)
+    touchRadius = readPx(styles, '--light-radius-touch', 210)
   }
   readTokens()
 
