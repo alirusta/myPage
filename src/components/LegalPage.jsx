@@ -67,9 +67,13 @@ function LegalPage({ page }) {
             </p>
           )}
           {legal.bindingNote && (
-            <p className={styles.note}>{legal.bindingNote}</p>
+            <p className={styles.note} data-lit="surface">
+              {legal.bindingNote}
+            </p>
           )}
-          <p className={styles.placeholder}>{legal.placeholderNote}</p>
+          <p className={styles.placeholder} data-lit="surface">
+            {legal.placeholderNote}
+          </p>
           {doc.sections.map((section) => (
             <section key={section.id} className={styles.section}>
               <h2>{section.title}</h2>
