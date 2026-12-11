@@ -35,7 +35,7 @@
 
   /* Cursor light (see CursorLight.jsx / lib/cursorLight.js) */
   --light-color: 255 255 255;
-  --light-bg: 0.09;
+  --light-bg: 0.11;
   --light-edge: 0.7;
   --light-sheen: 0.06;
   --light-inset: 0.6;

@@ -1,24 +1,98 @@
 /* Legal pages: one readable column, max ~70 characters per line */
 
+/* Keeps room for the fixed back pill and the language toggle */
 .header {
-  display: flex;
-  align-items: center;
-  /* same height as the language toggle's row */
   min-height: calc(var(--space-5) * 2 + 2.25rem);
-  padding-inline: var(--space-5);
 }
 
+/* Narrow screens: the text column runs under the fixed pills, so a fade of
+   the page background behind them keeps the text readable */
+@media (max-width: 1023px) {
+  .header::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    /* solid down to just below the pills, then fades out */
+    height: calc(var(--space-5) * 2 + 4.5rem);
+    z-index: 9;
+    pointer-events: none;
+    background: linear-gradient(
+      var(--color-bg) calc(var(--space-5) + 3.25rem),
+      rgb(13 15 19 / 0.8) calc(var(--space-5) + 4.4rem),
+      transparent
+    );
+  }
+}
+
+/* Fixed pill top left, stays visible while scrolling. Same glass look as
+   the language toggle */
 .back {
-  padding: var(--space-2) 0;
+  position: fixed;
+  top: var(--space-5);
+  left: var(--space-5);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgb(21 25 34 / 0.88);
+  backdrop-filter: blur(10px);
   color: var(--color-text);
   font-size: var(--fs-sm);
+  line-height: 1.6;
   text-decoration: none;
-  transition: color 0.2s;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .back:hover,
 .back:focus-visible {
   color: var(--color-heading);
+  border-color: var(--color-accent);
+}
+
+/* Round back-to-top button bottom right, fades in after some scrolling.
+   Hidden means invisible and out of the tab order */
+.toTop {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgb(21 25 34 / 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--color-heading);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s,
+    border-color 0.2s;
+}
+
+.toTopVisible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.toTop:hover {
+  border-color: var(--color-accent);
 }
 
 .main {
@@ -114,14 +188,27 @@
 }
 
 @media (min-width: 640px) {
-  .header,
+  .back {
+    left: var(--space-7);
+  }
+
   .main {
     padding-inline: var(--space-7);
   }
 }
 
+/* Phones: leave room on the right of the footer pill, so the back-to-top
+   button never covers the Impressum/Datenschutz links */
+@media (max-width: 480px) {
+  .toTop {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .back {
+  .back,
+  .toTop {
     transition: none;
   }
 }
