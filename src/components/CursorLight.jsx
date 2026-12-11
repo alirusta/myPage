@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { startCursorLight } from '../lib/cursorLight.js'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery.js'
 import styles from './CursorLight.module.css'
@@ -9,15 +9,16 @@ import styles from './CursorLight.module.css'
 // Off with reduced motion. The native cursor stays as it is.
 function CursorLight() {
   const reduced = usePrefersReducedMotion()
+  const layerRef = useRef(null)
 
   useEffect(() => {
-    if (reduced) return undefined
-    return startCursorLight()
+    if (reduced || !layerRef.current) return undefined
+    return startCursorLight(layerRef.current)
   }, [reduced])
 
   if (reduced) return null
   return (
-    <div className={styles.layer} aria-hidden="true">
+    <div ref={layerRef} className={styles.layer} aria-hidden="true">
       <div className={styles.grid} />
       <div className={styles.glow} />
       {/* The revealed grid: a round window that follows the light, with the

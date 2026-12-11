@@ -3,7 +3,9 @@
 // light after it and writes CSS variables. Nothing reads layout in the event
 // handlers. The loop stops as soon as everything has settled.
 //
-// On :root:   --lx, --ly (smoothed viewport position, px), --li (0..1 intensity)
+// On the layer element (not on :root, so a frame doesn't restyle the whole
+//             document): --lx, --ly (smoothed viewport position, px),
+//             --li (0..1 intensity). Only the glow and the grid read these.
 // Per element with data-lit="surface" | "inset", only near the light:
 //             --mx, --my (light position relative to the element, px)
 //             --dx, --dy (direction from the element's centre to the light, -1..1)
@@ -27,7 +29,7 @@ const REACH = 1.15
 const readPx = (styles, name, fallback) =>
   parseFloat(styles.getPropertyValue(name)) || fallback
 
-export function startCursorLight(root = document.documentElement) {
+export function startCursorLight(layer, root = document.documentElement) {
   const target = { x: innerWidth / 2, y: innerHeight / 2 }
   const pos = { ...target }
   let intensity = 0
@@ -56,6 +58,12 @@ export function startCursorLight(root = document.documentElement) {
   const active = new Set()
   let listDirty = true
   let rectsDirty = true
+  // Only touch the attribute when the mode changes: a write per pointermove
+  // would invalidate styles for nothing
+  const setMode = (mode) => {
+    if (root.dataset.light !== mode) root.dataset.light = mode
+  }
+
   // Frames to keep reading rects after a scroll: the horizontal track moves a
   // frame later (motion writes its transform after the scroll event)
   let scrollFrames = 0
@@ -106,9 +114,9 @@ export function startCursorLight(root = document.documentElement) {
     const eased = 1 - Math.pow(1 - t, 3)
     intensity = fade.from + (fade.to - fade.from) * eased
 
-    root.style.setProperty('--lx', `${pos.x.toFixed(1)}px`)
-    root.style.setProperty('--ly', `${pos.y.toFixed(1)}px`)
-    root.style.setProperty('--li', intensity.toFixed(3))
+    layer.style.setProperty('--lx', `${pos.x.toFixed(1)}px`)
+    layer.style.setProperty('--ly', `${pos.y.toFixed(1)}px`)
+    layer.style.setProperty('--li', intensity.toFixed(3))
 
     if (listDirty) refreshList()
     if (rectsDirty || scrollFrames > 0) {
@@ -158,7 +166,7 @@ export function startCursorLight(root = document.documentElement) {
   const onPointerMove = (event) => {
     if (event.pointerType === 'touch') return
     touch = false
-    root.dataset.light = 'mouse'
+    setMode('mouse')
     target.x = event.clientX
     target.y = event.clientY
     // First move after the light was off: start right at the cursor
@@ -191,7 +199,7 @@ export function startCursorLight(root = document.documentElement) {
     const t = event.touches[0]
     if (!t) return
     touch = true
-    root.dataset.light = 'touch'
+    setMode('touch')
     target.x = pos.x = t.clientX
     target.y = pos.y = t.clientY
     velocity = { x: 0, y: 0 }
@@ -265,7 +273,8 @@ export function startCursorLight(root = document.documentElement) {
     document.removeEventListener('visibilitychange', onVisibility)
     resizeObserver.disconnect()
     mutationObserver.disconnect()
-    for (const name of ['--lx', '--ly', '--li']) root.style.removeProperty(name)
+    for (const name of ['--lx', '--ly', '--li'])
+      layer.style.removeProperty(name)
     delete root.dataset.light
     for (const el of active) el.style.setProperty('--lit', '0')
   }
