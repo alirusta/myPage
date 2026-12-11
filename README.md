@@ -64,7 +64,7 @@ public/         static files (e.g. favicon.svg)
 
 ## Horizontal vs. vertical
 
-From 1024 px width in landscape, and at least 560 px height, the page scrolls horizontally. You scroll down as usual, and a tall wrapper provides the scroll distance. Inside it a viewport-high stage sticks (`position: sticky`), and the track with the sections is moved to the left with `translateX`. Scrolling 1 px down moves the track 1 px left. Most sections are one stage wide; Experience is wider and grows with its entries. `HorizontalScroller` measures the track and the section offsets on resize, sets the scroll length from that, and `goTo` and the nav highlight use the measured offsets. The stage has soft left and right edges (`mask-image`). Content fades in once when it comes into view and then stays put.
+From 1024 px width in landscape, and at least 560 px height, the page scrolls horizontally. You scroll down as usual, and a tall wrapper provides the scroll distance. Inside it a viewport-high stage sticks (`position: sticky`), and the track with the sections is moved to the left with `translateX`. Scrolling 1 px down moves the track 1 px left. Most sections are one stage wide; Experience is wider and grows with its entries. `HorizontalScroller` measures the track and the section offsets on resize, sets the scroll length from that, and `goTo` and the nav highlight use the measured offsets. The stage has soft left and right edges (`mask-image`). The fade is at most 6 % wide and never wider than the space beside the content (`--content-width`), so it doesn't darken buttons at 1024 px. Content fades in once when it comes into view and then stays put.
 
 On tablet, phone, in portrait and in short windows (under 560 px height) the page scrolls vertically as normal. Horizontal mode clips everything to one viewport height, so very short windows would cut sections off. Between 560 and 760 px height, compact-spacing rules (in `SectionFrame`, `SectionHeading`, `Portfolio` and `ContactForm`) reduce gaps, the portfolio previews and the message box, so every section still fits. The limit lives in `HORIZONTAL_QUERY` (`useMediaQuery.js`) and once more in `About.module.css`. Same with `prefers-reduced-motion`: then there's no Lenis and no animations.
 
@@ -92,20 +92,25 @@ Plain text, the scroll dots in vertical mode and the timeline markers stay unlit
 
 An `IntersectionObserver` keeps a set of lit elements that are on screen (plus 200 px). Only those get measured and updated, and of those only the ones near the light. Rects are cached and refreshed on resize and scroll (also while the horizontal track moves under a still cursor). While scrolling that's about 10 rect reads per frame instead of all ~30. On touch screens the light blooms at the finger, follows it, and fades out after release. It's off with reduced motion, fades when the mouse leaves the window and pauses in hidden tabs. The look is tuned with the `--light-*` variables in `global.css`:
 
-| Variable                                  | Default                  | What it does                                                           |
-| ----------------------------------------- | ------------------------ | ---------------------------------------------------------------------- |
-| `--light-color`                           | `255 255 255`            | Colour of the light (RGB, neutral white)                               |
-| `--light-bg`                              | `0.09`                   | Peak strength of the background glow (applied as the glow's opacity)   |
-| `--light-edge`                            | `0.7`                    | Peak strength of a card's lit border                                   |
-| `--light-sheen`                           | `0.06`                   | Peak strength of the light on a card's surface                         |
-| `--light-inset`                           | `0.6`                    | Strength of an inset's edge relative to `--light-edge`                 |
-| `--light-radius` / `--light-radius-touch` | `230px` / `300px`        | How far the light reaches onto cards (mouse / finger)                  |
-| `--light-glow-size`                       | `450px`                  | Diameter of the background glow                                        |
-| `--light-grid` / `--light-dot`            | `23px` / white at `0.34` | Spacing and colour of the dots                                         |
-| `--light-grid-base`                       | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible)    |
-| `--light-reveal`                          | `170px`                  | Radius in which the light reveals the grid (fades out from the middle) |
+| Variable                                        | Default                  | What it does                                                                       |
+| ----------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------- |
+| `--light-color`                                 | `255 255 255`            | Colour of the light (RGB, neutral white)                                           |
+| `--light-bg`                                    | `0.09`                   | Peak strength of the background glow (applied as the glow's opacity)               |
+| `--light-edge`                                  | `0.7`                    | Peak strength of a card's lit border                                               |
+| `--light-sheen`                                 | `0.06`                   | Peak strength of the light on a card's surface                                     |
+| `--light-inset`                                 | `0.6`                    | Strength of an inset's edge relative to `--light-edge`                             |
+| `--light-radius` / `--light-radius-touch`       | `110px` / `160px`        | How far the light reaches onto cards (mouse / finger). Edges catch a small hotspot |
+| `--light-glow-size` / `--light-glow-size-touch` | `110px` / `140px`        | Diameter of the background glow; visibly gone about 40 px from the middle          |
+| `--light-reveal` / `--light-reveal-touch`       | `40px` / `56px`          | Radius in which the light reveals the grid. About the 3x3 dots around the cursor   |
+| `--light-grid` / `--light-dot`                  | `23px` / white at `0.34` | Spacing and colour of the dots                                                     |
+| `--light-grid-base`                             | `0.03`                   | Opacity of the grid away from the light (a trace, almost invisible)                |
+| `--light-falloff`                               | 11 stops                 | Shared gradient for glow, reveal, edges and sheen (see below)                      |
 
-Why the glow's gradient is full white and `--light-bg` is its opacity: very low alpha values in a gradient tail round to black in 8 bit, which drew a faint dark ring (1 level) around the light. The light must only ever add brightness.
+All light gradients use `--light-falloff`: a gaussian `e^(-4.2r²)`, eased to 0 by `(1 - r⁴)`, in 10 % steps (1, .959, .844, .68, .498, .328, .192, .097, .04, .011, 0). It's soft in the middle, has a long thin tail and ends without a kink, so there's no visible circle. Two-stop or linear gradients would show a ring.
+
+The gradient itself is full white and each element's opacity sets the strength (`--light-bg` for the glow, `--light-edge` for borders and so on). Very low alpha values in a gradient tail round to black in 8 bit, which drew a faint dark ring around the light. The light must only ever add brightness.
+
+The light isn't snapped to the dots. With the flat middle of the falloff, the dot nearest the cursor is the brightest anyway, and snapping would make the light jump in 23 px steps.
 
 ## Editing content
 
@@ -133,7 +138,7 @@ Impressum and Datenschutz are separate pages, not sections: `impressum.html` and
 
 Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a slim header with "← Back" to the onepager. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
 
-The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable from every view. The labels are "Impressum · Datenschutz" in both languages, since those are the terms people and courts look for. In horizontal mode they're fixed in the bottom left corner (bottom right got too close to the Contact buttons at 560 px height), in vertical mode they're a footer under Contact. The legal pages have the same footer.
+The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable from every view. The labels are "Impressum · Datenschutz" in both languages, since those are the terms people and courts look for. In horizontal mode they're a pill fixed in the bottom left corner (bottom right got too close to the Contact buttons at 560 px height), in vertical mode a pill in the footer under Contact. The legal pages have the same footer. Both pills and the note boxes on the legal pages are lit (`data-lit="surface"`).
 
 ### Prerendering
 
@@ -188,6 +193,8 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | rAF                       | `requestAnimationFrame`: runs code right before the next frame. The light's loop uses it and stops when there's nothing to do                                        |
 | Wide section              | Section marked `wide` in `sections/index.js`. In horizontal mode it can be wider than the stage                                                                      |
 | mask-image                | CSS mask. Fades the stage out at its left and right edges in horizontal mode                                                                                         |
+| Edge fade                 | `--edge-fade` in `HorizontalScroller.module.css`: width of that fade, capped to the space beside the content                                                         |
+| Falloff                   | How fast the light gets weaker from its middle. Here gaussian-like, shared as `--light-falloff`                                                                      |
 | layoutContext             | Contexts for mode, measured layout, section index and `goTo`, so props don't have to be passed through                                                               |
 | LanguageProvider          | Holds the current language (`en` or `de`), saves it in `localStorage` and sets `<html lang>`                                                                         |
 | useLanguage / useContent  | Hooks to read the language or just the texts for it, e.g. `const { contact } = useContent()`                                                                         |
