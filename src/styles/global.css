@@ -44,6 +44,8 @@
   --light-glow-size: 1100px;
   --light-reveal: 300px;
   --light-grid: 23px;
+  /* Grid opacity away from the light: just a trace (about +2 of 255 levels) */
+  --light-grid-base: 0.03;
   --light-dot: rgb(255 255 255 / 0.26);
 
   color-scheme: dark;
