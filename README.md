@@ -72,6 +72,17 @@ In vertical mode the nav is a column of dots on the right edge, on top of the co
 
 Each entry needs `id`, `year`, `period`, `role`, `company` and `text` (1-2 lines) in both content files. More entries make the section wider, nothing else has to change. The look is tuned with a few CSS variables at the top of `.metro` in `Timeline.module.css`: `--step` (distance between dots), `--pace` (scroll per step, 0.5 = half a step), `--drift` (how far the tip may move right; with many entries the scroll per step grows so the newest card stays on screen), `--tail` (extra scroll for the last card).
 
+## Cursor light
+
+The cursor works as a soft white light (the native cursor stays). `CursorLight.jsx` puts two layers under the page: a large glow and a fine dot grid that's almost invisible until the light comes near. `src/lib/cursorLight.js` is the one shared tracker: the pointer and touch listeners only store the position, an rAF loop eases the light after it (about 100 ms), writes `--lx`/`--ly`/`--li` on `<html>` and stops once everything has settled.
+
+Elements opt in with `data-lit`:
+
+- `data-lit="surface"` for cards (skill groups, portfolio cards, timeline cards, the form panel): the border lights up on the side nearest the light, plus a faint sheen.
+- `data-lit="inset"` for parts inside cards (pills, previews, inputs, contact buttons, the send button): their own edge light at about 60 %, and a faint shadow on the far side, so they look slightly recessed. Add `data-lit-overlay` where the content would cover the effect, like images.
+
+The tracker caches their rects, refreshes them on resize and scroll (also while the horizontal track moves under a still cursor), and only updates elements near the light. On touch screens the light blooms at the finger, follows it, and fades out after release. It's off with reduced motion, fades when the mouse leaves the window and pauses in hidden tabs. The look is tuned with the `--light-*` variables in `global.css`.
+
 ## Editing content
 
 All texts, skills, experience entries, projects and contact details (email, WhatsApp number) are in two files, one per language: `src/data/content.en.js` and `src/data/content.de.js`. They have the same shape, so change both when you edit something. The form texts, error messages and the WhatsApp prefill text are in there too.
@@ -126,6 +137,10 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | meta.js                   | `src/data/meta.js`: page title and description per language, plus the `lang` storage key. Kept small so editing content doesn't restart the dev server               |
 | Timeline                  | The Experience section as a scroll-drawn "metro" line with stops (dot, stem, card)                                                                                   |
 | Stop / stem / elbow       | In `Timeline`: a stop is one entry; the stem is the line from its dot to the card, the elbow its 90° bend                                                            |
+| Cursor light              | The white light that follows the cursor (or finger). `CursorLight.jsx` draws the glow and dot grid, `lib/cursorLight.js` tracks the position                         |
+| data-lit                  | Attribute that opts an element into the cursor light: `surface` (cards) or `inset` (parts inside cards)                                                              |
+| Lerp                      | Moving a fraction of the remaining distance each frame (here 0.18), so the light eases after the cursor                                                              |
+| rAF                       | `requestAnimationFrame`: runs code right before the next frame. The light's loop uses it and stops when there's nothing to do                                        |
 | Wide section              | Section marked `wide` in `sections/index.js`. In horizontal mode it can be wider than the stage                                                                      |
 | mask-image                | CSS mask. Fades the stage out at its left and right edges in horizontal mode                                                                                         |
 | layoutContext             | Contexts for mode, measured layout, section index and `goTo`, so props don't have to be passed through                                                               |
