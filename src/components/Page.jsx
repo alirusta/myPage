@@ -240,6 +240,7 @@ function Page() {
       index={index}
       label={label}
       hero={index === 0}
+      end={index === items.length - 1}
       wide={wide}
     >
       <Component />
