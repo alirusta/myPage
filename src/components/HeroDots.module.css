@@ -13,36 +13,25 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  /* fade direction and where it starts, see ::after */
-  --fade-dir: to right;
-  --fade-start: 85%;
+  /* the field ends softly where the next section starts */
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  mask-image: linear-gradient(to right, #000 85%, transparent);
 }
 
 .vertical {
-  --fade-dir: to bottom;
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, #000 85%, transparent);
 }
 
 /* end of the page (contact): mirror of the hero, fading in instead */
 .end {
-  --fade-dir: to left;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%);
+  mask-image: linear-gradient(to right, transparent, #000 15%);
 }
 
 .vertical.end {
-  --fade-dir: to top;
-}
-
-/* The field ends softly where the next section starts. A background-coloured
-   gradient on top instead of a mask: masks on a layer this size made Firefox
-   repaint a lot while scrolling */
-.field::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    var(--fade-dir),
-    transparent var(--fade-start),
-    var(--color-bg)
-  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%);
 }
 
 .field::before {
