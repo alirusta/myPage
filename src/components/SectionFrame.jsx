@@ -9,6 +9,7 @@ function SectionFrame({
   index,
   label,
   hero = false,
+  end = false,
   wide = false,
   children,
 }) {
@@ -29,7 +30,7 @@ function SectionFrame({
   const className = [
     styles.frame,
     horizontal ? styles.horizontal : styles.vertical,
-    hero ? styles.hero : '',
+    hero || end ? styles.hero : '',
     wide ? styles.wide : '',
   ].join(' ')
 
@@ -42,6 +43,7 @@ function SectionFrame({
         onFocus={handleFocus}
       >
         {hero && <HeroDots />}
+        {end && <HeroDots end />}
         <div className={styles.inner}>{children}</div>
       </section>
     </SectionContext.Provider>

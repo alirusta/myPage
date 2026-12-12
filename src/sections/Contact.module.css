@@ -34,3 +34,23 @@
     align-items: center;
   }
 }
+
+/* Vertical mode (phones, portrait tablets, reduced motion): the label and the
+   two buttons stack centered, both buttons the same width */
+@media not all and (min-width: 1024px) and (orientation: landscape) and (min-height: 560px),
+  (prefers-reduced-motion: reduce) {
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .or {
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .actions a {
+    justify-content: center;
+    width: min(100%, 16rem);
+  }
+}
