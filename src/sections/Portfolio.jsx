@@ -2,13 +2,11 @@ import Reveal from '../components/Reveal.jsx'
 import Picture from '../components/Picture.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { useContent } from '../hooks/useLanguage.js'
-import useCardTilt from '../hooks/useCardTilt.js'
 import styles from './Portfolio.module.css'
 
 // Portfolio: project cards with image, tags and link.
 function Portfolio() {
   const { portfolio } = useContent()
-  const tilt = useCardTilt()
   return (
     <div>
       <SectionHeading eyebrow={portfolio.eyebrow}>
@@ -24,7 +22,7 @@ function Portfolio() {
             delay={i + 1}
             depth={1 + i * 0.4}
           >
-            <div className={styles.card} data-lit="surface" {...tilt}>
+            <div className={styles.card} data-lit="surface">
               <div className={styles.image} data-lit="inset" data-lit-overlay>
                 <Picture
                   src={project.image}
