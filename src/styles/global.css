@@ -86,6 +86,18 @@
 
 body {
   margin: 0;
+  /* The faint top-left glow lives here, not on the root: the root background
+     is painted under the cursor light layer, body above it. Body stays
+     opaque, so the glow circle stays hidden behind it and the light only
+     shows on containers. */
+  background:
+    radial-gradient(
+        60rem 40rem at 10% 0%,
+        rgb(122 162 255 / 0.1),
+        transparent 70%
+      )
+      fixed,
+    var(--color-bg);
 }
 
 /* Prerendered legal pages while the saved language differs from the prerendered
