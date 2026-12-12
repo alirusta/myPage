@@ -14,6 +14,7 @@ import styles from './HeroDots.module.css'
 
 const WAVE_LENGTH = 3 // grid cells
 const WAVE_PERIOD = 2200 // ms
+const IDLE_MS = 1500 // wave keeps going this long after the last light change
 const DOT = 1.15 // dot radius in px, matches the CSS dots
 
 // Same curve as --light-falloff: gaussian, eased to 0 at the edge
@@ -55,6 +56,7 @@ function HeroDots({ end = false }) {
     let visible = false
     let frame = 0
     let drawn = false
+    let lastActive = 0
 
     const clear = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0)
@@ -111,12 +113,17 @@ function HeroDots({ end = false }) {
         }
       }
       drawn = true
-      // The wave keeps moving while the light is on. Reduced motion draws
-      // once per change instead
-      if (!reduced) schedule()
+      // The wave keeps moving while the light is on, but rests once the
+      // cursor hasn't moved for a moment: redrawing every frame while idle
+      // cost Firefox a lot. Reduced motion draws once per change instead
+      if (!reduced && now - lastActive < IDLE_MS) schedule()
     }
 
     const onLight = (x, y, i) => {
+      // Only a real change wakes the wave, not the tracker's scroll updates
+      if (x !== light.x || y !== light.y || i !== light.i) {
+        lastActive = performance.now()
+      }
       light.x = x
       light.y = y
       light.i = i
