@@ -14,54 +14,25 @@
   /* Soft edges left and right instead of per-card exit motion. Never wider
      than the space beside the content at rest (padding --space-7 = 48px on
      narrow stages, more once the content width is capped), so the fade
-     doesn't dim buttons or cards that sit at the edge, e.g. at 1024px.
-     Used by the edge overlays below */
+     doesn't dim buttons or cards that sit at the edge, e.g. at 1024px */
   --edge-fade: min(
     6%,
     max(40px, calc((100% - var(--content-width)) / 2 - 8px))
   );
-}
-
-/* Soft edges left and right, as overlays on top of the stage. Replaces a
-   mask on the stage, which made Firefox repaint the whole stage on scroll.
-   The overlays repeat the page background, faint top-left glow included */
-/* fade direction per side, opaque at the screen edge */
-.sticky::before,
-.sticky::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: var(--edge-fade);
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    var(--edge-dir),
-    transparent,
-    var(--color-bg)
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent 100%
   );
-}
-
-/* the left edge lies in the faint top-left glow, so repeat it there */
-.sticky::before {
-  background:
-    radial-gradient(
-        60rem 40rem at 10% 0%,
-        rgb(122 162 255 / 0.1),
-        transparent 70%
-      )
-      fixed,
-    linear-gradient(var(--edge-dir), transparent, var(--color-bg));
-}
-
-.sticky::before {
-  left: 0;
-  --edge-dir: to left;
-}
-
-.sticky::after {
-  right: 0;
-  --edge-dir: to right;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent 100%
+  );
 }
 
 .track {
