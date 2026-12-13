@@ -16,9 +16,7 @@ function Contact() {
   return (
     <div className={styles.contact}>
       <div className={styles.intro}>
-        <SectionHeading eyebrow={contact.eyebrow}>
-          {contact.title}
-        </SectionHeading>
+        <SectionHeading>{contact.title}</SectionHeading>
         <Reveal as="p" delay={1} depth={1.3} className={styles.text}>
           {contact.text}
         </Reveal>

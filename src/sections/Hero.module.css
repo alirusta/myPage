@@ -43,3 +43,6 @@
   font-size: var(--fs-sm);
   opacity: 0.7;
 }
+.nowrap {
+  white-space: nowrap;
+}

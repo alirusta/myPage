@@ -30,7 +30,7 @@ export const ui = {
 
 export const hero = {
   label: 'Intro',
-  eyebrow: 'Web developer',
+  eyebrow: 'Fullstack Dev · Graphic Design · Agile Leadership',
   name: "Hi, I'm Ali.",
   tagline: 'I build websites that feel good.',
   text: "Placeholder: A sentence or two on what I do and what I'm working on right now.",
@@ -58,7 +58,6 @@ export const credentialsPage = {
 
 export const about = {
   label: 'About',
-  eyebrow: '01',
   title: 'About me',
   paragraphs: [
     {
@@ -77,7 +76,6 @@ export const about = {
 
 export const skills = {
   label: 'Skills',
-  eyebrow: '02',
   title: 'Skills',
   groups: [
     {
@@ -113,7 +111,6 @@ export const skills = {
 
 export const experience = {
   label: 'Experience',
-  eyebrow: '03',
   title: 'Experience',
   // year: shown large and faint behind the entry in the timeline.
   // text: keep it to 1-2 lines, the timeline cards cut off the rest.
@@ -147,7 +144,6 @@ export const experience = {
 
 export const portfolio = {
   label: 'Portfolio',
-  eyebrow: '04',
   title: 'Portfolio',
   projects: [
     {
@@ -190,7 +186,6 @@ export const portfolio = {
 
 export const contact = {
   label: 'Contact',
-  eyebrow: '05',
   title: 'Contact',
   text: 'Placeholder: Got a project or a question? Just write to me.',
   email: 'hallo@example.com',
