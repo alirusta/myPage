@@ -13,10 +13,15 @@ export const ui = {
   // Describes the action, so it names the language you switch to
   switchLanguage: 'Switch to German',
   // Link pair to the legal pages, on every view
-  legalLabel: 'Legal',
+  legalLabel: 'Legal and credentials',
   // German terms in both languages: that's what the law and courts look for
   impressum: 'Impressum',
   privacy: 'Datenschutz',
+  // Link to the credentials page (third item next to the legal links)
+  credentials: 'Credentials',
+  // Icon links in the hero (names for screen readers)
+  linkedin: 'LinkedIn profile',
+  github: 'GitHub profile',
   // Header link on the legal pages, back to the onepager
   back: 'Back to site',
   // Round button on the legal pages that scrolls back up
@@ -30,8 +35,24 @@ export const hero = {
   tagline: 'I build websites that feel good.',
   text: "Placeholder: A sentence or two on what I do and what I'm working on right now.",
   scrollHint: 'Scroll',
+  // Badge row: group label for screen readers and the link to all of them
+  badgesLabel: 'Certifications',
+  allCredentials: 'All credentials',
   primaryCta: 'See projects',
   secondaryCta: 'Contact',
+}
+
+// Credentials page (names, issuers and dates live in credentials.js)
+export const credentialsPage = {
+  title: 'Credentials',
+  intro:
+    'Certificates and badges I earned. Each one links to its official verification page.',
+  groups: {
+    agile: 'Agile',
+    web: 'Web development',
+    overall: 'Overall certificate',
+  },
+  verify: 'Verify',
 }
 
 export const about = {

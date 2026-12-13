@@ -3,6 +3,7 @@ import Button from '../components/Button.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { useContent } from '../hooks/useLanguage.js'
+import { GITHUB_URL, LINKEDIN_URL } from '../data/site.js'
 import styles from './Contact.module.css'
 
 // Contact: form, with mail and WhatsApp links below.
@@ -21,7 +22,17 @@ function Contact() {
         <Reveal as="p" delay={1} depth={1.3} className={styles.text}>
           {contact.text}
         </Reveal>
-        <Reveal as="p" delay={2} depth={1.5} className={styles.address}>
+        <Reveal as="p" delay={2} depth={1.4} className={styles.direct}>
+          {contact.form.otherWays}{' '}
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          {' · '}
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </Reveal>
+        <Reveal as="p" delay={3} depth={1.5} className={styles.address}>
           {contact.email}
         </Reveal>
       </div>
