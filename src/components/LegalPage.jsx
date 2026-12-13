@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import CursorLight from './CursorLight.jsx'
 import LanguageToggle from './LanguageToggle.jsx'
 import LegalLinks from './LegalLinks.jsx'
+import Credentials from './Credentials.jsx'
 import { useContent } from '../hooks/useLanguage.js'
 import styles from './LegalPage.module.css'
 
@@ -43,14 +44,50 @@ function Block({ block }) {
 const Blocks = ({ blocks = [] }) =>
   blocks.map((block) => <Block key={block.id} block={block} />)
 
-// Impressum or Datenschutz: its own page (impressum.html / datenschutz.html)
-// with normal top-to-bottom scrolling, the same background, cursor light and
-// language toggle as the onepager. A fixed pill top left leads back to the
-// onepager, and a round button bottom right scrolls back to the top.
-// The texts come from legal.de.js / legal.en.js.
-function LegalPage({ page }) {
-  const { ui, legal } = useContent()
+// The text of Impressum or Datenschutz, from legal.de.js / legal.en.js
+function LegalDoc({ page }) {
+  const { legal } = useContent()
   const doc = legal[page]
+  return (
+    <>
+      <h1>{doc.title}</h1>
+      {doc.subtitle && (
+        <p className={styles.subtitle} lang="de">
+          {doc.subtitle}
+        </p>
+      )}
+      {legal.bindingNote && (
+        <p className={styles.note} data-lit="surface">
+          {legal.bindingNote}
+        </p>
+      )}
+      <p className={styles.placeholder} data-lit="surface">
+        {legal.placeholderNote}
+      </p>
+      {doc.sections.map((section) => (
+        <section key={section.id} className={styles.section}>
+          <h2>{section.title}</h2>
+          <Blocks blocks={section.blocks} />
+          {section.subsections?.map((sub) => (
+            <div key={sub.id} className={styles.subsection}>
+              <h3>{sub.title}</h3>
+              <Blocks blocks={sub.blocks} />
+            </div>
+          ))}
+        </section>
+      ))}
+      <p className={styles.updated}>{legal.updated}</p>
+    </>
+  )
+}
+
+// Impressum, Datenschutz or the credentials: its own page (impressum.html,
+// datenschutz.html, credentials.html) with normal top-to-bottom scrolling,
+// the same background, cursor light and language toggle as the onepager. A
+// fixed pill top left leads back to the onepager, and a round button bottom
+// right scrolls back to the top.
+function LegalPage({ page }) {
+  const { ui } = useContent()
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -80,33 +117,7 @@ function LegalPage({ page }) {
       <LanguageToggle autoHide />
       <main className={styles.main}>
         <article className={styles.article}>
-          <h1>{doc.title}</h1>
-          {doc.subtitle && (
-            <p className={styles.subtitle} lang="de">
-              {doc.subtitle}
-            </p>
-          )}
-          {legal.bindingNote && (
-            <p className={styles.note} data-lit="surface">
-              {legal.bindingNote}
-            </p>
-          )}
-          <p className={styles.placeholder} data-lit="surface">
-            {legal.placeholderNote}
-          </p>
-          {doc.sections.map((section) => (
-            <section key={section.id} className={styles.section}>
-              <h2>{section.title}</h2>
-              <Blocks blocks={section.blocks} />
-              {section.subsections?.map((sub) => (
-                <div key={sub.id} className={styles.subsection}>
-                  <h3>{sub.title}</h3>
-                  <Blocks blocks={sub.blocks} />
-                </div>
-              ))}
-            </section>
-          ))}
-          <p className={styles.updated}>{legal.updated}</p>
+          {page === 'credentials' ? <Credentials /> : <LegalDoc page={page} />}
         </article>
       </main>
       <LegalLinks variant="footer" current={page} />

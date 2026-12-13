@@ -76,7 +76,7 @@ function savedLanguagePlugin() {
       if (!meta) return html
       // \u003c instead of < so no text can close the script tag early
       const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
-      // Legal pages are prerendered in English, but only in the build (the
+      // The subpages are prerendered in English, but only in the build (the
       // dev server renders them in the browser)
       const prerendered = server || pageOf(filename) === 'home' ? null : 'en'
       const args = `${json(LANGUAGE_STORAGE_KEY)}, ${json(meta)}, ${json(prerendered)}`
@@ -92,9 +92,9 @@ function savedLanguagePlugin() {
 }
 
 // https://vite.dev/config/
-// Three real HTML pages: the onepager plus Impressum and Datenschutz. They
-// share components and styles. Cloudflare Pages serves them as /impressum
-// and /datenschutz (without .html)
+// Four real HTML pages: the onepager plus Impressum, Datenschutz and the
+// credentials. They share components and styles. Cloudflare Pages serves them
+// as /impressum, /datenschutz and /credentials (without .html)
 export default defineConfig({
   plugins: [react(), savedLanguagePlugin(), seoPlugin()],
   build: {
@@ -103,6 +103,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         impressum: resolve(import.meta.dirname, 'impressum.html'),
         datenschutz: resolve(import.meta.dirname, 'datenschutz.html'),
+        credentials: resolve(import.meta.dirname, 'credentials.html'),
       },
     },
   },
