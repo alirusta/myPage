@@ -1,6 +1,8 @@
 import Reveal from '../components/Reveal.jsx'
 import AnimatedHeadline from '../components/AnimatedHeadline.jsx'
 import Button from '../components/Button.jsx'
+import HeroBadges from '../components/HeroBadges.jsx'
+import SocialLinks from '../components/SocialLinks.jsx'
 import { useHorizontal, useNav } from '../components/layoutContext.js'
 import { useContent } from '../hooks/useLanguage.js'
 import styles from './Hero.module.css'
@@ -32,7 +34,10 @@ function Hero() {
       <Reveal as="p" delay={3} depth={1.9} className={styles.text}>
         {hero.text}
       </Reveal>
-      <Reveal delay={4} depth={2.2} className={styles.actions}>
+      <Reveal delay={4} depth={2} className={styles.badges}>
+        <HeroBadges />
+      </Reveal>
+      <Reveal delay={5} depth={2.2} className={styles.actions}>
         <Button href="#portfolio" onClick={jump('portfolio')} data-lit="rim">
           {hero.primaryCta}
         </Button>
@@ -44,6 +49,7 @@ function Hero() {
         >
           {hero.secondaryCta}
         </Button>
+        <SocialLinks />
       </Reveal>
       <p className={styles.hint} aria-hidden="true">
         {hero.scrollHint} {horizontal ? '→' : '↓'}
