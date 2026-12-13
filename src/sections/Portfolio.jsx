@@ -9,9 +9,7 @@ function Portfolio() {
   const { portfolio } = useContent()
   return (
     <div>
-      <SectionHeading eyebrow={portfolio.eyebrow}>
-        {portfolio.title}
-      </SectionHeading>
+      <SectionHeading>{portfolio.title}</SectionHeading>
       <ul className={styles.grid}>
         {portfolio.projects.map((project, i) => (
           <Reveal

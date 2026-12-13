@@ -32,7 +32,7 @@ function About() {
         />
       </Reveal>
       <div>
-        <SectionHeading eyebrow={about.eyebrow}>{about.title}</SectionHeading>
+        <SectionHeading>{about.title}</SectionHeading>
         {about.paragraphs.map(({ id, text }, i) => (
           <Reveal
             as="p"

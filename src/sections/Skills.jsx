@@ -8,7 +8,7 @@ function Skills() {
   const { skills } = useContent()
   return (
     <div>
-      <SectionHeading eyebrow={skills.eyebrow}>{skills.title}</SectionHeading>
+      <SectionHeading>{skills.title}</SectionHeading>
       <div className={styles.groups}>
         {skills.groups.map((group, i) => (
           <Reveal
