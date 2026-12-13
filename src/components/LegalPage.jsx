@@ -107,7 +107,7 @@ function LegalPage({ page }) {
 
   return (
     <div className={styles.page}>
-      <CursorLight />
+      <CursorLight bare />
       <HeroDots side />
       {/* Back first in the DOM so it is the first Tab stop (the toggle is
           positioned top right by its own CSS) */}
