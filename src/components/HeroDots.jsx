@@ -183,7 +183,11 @@ function HeroDots({ end = false }) {
     }
   }, [reduced])
 
-  const className = [styles.field, horizontal ? '' : styles.vertical, end ? styles.end : ''].join(' ')
+  const className = [
+    styles.field,
+    horizontal ? '' : styles.vertical,
+    end ? styles.end : '',
+  ].join(' ')
   return (
     <div ref={fieldRef} className={className} aria-hidden="true" data-hero-dots>
       <canvas ref={canvasRef} className={styles.canvas} />
