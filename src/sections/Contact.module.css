@@ -8,15 +8,6 @@
   font-size: var(--fs-lg);
 }
 
-.direct {
-  margin-top: var(--space-3);
-  font-size: var(--fs-sm);
-}
-
-.direct a {
-  color: var(--color-accent);
-}
-
 .address {
   margin-top: var(--space-5);
   font-family: var(--font-mono);
@@ -29,6 +20,11 @@
   align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-4);
+}
+
+.socials {
+  display: inline-flex;
+  gap: var(--space-3);
 }
 
 .or {
@@ -58,7 +54,7 @@
     text-align: center;
   }
 
-  .actions a {
+  .actions > a {
     justify-content: center;
     width: min(100%, 16rem);
   }
