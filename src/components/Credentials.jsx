@@ -25,7 +25,12 @@ function Credentials() {
             {credentials
               .filter((item) => item.group === group)
               .map((item) => (
-                <li key={item.id} id={item.id} className={styles.entry}>
+                <li
+                  key={item.id}
+                  id={item.id}
+                  className={styles.entry}
+                  data-lit="surface"
+                >
                   {item.image && (
                     <img
                       src={item.image}
