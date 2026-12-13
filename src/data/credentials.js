@@ -129,18 +129,6 @@ export const credentials = [
     verifyUrl: badgr('A_3NRgvSRF-mkWvRWnQvyw'),
   },
   {
-    // No online check any more: links to the PDF (birth date removed)
-    id: 'dci-webdev',
-    group: 'overall',
-    name: 'Weiterbildung Web- und Softwareentwickler/-in',
-    nameLang: 'de',
-    issuer: 'Digital Career Institute',
-    date: '2023-08-22',
-    image: null,
-    verifyUrl: '/docs/dci-zertifikat.pdf',
-    pdf: true,
-  },
-  {
     // No image or date known yet, the page leaves both out
     id: 'aamp',
     group: 'overall',
@@ -151,6 +139,18 @@ export const credentials = [
     image: null,
     verifyUrl:
       'https://www.mycareernow.de/zertifikate?credential=b4010d2a-9301-4589-889b-5086bd04b7fe',
+  },
+  {
+    // No online check any more: links to the PDF (birth date removed)
+    id: 'dci-webdev',
+    group: 'overall',
+    name: 'Weiterbildung Web- und Softwareentwickler/-in',
+    nameLang: 'de',
+    issuer: 'Digital Career Institute',
+    date: '2023-08-22',
+    image: null,
+    verifyUrl: '/docs/dci-zertifikat.pdf',
+    pdf: true,
   },
 ]
 
