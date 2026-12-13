@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import CursorLight from './CursorLight.jsx'
+import HeroDots from './HeroDots.jsx'
 import LanguageToggle from './LanguageToggle.jsx'
 import LegalLinks from './LegalLinks.jsx'
 import Credentials from './Credentials.jsx'
@@ -105,8 +106,9 @@ function LegalPage({ page }) {
   }
 
   return (
-    <>
+    <div className={styles.page}>
       <CursorLight />
+      <HeroDots side />
       {/* Back first in the DOM so it is the first Tab stop (the toggle is
           positioned top right by its own CSS) */}
       <header className={styles.header}>
@@ -131,7 +133,7 @@ function LegalPage({ page }) {
       >
         <span aria-hidden="true">↑</span>
       </button>
-    </>
+    </div>
   )
 }
 

@@ -19,7 +19,7 @@ const DOT = 1.15 // dot radius in px, matches the CSS dots
 // Same curve as --light-falloff: gaussian, eased to 0 at the edge
 const falloff = (r) => Math.exp(-4.2 * r * r) * (1 - r * r * r * r)
 
-function HeroDots({ end = false }) {
+function HeroDots({ end = false, side = false }) {
   const reduced = usePrefersReducedMotion()
   const horizontal = useHorizontal()
   const fieldRef = useRef(null)
@@ -185,8 +185,9 @@ function HeroDots({ end = false }) {
 
   const className = [
     styles.field,
-    horizontal ? '' : styles.vertical,
+    horizontal || side ? '' : styles.vertical,
     end ? styles.end : '',
+    side ? styles.side : '',
   ].join(' ')
   return (
     <div ref={fieldRef} className={className} aria-hidden="true" data-hero-dots>

@@ -1,5 +1,11 @@
 /* Legal pages: one readable column, max ~70 characters per line */
 
+/* Own stacking context, so the dot field (z-index -1) sits above the page
+   background and below the text */
+.page {
+  isolation: isolate;
+}
+
 /* Keeps room for the fixed back pill and the language toggle */
 .header {
   min-height: calc(var(--space-5) * 2 + 2.25rem);

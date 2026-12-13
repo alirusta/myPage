@@ -2,7 +2,7 @@ import { heroBadges, moreCount } from '../data/credentials.js'
 import { useContent } from '../hooks/useLanguage.js'
 import styles from './HeroBadges.module.css'
 
-// One row of six small badges under the hero text, each linking to its entry
+// One row of four badges under the hero text, each linking to its entry
 // on the credentials page, plus a quiet link to all of them.
 function HeroBadges() {
   const { hero } = useContent()
@@ -15,8 +15,8 @@ function HeroBadges() {
               <img
                 src={badge.image}
                 alt={`${badge.name}, ${badge.issuer}`}
-                width="36"
-                height="36"
+                width="44"
+                height="44"
                 decoding="async"
               />
             </a>
