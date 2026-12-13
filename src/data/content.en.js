@@ -50,9 +50,10 @@ export const credentialsPage = {
   groups: {
     agile: 'Agile',
     web: 'Web development',
-    overall: 'Overall certificate',
+    overall: 'Overall certificates',
   },
   verify: 'Verify',
+  viewPdf: 'View certificate (PDF)',
 }
 
 export const about = {
