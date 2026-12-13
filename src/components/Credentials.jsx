@@ -54,9 +54,10 @@ function Credentials() {
                       href={item.verifyUrl}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label={`${text.verify}: ${item.name}`}
+                      aria-label={`${item.pdf ? text.viewPdf : text.verify}: ${item.name}`}
                     >
-                      {text.verify} <span aria-hidden="true">↗</span>
+                      {item.pdf ? text.viewPdf : text.verify}{' '}
+                      <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                 </li>
