@@ -62,7 +62,7 @@ scripts/        prerender.mjs: writes the prerendered legal pages into dist/
 index.html      the onepager
 impressum.html, datenschutz.html, credentials.html   the subpages
 public/         static files (e.g. favicon.svg, og-image.png for link previews,
-                credentials/ with the badge images)
+                badges/ with the badge images)
 ```
 
 ## Horizontal vs. vertical
@@ -169,11 +169,11 @@ In the browser `legal.jsx` hydrates the prerendered HTML (`hydrateRoot`). The pr
 
 ## Credentials
 
-`credentials.html` is a third subpage built like the legal pages (same `legal.jsx` entry, `LegalPage` shell, prerender, meta and language handling), with the body in `Credentials.jsx`. All entries live in `src/data/credentials.js`: official name, issuer, date, image and verification link (Credly or Badgr). Groups are Agile, Web development and the overall certificate, each entry has an `id` anchor (`/credentials#psm-2`). Names stay untranslated, the group titles and dates follow the language.
+`credentials.html` is a third subpage built like the legal pages (same `legal.jsx` entry, `LegalPage` shell, prerender, meta and language handling), with the body in `Credentials.jsx`. All entries live in `src/data/credentials.js`: official name, issuer, date, image and verification link (Credly, Parchment or myCareerNow). Groups are Agile, Web development and the overall certificate, each entry has an `id` anchor (`/credentials#psm-2`). Names stay untranslated, the group titles and dates follow the language.
 
 The hero shows six of them as a small grey row (`HeroBadges.jsx`, colour on hover or focus) with a "+8 · All credentials" link; `heroBadges` in `credentials.js` picks which. Next to the hero buttons are LinkedIn and GitHub icon links (`SocialLinks.jsx`, inline SVG), the URLs are in `src/data/site.js`. The link to the page sits in the legal pill ("Impressum · Datenschutz · Credentials").
 
-Images are self-hosted: 128 px WebPs in `public/credentials/`, made once from the originals (no build step, no hotlinking). A new badge needs a WebP there and an entry in `credentials.js`. Entries without image or date (the overall certificate) just leave them out.
+Images are self-hosted: 128 px WebPs in `public/badges/` (not `public/credentials/`, which would clash with the `/credentials` page), made once from the originals (no build step, no hotlinking). A new badge needs a WebP there and an entry in `credentials.js`. Entries without image or date (the overall certificate) just leave them out.
 
 ## SEO
 

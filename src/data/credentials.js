@@ -1,12 +1,12 @@
 // Certificates and badges, shown in the hero (a few) and on the credentials
 // page (all). Names and issuers are the official ones, so they are not
-// translated. Images are small WebPs in public/credentials/ (self-hosted).
+// translated. Images are small WebPs in public/badges/ (self-hosted).
 // To add one: drop a 128 px WebP there and add an entry; the order here is
 // the order on the page (Agile: chronological).
 
-const badgr = (id) => `https://api.eu.badgr.io/public/assertions/${id}`
+const badgr = (id) => `https://badges.parchment.eu/public/assertions/${id}`
 const credly = (id) => `https://www.credly.com/badges/${id}/public_url`
-const img = (id) => `/credentials/${id}.webp`
+const img = (id) => `/badges/${id}.webp`
 
 export const GROUPS = ['agile', 'web', 'overall']
 
