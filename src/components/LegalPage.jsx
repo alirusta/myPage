@@ -107,6 +107,9 @@ function LegalPage({ page }) {
 
   return (
     <div className={styles.page}>
+      {/* Default background for every subpage: grid from the left (fades in,
+          gone at 61.8 %), lit and moved only by the cursor, no glow. New
+          subpages should render through this shell to get it. */}
       <CursorLight bare />
       <HeroDots side />
       {/* Back first in the DOM so it is the first Tab stop (the toggle is
