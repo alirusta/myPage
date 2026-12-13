@@ -25,11 +25,12 @@ function SocialLinks() {
       key={id}
       href={href}
       className={styles.icon}
+      data-lit="surface"
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
     >
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
         <path fill="currentColor" d={path} />
       </svg>
     </a>

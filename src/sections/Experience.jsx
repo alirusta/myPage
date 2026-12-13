@@ -7,11 +7,7 @@ function Experience() {
   const { experience } = useContent()
   return (
     <Timeline
-      heading={
-        <SectionHeading eyebrow={experience.eyebrow}>
-          {experience.title}
-        </SectionHeading>
-      }
+      heading={<SectionHeading>{experience.title}</SectionHeading>}
       entries={experience.entries}
     />
   )

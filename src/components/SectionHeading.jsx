@@ -1,12 +1,11 @@
 import Reveal from './Reveal.jsx'
 import styles from './SectionHeading.module.css'
 
-// Section header: small number (eyebrow) and the heading.
+// Section header.
 
-function SectionHeading({ eyebrow, children }) {
+function SectionHeading({ children }) {
   return (
     <Reveal className={styles.heading}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
       <h2>{children}</h2>
     </Reveal>
   )
