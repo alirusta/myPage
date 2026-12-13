@@ -34,12 +34,22 @@
   mask-image: linear-gradient(to bottom, transparent, #000 15%);
 }
 
-/* subpages: fixed to the viewport, full at the left edge, gone at the golden
-   ratio (61.8 % of the width) */
+/* subpages: fixed to the viewport, fades in at the left edge like the home
+   page scroller (6 %), gone at the golden ratio (61.8 % of the width) */
 .side {
   position: fixed;
-  -webkit-mask-image: linear-gradient(to right, #000, transparent 61.8%);
-  mask-image: linear-gradient(to right, #000, transparent 61.8%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    transparent 61.8%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    transparent 61.8%
+  );
 }
 
 .field::before {
