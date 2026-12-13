@@ -50,17 +50,19 @@ src/
   hooks/        media query hooks, useLanguage (language state)
   lib/          contact form: validation rules (zod), error codes, sending to the backend
   data/         content.en.js and content.de.js with all texts, content.js registers them,
-                legal.de.js / legal.en.js (Impressum, privacy), meta.js (page titles)
+                legal.de.js / legal.en.js (Impressum, privacy), credentials.js (certificates),
+                meta.js (page titles)
   styles/       global.css (colors, spacing, fonts as CSS variables)
   App.jsx       root component
   main.jsx      entry point of the onepager
-  legal.jsx     entry point of the legal pages
-  legal.server.jsx  server render of the legal pages (build only)
+  legal.jsx     entry point of the legal pages and the credentials page
+  legal.server.jsx  server render of those pages (build only)
 scripts/        prerender.mjs: writes the prerendered legal pages into dist/
                 seo.mjs: SEO tags, robots.txt and sitemap.xml (build)
 index.html      the onepager
-impressum.html, datenschutz.html   the legal pages
-public/         static files (e.g. favicon.svg, og-image.png for link previews)
+impressum.html, datenschutz.html, credentials.html   the subpages
+public/         static files (e.g. favicon.svg, og-image.png for link previews,
+                badges/ with the badge images)
 ```
 
 ## Horizontal vs. vertical
@@ -164,6 +166,14 @@ The "Impressum · Datenschutz" links (`LegalLinks.jsx`) have to be reachable fro
 The two legal pages are prerendered at build time so they work without JavaScript and for crawlers. `npm run build` runs `vite build` and then `scripts/prerender.mjs`, which bundles `src/legal.server.jsx`, renders each page with `react-dom/server` (`renderToString`) and writes the result into `dist/impressum.html` and `dist/datenschutz.html`. No extra dependency. The onepager is not prerendered. The dev server renders the legal pages in the browser as before.
 
 In the browser `legal.jsx` hydrates the prerendered HTML (`hydrateRoot`). The prerendered HTML is always English, the default. Hydration must start with the same text, so `LanguageProvider` (with `prerendered`) starts in English and switches to the saved language in a layout effect, before the first paint after hydration. Until then the browser could paint the English HTML, so the inline pre-paint script hides `#root` (class `lang-pending`) if the saved language isn't English, and the layout effect shows it again. English and no-JS visitors see the page right away. If the script bundle never loads, a 3 s timeout in the pre-paint script shows the page anyway.
+
+## Credentials
+
+`credentials.html` is a third subpage built like the legal pages (same `legal.jsx` entry, `LegalPage` shell, prerender, meta and language handling), with the body in `Credentials.jsx`. All entries live in `src/data/credentials.js`: official name, issuer, date, image and verification link (Credly, Parchment or myCareerNow). Groups are Agile, Web development and the overall certificate, each entry has an `id` anchor (`/credentials#psm-2`). Names stay untranslated, the group titles and dates follow the language.
+
+The hero shows six of them as a small grey row (`HeroBadges.jsx`, colour on hover or focus) with a "+8 · All credentials" link; `heroBadges` in `credentials.js` picks which. Next to the hero buttons are LinkedIn and GitHub icon links (`SocialLinks.jsx`, inline SVG), the URLs are in `src/data/site.js`. The link to the page sits in the legal pill ("Impressum · Datenschutz · Credentials").
+
+Images are self-hosted: 128 px WebPs in `public/badges/` (not `public/credentials/`, which would clash with the `/credentials` page), made once from the originals (no build step, no hotlinking). A new badge needs a WebP there and an entry in `credentials.js`. Entries without image or date (the overall certificate) just leave them out.
 
 ## SEO
 

@@ -1,15 +1,18 @@
 import { useContent } from '../hooks/useLanguage.js'
 import styles from './LegalLinks.module.css'
 
-// "Impressum · Datenschutz". German law wants them reachable from every view:
+// "Impressum · Datenschutz" (German law wants them reachable from every view)
+// plus the credentials link:
 // `corner` sits fixed in the bottom left (horizontal mode), `footer` is a
 // normal footer at the end of the page (vertical mode, legal pages).
-// `current` marks the legal page you're on.
+// `current` marks the page you're on. The credentials link rides along in
+// the same pill.
 function LegalLinks({ variant = 'footer', current }) {
   const { ui } = useContent()
   const links = [
     { id: 'impressum', href: '/impressum', label: ui.impressum },
     { id: 'datenschutz', href: '/datenschutz', label: ui.privacy },
+    { id: 'credentials', href: '/credentials', label: ui.credentials },
   ]
   const nav = (
     <nav

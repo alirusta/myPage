@@ -13,9 +13,14 @@ export const ui = {
   // Describes the action, so it names the language you switch to
   switchLanguage: 'Auf Englisch umschalten',
   // Link pair to the legal pages, on every view
-  legalLabel: 'Rechtliches',
+  legalLabel: 'Rechtliches und Nachweise',
   impressum: 'Impressum',
   privacy: 'Datenschutz',
+  // Link to the credentials page (third item next to the legal links)
+  credentials: 'Nachweise',
+  // Icon links in the hero (names for screen readers)
+  linkedin: 'LinkedIn-Profil',
+  github: 'GitHub-Profil',
   // Header link on the legal pages, back to the onepager
   back: 'Zurück zur Seite',
   // Round button on the legal pages that scrolls back up
@@ -29,8 +34,24 @@ export const hero = {
   tagline: 'Ich baue Webseiten, die sich gut anfühlen.',
   text: 'Platzhalter: Ein, zwei Sätze dazu, was ich mache und woran ich gerade arbeite.',
   scrollHint: 'Scrollen',
+  // Badge row: group label for screen readers and the link to all of them
+  badgesLabel: 'Zertifizierungen',
+  allCredentials: 'Alle Nachweise',
   primaryCta: 'Projekte ansehen',
   secondaryCta: 'Kontakt',
+}
+
+// Credentials page (names, issuers and dates live in credentials.js)
+export const credentialsPage = {
+  title: 'Nachweise',
+  intro:
+    'Zertifikate und Badges, die ich erworben habe. Jeder führt zur offiziellen Prüfseite.',
+  groups: {
+    agile: 'Agile',
+    web: 'Webentwicklung',
+    overall: 'Gesamtzertifikat',
+  },
+  verify: 'Nachweis prüfen',
 }
 
 export const about = {

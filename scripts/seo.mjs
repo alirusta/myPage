@@ -11,6 +11,7 @@ const paths = {
   home: '/',
   impressum: '/impressum',
   datenschutz: '/datenschutz',
+  credentials: '/credentials',
 }
 
 const esc = (text) =>

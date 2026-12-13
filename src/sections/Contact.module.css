@@ -22,6 +22,11 @@
   margin-top: var(--space-4);
 }
 
+.socials {
+  display: inline-flex;
+  gap: var(--space-3);
+}
+
 .or {
   margin-right: var(--space-2);
   font-size: var(--fs-sm);
@@ -49,7 +54,7 @@
     text-align: center;
   }
 
-  .actions a {
+  .actions > a {
     justify-content: center;
     width: min(100%, 16rem);
   }
