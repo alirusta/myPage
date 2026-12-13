@@ -15,8 +15,8 @@ function HeroBadges() {
               <img
                 src={badge.image}
                 alt={`${badge.name}, ${badge.issuer}`}
-                width="44"
-                height="44"
+                width="55"
+                height="55"
                 decoding="async"
               />
             </a>

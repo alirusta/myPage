@@ -23,7 +23,13 @@ function Hero() {
   return (
     <div className={styles.hero}>
       <Reveal as="p" className={styles.eyebrow}>
-        {hero.eyebrow}
+        {/* each part stays on one line, so a narrow screen breaks at the dots */}
+        {hero.eyebrow.split(' · ').map((part, i) => (
+          <span key={part}>
+            {i > 0 && ' · '}
+            <span className={styles.nowrap}>{part}</span>
+          </span>
+        ))}
       </Reveal>
       <Reveal as="h1" delay={1} depth={1.3}>
         {hero.name}
