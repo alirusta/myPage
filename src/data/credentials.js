@@ -154,17 +154,10 @@ export const credentials = [
   },
 ]
 
-// The six badges in the hero row, in this order
-const HERO_IDS = [
-  'psm-2',
-  'pspo-2',
-  'pal-ebm',
-  'dci-fullstack',
-  'dci-react',
-  'dci-javascript',
-]
+// The four badges in the hero row, in this order: two agile, two dev
+const HERO_IDS = ['psm-2', 'pspo-2', 'dci-fullstack', 'dci-react']
 export const heroBadges = HERO_IDS.map((id) =>
   credentials.find((item) => item.id === id),
 )
-// Shown as "+8" next to the row
+// Shown as "+11" next to the row
 export const moreCount = credentials.length - heroBadges.length

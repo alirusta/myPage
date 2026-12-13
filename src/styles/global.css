@@ -30,7 +30,7 @@
   --space-8: 5rem;
 
   --radius: 14px;
-  --content-width: 1100px;
+  --content-width: 68.75rem;
   --nav-height: 4.5rem;
 
   /* Cursor light (see CursorLight.jsx / lib/cursorLight.js) */
@@ -65,6 +65,10 @@
 
   color-scheme: dark;
   font: 400 var(--fs-base) / 1.6 var(--font-sans);
+  /* Everything is in rem, so the root size scales the whole page: 16 px up to
+     1440 px wide, about 130 % at 1920 px, 150 % at most. Limited by height too,
+     so the one-screen sections still fit. Never below the user's own size */
+  font-size: clamp(1rem, min(0.1rem + 1vw, 1.93vh), 1.5rem);
   color: var(--color-text);
   /* On the root, not on body: the root background is painted under
      everything, also under the cursor light layer (z-index -1) */
