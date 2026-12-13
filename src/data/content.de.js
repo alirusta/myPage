@@ -49,9 +49,10 @@ export const credentialsPage = {
   groups: {
     agile: 'Agile',
     web: 'Webentwicklung',
-    overall: 'Gesamtzertifikat',
+    overall: 'Gesamtzertifikate',
   },
   verify: 'Nachweis prüfen',
+  viewPdf: 'Zertifikat ansehen (PDF)',
 }
 
 export const about = {
