@@ -29,6 +29,18 @@ export const metaByPage = {
       description: 'Impressum der Website von Ali',
     },
   },
+  credentials: {
+    en: {
+      title: 'Credentials – Ali',
+      description:
+        'Certificates and badges of Ali: Scrum.org, Digital Career Institute and myCareerNow',
+    },
+    de: {
+      title: 'Nachweise – Ali',
+      description:
+        'Zertifikate und Badges von Ali: Scrum.org, Digital Career Institute und myCareerNow',
+    },
+  },
   datenschutz: {
     en: {
       title: 'Privacy policy – Ali',

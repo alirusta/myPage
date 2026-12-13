@@ -1,5 +1,5 @@
-// Runs after `vite build`: renders the legal pages with react-dom/server and
-// writes the result into dist/impressum.html and dist/datenschutz.html, so
+// Runs after `vite build`: renders the subpages (legal pages and credentials)
+// with react-dom/server and writes the result into dist/<page>.html, so
 // they work without JavaScript and for crawlers. The client then hydrates it.
 // The onepager is not prerendered.
 import { readFile, rm, writeFile } from 'node:fs/promises'

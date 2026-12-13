@@ -1,4 +1,5 @@
-// Entry point of the legal pages (impressum.html, datenschutz.html). Which
+// Entry point of the subpages (impressum.html, datenschutz.html,
+// credentials.html). Which
 // one it is comes from data-page on #root. The built pages are prerendered
 // (scripts/prerender.mjs), so they get hydrated; in dev the root is empty and
 // the page is rendered from scratch.
