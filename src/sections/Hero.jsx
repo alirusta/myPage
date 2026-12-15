@@ -23,10 +23,11 @@ function Hero() {
   return (
     <div className={styles.hero}>
       <Reveal as="p" className={styles.eyebrow}>
-        {/* each part stays on one line, so a narrow screen breaks at the dots */}
+        {/* each part stays on one line, so a narrow screen breaks after the dots
+            (no-break space before the dot keeps it at the line end) */}
         {hero.eyebrow.split(' · ').map((part, i) => (
           <span key={part}>
-            {i > 0 && ' · '}
+            {i > 0 && '\u00a0· '}
             <span className={styles.nowrap}>{part}</span>
           </span>
         ))}
@@ -55,7 +56,10 @@ function Hero() {
         >
           {hero.secondaryCta}
         </Button>
-        <SocialLinks />
+        {/* icons wrap together as a pair */}
+        <span className={styles.social}>
+          <SocialLinks />
+        </span>
       </Reveal>
       <p className={styles.hint} aria-hidden="true">
         {hero.scrollHint} {horizontal ? '→' : '↓'}
