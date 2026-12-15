@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useScroll, useTransform } from 'motion/react'
-import { HorizontalContext } from './layoutContext.js'
+import { HorizontalContext, useNav } from './layoutContext.js'
 import styles from './HorizontalScroller.module.css'
 
 // Horizontal desktop mode. Tall wrapper + sticky stage: normal vertical scrolling
@@ -13,6 +13,7 @@ import styles from './HorizontalScroller.module.css'
  *   layout, see `measure` below. Page reads it for goTo and the nav highlight
  */
 function HorizontalScroller({ wrapperRef, layoutRef, children }) {
+  const { lenisRef } = useNav()
   const stickyRef = useRef(null)
   const trackRef = useRef(null)
   const maxX = useMotionValue(0)
@@ -37,6 +38,16 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
     // Runs on mount and on resize only, never while scrolling
     const measure = () => {
       const stageWidth = sticky.clientWidth
+      // Width changed: remember the section in view and how far into it we
+      // are, so the same spot stays in view after the sections resize
+      const prev = layoutRef.current
+      let anchor = null
+      if (prev && prev.stageWidth !== stageWidth) {
+        const s = window.scrollY - prev.wrapperTop
+        let i = prev.offsets.findLastIndex((o) => o <= s)
+        if (i < 0) i = 0
+        anchor = { i, f: (s - prev.offsets[i]) / prev.widths[i] }
+      }
       // Normal sections are exactly one stage wide (see SectionFrame.module.css)
       track.style.setProperty('--stage-width', `${stageWidth}px`)
       const sections = [...track.children]
@@ -55,6 +66,15 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
       const wrapperTop = wrapper.getBoundingClientRect().top + window.scrollY
       const next = { stageWidth, offsets, widths, range, wrapperTop }
       layoutRef.current = next
+      if (anchor) {
+        const { i, f } = anchor
+        const top = wrapperTop + Math.min(offsets[i] + f * widths[i], range)
+        const lenis = lenisRef?.current
+        if (lenis) {
+          lenis.resize()
+          lenis.scrollTo(top, { immediate: true })
+        } else window.scrollTo({ top, behavior: 'instant' })
+      }
       setLayout((prev) =>
         prev && JSON.stringify(prev) === JSON.stringify(next) ? prev : next,
       )
@@ -69,7 +89,7 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
       observer.disconnect()
       layoutRef.current = null
     }
-  }, [wrapperRef, layoutRef, maxX])
+  }, [wrapperRef, layoutRef, maxX, lenisRef])
 
   return (
     <div ref={wrapperRef} className={styles.wrapper}>

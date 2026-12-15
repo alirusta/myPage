@@ -27,3 +27,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local design sources (PNG originals), never committed or deployed
+design/
+public/img/*.png
