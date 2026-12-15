@@ -37,7 +37,7 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
     // Runs on mount and on resize only, never while scrolling
     const measure = () => {
       const stageWidth = sticky.clientWidth
-      // Sections size to their content, the timeline uses it (see SectionFrame.module.css)
+      // Normal sections are exactly one stage wide (see SectionFrame.module.css)
       track.style.setProperty('--stage-width', `${stageWidth}px`)
       const sections = [...track.children]
       const offsets = sections.map((section) => section.offsetLeft)

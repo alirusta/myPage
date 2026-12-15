@@ -31,8 +31,6 @@ function SectionFrame({
     styles.frame,
     horizontal ? styles.horizontal : styles.vertical,
     hero || end ? styles.hero : '',
-    hero ? styles.first : '',
-    end ? styles.last : '',
     wide ? styles.wide : '',
   ].join(' ')
 

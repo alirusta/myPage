@@ -10,60 +10,17 @@
   max-width: var(--content-width);
 }
 
-@media (min-width: 640px) {
-  .frame {
-    padding-inline: var(--space-7);
-  }
-}
-
-/* stacked sections: a bit less room between them */
-.vertical {
-  padding-block: var(--space-7);
-}
-
-/* Horizontal: each section is as wide as its content plus a fixed gap on
-   both sides, so there's no empty screen width between sections */
 .horizontal {
-  --section-pad: var(--space-7);
-
-  flex: 0 0 auto;
+  /* one stage width per section, --stage-width comes from the track */
+  flex: 0 0 var(--stage-width);
   height: 100%;
   /* room at the top for the nav pill */
-  padding: var(--nav-height) var(--section-pad) var(--space-6);
-}
-
-@media (min-width: 1280px) {
-  .horizontal {
-    --section-pad: var(--space-8);
-  }
-}
-
-/* fit-content: the hero text and the about block are narrower than the cap */
-.horizontal .inner {
-  width: fit-content;
-  max-width: min(
-    var(--content-width),
-    calc(var(--stage-width) - 2 * var(--section-pad))
-  );
-}
-
-/* first and last section keep their centred spot at the start and end */
-.horizontal.first {
-  padding-left: max(
-    var(--section-pad),
-    calc((var(--stage-width) - var(--content-width)) / 2)
-  );
-}
-
-.horizontal.last {
-  padding-right: max(
-    var(--section-pad),
-    calc((var(--stage-width) - var(--content-width)) / 2)
-  );
+  padding: var(--nav-height) var(--space-7) var(--space-6);
 }
 
 /* wide sections size themselves (e.g. the timeline), at least one stage */
 .horizontal.wide {
+  flex: 0 0 auto;
   min-width: var(--stage-width);
   padding: 0;
 }
@@ -82,6 +39,12 @@
 
 .vertical.hero {
   min-height: 100svh;
+}
+
+@media (min-width: 640px) {
+  .frame {
+    padding-inline: var(--space-7);
+  }
 }
 
 /* Short horizontal windows (560-760 px high): less room below the content, so
