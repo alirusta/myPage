@@ -33,7 +33,7 @@ export const hero = {
   eyebrow: 'Fullstack Dev · Graphic Design · Scrum & Agile',
   name: "Hi, I'm Ali.",
   tagline: 'I build websites that feel good.',
-  text: "MERN fullstack developer focused on AI-assisted development (agentic coding), graphic design and agile methods, especially Scrum.",
+  text: 'MERN fullstack developer focused on AI-assisted development (agentic coding), graphic design and agile methods, especially Scrum.',
   scrollHint: 'Scroll',
   // Badge row: group label for screen readers and the link to all of them
   badgesLabel: 'Certifications',
@@ -70,8 +70,8 @@ export const about = {
     },
   ],
   // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
-  image: null,
-  imageAlt: 'Portrait of Ali',
+  image: '/img/profile-pic.webp',
+  imageAlt: 'Portrait of Ali Rusta Hajiagha',
 }
 
 export const skills = {
