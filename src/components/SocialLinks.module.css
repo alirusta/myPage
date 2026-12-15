@@ -8,19 +8,29 @@
   /* solid like the ghost buttons, so the dot grid doesn't show through */
   background: var(--color-surface);
   color: var(--color-text);
+  /* same lift as the buttons (Button.module.css) */
   transition:
     color 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .icon:hover,
 .icon:focus-visible {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-ring);
   color: var(--color-heading);
+}
+
+.icon:hover {
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .icon {
     transition: none;
+  }
+
+  .icon:hover {
+    transform: none;
   }
 }

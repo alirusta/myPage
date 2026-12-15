@@ -34,7 +34,7 @@
 }
 
 .ghost:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {

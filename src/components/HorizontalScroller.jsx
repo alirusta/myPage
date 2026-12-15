@@ -1,7 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useScroll, useTransform } from 'motion/react'
 import { HorizontalContext } from './layoutContext.js'
+import FlowLine from './FlowLine.jsx'
 import styles from './HorizontalScroller.module.css'
+
+// The track also holds the flow line svg, only sections count
+const sectionsOf = (track) =>
+  [...track.children].filter((el) => el.tagName === 'SECTION')
 
 // Horizontal desktop mode. Tall wrapper + sticky stage: normal vertical scrolling
 // pushes the track to the left. Sections can be wider than the stage (the
@@ -37,9 +42,9 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
     // Runs on mount and on resize only, never while scrolling
     const measure = () => {
       const stageWidth = sticky.clientWidth
-      // Normal sections are exactly one stage wide (see SectionFrame.module.css)
+      // Sections size to their content, the timeline uses it (see SectionFrame.module.css)
       track.style.setProperty('--stage-width', `${stageWidth}px`)
-      const sections = [...track.children]
+      const sections = sectionsOf(track)
       const offsets = sections.map((section) => section.offsetLeft)
       const widths = sections.map((section) => section.offsetWidth)
       // End of the last section. Not track.offsetWidth: Firefox sizes the
@@ -64,7 +69,7 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
     const observer = new ResizeObserver(measure)
     observer.observe(sticky)
     observer.observe(track)
-    for (const section of track.children) observer.observe(section)
+    for (const section of sectionsOf(track)) observer.observe(section)
     return () => {
       observer.disconnect()
       layoutRef.current = null
@@ -77,6 +82,7 @@ function HorizontalScroller({ wrapperRef, layoutRef, children }) {
         <motion.div ref={trackRef} className={styles.track} style={{ x }}>
           <HorizontalContext.Provider value={{ scrolled, layout }}>
             {children}
+            <FlowLine />
           </HorizontalContext.Provider>
         </motion.div>
       </div>
