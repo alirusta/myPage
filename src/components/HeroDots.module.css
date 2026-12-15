@@ -36,10 +36,21 @@
   );
 }
 
-/* end of the page (contact): mirror of the hero, fading in instead */
+/* end of the page (contact): mirror of the hero, fading in instead. Reaches
+   back over the gap after the last project card (the stage padding), so it
+   fades in from the card's edge and is fully there at the Contact heading */
 .end {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%);
-  mask-image: linear-gradient(to right, transparent, #000 15%);
+  left: calc(-1 * var(--space-7));
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 calc(2 * var(--space-7))
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 calc(2 * var(--space-7))
+  );
 }
 
 .vertical.end {
@@ -48,6 +59,7 @@
      fades out at the page end */
   top: calc(-1 * var(--space-8));
   bottom: calc(-1 * var(--footer-height, 5.5rem));
+  left: 0;
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent,
