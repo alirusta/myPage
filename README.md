@@ -71,7 +71,7 @@ From 1024 px width in landscape, and at least 560 px height, the page scrolls ho
 
 On tablet, phone, in portrait and in short windows (under 560 px height) the page scrolls vertically as normal. Horizontal mode clips everything to one viewport height, so very short windows would cut sections off. Between 560 and 760 px height, compact-spacing rules (in `SectionFrame`, `SectionHeading`, `Portfolio` and `ContactForm`) reduce gaps, the portfolio previews and the message box, so every section still fits. The limit lives in `HORIZONTAL_QUERY` (`useMediaQuery.js`) and once more in `About.module.css`. Same with `prefers-reduced-motion`: then there's no Lenis and no animations.
 
-A faint dashed light blue line (`FlowLine.jsx`) starts in the hero and winds through all sections, above or below their content and through the gaps between them. It's rebuilt on resize and draws itself in with the scroll: a solid copy of the path is a mask with `pathLength="1"`, its `stroke-dashoffset` follows the scroll. Horizontal mode only.
+A faint dashed light blue line (`FlowLine.jsx`) starts in the hero and winds through all sections, above or below their content and through the gaps between them. It's rebuilt on resize and whenever a section's content changes size (e.g. a language switch), and draws itself in with the scroll: a mask with a soft-edged horizontal gradient reveals the path up to an x position that follows the scroll (the path only ever moves rightwards). Horizontal mode only.
 
 Jumps via the nav, links or the URL hash go through `goTo` in `Page.jsx`, because in horizontal mode the browser wouldn't jump to the right spot.
 
