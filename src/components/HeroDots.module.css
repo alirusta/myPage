@@ -14,8 +14,8 @@
   overflow: hidden;
   pointer-events: none;
   /* the field ends softly where the next section starts */
-  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent);
-  mask-image: linear-gradient(to right, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  mask-image: linear-gradient(to right, #000 85%, transparent);
 }
 
 .vertical {
@@ -25,8 +25,8 @@
 
 /* end of the page (contact): mirror of the hero, fading in instead */
 .end {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
-  mask-image: linear-gradient(to right, transparent, #000 30%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%);
+  mask-image: linear-gradient(to right, transparent, #000 15%);
 }
 
 .vertical.end {
