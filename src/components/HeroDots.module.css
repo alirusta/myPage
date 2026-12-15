@@ -43,21 +43,22 @@
 }
 
 .vertical.end {
-  /* starts about halfway up the last project card, fully there at the
-     Contact heading, runs behind the footer and fades out at the page end */
-  top: -20rem;
+  /* starts right below the last project card (the frame's top padding
+     above), fully there at the Contact heading, runs behind the footer and
+     fades out at the page end */
+  top: calc(-1 * var(--space-8));
   bottom: calc(-1 * var(--footer-height, 5.5rem));
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent,
-    #000 27rem,
+    #000 calc(2 * var(--space-8)),
     #000 calc(100% - 3rem),
     transparent
   );
   mask-image: linear-gradient(
     to bottom,
     transparent,
-    #000 27rem,
+    #000 calc(2 * var(--space-8)),
     #000 calc(100% - 3rem),
     transparent
   );
