@@ -36,6 +36,11 @@
   margin-top: var(--space-3);
 }
 
+.social {
+  display: flex;
+  gap: var(--space-3);
+}
+
 .hint {
   margin-top: var(--space-6);
   color: var(--color-text);
