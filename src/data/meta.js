@@ -44,7 +44,8 @@ export const metaByPage = {
   datenschutz: {
     en: {
       title: 'Privacy policy – Ali Rusta Hajiagha',
-      description: 'Privacy policy (Datenschutzerklärung) of Ali Rusta Hajiagha’s website',
+      description:
+        'Privacy policy (Datenschutzerklärung) of Ali Rusta Hajiagha’s website',
     },
     de: {
       title: 'Datenschutz – Ali Rusta Hajiagha',
