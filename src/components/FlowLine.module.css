@@ -1,0 +1,32 @@
+/* behind the sections (the track is the stacking context), never clickable */
+.flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-dasharray: 6 10;
+  stroke-linecap: round;
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+}
+
+/* solid mask copy, wider than the line so it covers it fully */
+.draw {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+}
+
+/* horizontal mode is off with reduced motion anyway; just in case: drawn */
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    stroke-dashoffset: 0 !important;
+  }
+}
