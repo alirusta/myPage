@@ -135,7 +135,7 @@ a[aria-current='true'] .dot {
   }
 }
 
-/* Page dimming while the nav is in use. The nav sits at z-index 12, the
+/* Page dimming while the vertical dots nav is in use (not the desktop pill). The nav sits at z-index 12, the
    overlay right below it and above the language toggle (10). A short delay keeps it from flashing when the
    pointer just passes over the nav */
 .dim {
@@ -153,7 +153,7 @@ a[aria-current='true'] .dot {
 }
 
 @media (hover: hover) {
-  .nav:hover ~ .dim {
+  .dots:hover ~ .dim {
     opacity: 1;
     visibility: visible;
     transition:
@@ -162,7 +162,7 @@ a[aria-current='true'] .dot {
   }
 }
 
-.nav:has(:focus-visible) ~ .dim {
+.dots:has(:focus-visible) ~ .dim {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.25s;
