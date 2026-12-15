@@ -12,7 +12,7 @@
   /* Radius of the colour circle around the light. The soft edge reaches a
      little further (about 1.35x). Roughly 2x the glow's diameter, so it's
      clearly bigger than the light */
-  --portrait-reveal: 10rem; /* Old value: 360px */
+  --portrait-reveal: 20rem; /* Old value: 360px */
 }
 
 .picture .grey,
