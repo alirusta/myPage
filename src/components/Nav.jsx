@@ -22,34 +22,38 @@ function Nav({ items, active, horizontal, onNavigate }) {
   }
 
   return (
-    <nav
-      aria-label={ui.navLabel}
-      className={`${styles.nav} ${horizontal ? styles.bar : styles.dots}`}
-      // Only the desktop pill is a lit surface, the vertical dots stay plain
-      data-lit={horizontal ? 'surface' : undefined}
-      data-lit-blur={horizontal ? '' : undefined}
-    >
-      <ul>
-        {items.map((item, i) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              aria-current={i === active ? 'true' : undefined}
-              aria-label={horizontal ? undefined : item.label}
-              data-label={item.label}
-              data-lit={horizontal && i === active ? 'inset' : undefined}
-              onClick={(event) => handleClick(event, item.id)}
-            >
-              {horizontal ? (
-                item.label
-              ) : (
-                <span className={styles.dot} aria-hidden="true" />
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <>
+      <nav
+        aria-label={ui.navLabel}
+        className={`${styles.nav} ${horizontal ? styles.bar : styles.dots}`}
+        // Only the desktop pill is a lit surface, the vertical dots stay plain
+        data-lit={horizontal ? 'surface' : undefined}
+        data-lit-blur={horizontal ? '' : undefined}
+      >
+        <ul>
+          {items.map((item, i) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                aria-current={i === active ? 'true' : undefined}
+                aria-label={horizontal ? undefined : item.label}
+                data-label={item.label}
+                data-lit={horizontal && i === active ? 'inset' : undefined}
+                onClick={(event) => handleClick(event, item.id)}
+              >
+                {horizontal ? (
+                  item.label
+                ) : (
+                  <span className={styles.dot} aria-hidden="true" />
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {/* Dims and blurs the page while the nav is hovered or keyboard-focused */}
+      <div className={styles.dim} aria-hidden="true" />
+    </>
   )
 }
 

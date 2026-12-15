@@ -1,6 +1,6 @@
 .nav {
   position: fixed;
-  z-index: 10;
+  z-index: 12;
 }
 
 .nav ul {
@@ -113,7 +113,41 @@ a[aria-current='true'] .dot {
   }
 }
 
+/* Page dimming while the nav is in use. The nav sits at z-index 12, the
+   overlay right below it and above the language toggle (10). A short delay keeps it from flashing when the
+   pointer just passes over the nav */
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  background: rgb(8 10 15 / 0.45);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    visibility 0s 0.25s;
+}
+
+@media (hover: hover) {
+  .nav:hover ~ .dim {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.25s 0.15s,
+      visibility 0s 0.15s;
+  }
+}
+
+.nav:has(:focus-visible) ~ .dim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .dim,
   .nav a,
   .nav a::after,
   .dot {
