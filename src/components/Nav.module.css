@@ -110,6 +110,9 @@ a[aria-current='true'] .dot {
   .dots a:focus-visible::after {
     opacity: 1;
     transform: translate(0, -50%);
+    /* the shown label counts as part of the link, so moving onto it keeps
+       the hover (and the page dimming) and clicking it navigates */
+    pointer-events: auto;
   }
 }
 
