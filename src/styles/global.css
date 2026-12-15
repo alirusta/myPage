@@ -8,6 +8,12 @@
   --color-heading: #f1f3f7;
   --color-accent: #7aa2ff;
   --color-accent-ink: #0b1020;
+  /* hover border of buttons and cards: the accent, toned down */
+  --color-accent-ring: color-mix(
+    in srgb,
+    var(--color-accent) 55%,
+    var(--color-border)
+  );
   --color-danger: #ff8a8a;
   --color-success: #7fd8a4;
 
@@ -159,6 +165,13 @@ a {
 /* Surfaces (cards): edge light on the side nearest the light, faint sheen */
 :where([data-lit='surface']) {
   position: relative;
+  transition: border-color 0.2s;
+}
+
+/* Hover: light blue border instead of the neutral one. Not on the floating
+   pills (blur) or plain text notes */
+[data-lit='surface']:not([data-lit-blur], p):hover {
+  border-color: var(--color-accent-ring);
 }
 
 [data-lit='surface'] {
