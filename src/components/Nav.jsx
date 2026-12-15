@@ -3,7 +3,7 @@ import styles from './Nav.module.css'
 
 // Section navigation: a pill at the top (horizontal), dots on the right (vertical).
 // The dots carry their section name as aria-label; hover-capable pointers also
-// get a small tooltip (CSS, from data-label).
+// get a name label next to the dot.
 
 /**
  * @param {object} props
@@ -37,14 +37,23 @@ function Nav({ items, active, horizontal, onNavigate }) {
                 href={`#${item.id}`}
                 aria-current={i === active ? 'true' : undefined}
                 aria-label={horizontal ? undefined : item.label}
-                data-label={item.label}
                 data-lit={horizontal && i === active ? 'inset' : undefined}
                 onClick={(event) => handleClick(event, item.id)}
               >
                 {horizontal ? (
                   item.label
                 ) : (
-                  <span className={styles.dot} aria-hidden="true" />
+                  <>
+                    <span className={styles.dot} aria-hidden="true" />
+                    {/* Name label, shown on hover/focus, lit by the cursor */}
+                    <span
+                      className={styles.label}
+                      data-lit="surface"
+                      aria-hidden="true"
+                    >
+                      {item.label}
+                    </span>
+                  </>
                 )}
               </a>
             </li>
