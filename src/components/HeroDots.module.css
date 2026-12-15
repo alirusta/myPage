@@ -19,8 +19,21 @@
 }
 
 .vertical {
-  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
-  mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  /* fades in from the top of the page, like the stage edge in horizontal mode */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 5rem,
+    #000 85%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 5rem,
+    #000 85%,
+    transparent
+  );
 }
 
 /* end of the page (contact): mirror of the hero, fading in instead */
@@ -30,8 +43,24 @@
 }
 
 .vertical.end {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%);
-  mask-image: linear-gradient(to bottom, transparent, #000 15%);
+  /* starts about halfway up the last project card, fully there at the
+     Contact heading, runs behind the footer and fades out at the page end */
+  top: -20rem;
+  bottom: calc(-1 * var(--footer-height, 5.5rem));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 27rem,
+    #000 calc(100% - 3rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 27rem,
+    #000 calc(100% - 3rem),
+    transparent
+  );
 }
 
 /* subpages: fixed to the viewport, fades in at the left edge like the home

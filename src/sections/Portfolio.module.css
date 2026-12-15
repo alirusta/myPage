@@ -8,6 +8,8 @@
 }
 
 .card {
+  /* above the Contact dot field, which reaches up behind the last card */
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
