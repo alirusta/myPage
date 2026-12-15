@@ -52,6 +52,9 @@
 
 /* Vertical mode and legal pages: the same small pill, centred in the footer */
 .footer {
+  /* above the Contact dot field, which runs behind the footer */
+  position: relative;
+  z-index: 1;
   width: fit-content;
   margin-inline: auto;
   padding-inline: var(--space-2);
