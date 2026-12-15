@@ -9,46 +9,46 @@ export const LANGUAGE_STORAGE_KEY = 'lang'
 export const metaByPage = {
   home: {
     en: {
-      title: 'Ali – Web developer',
+      title: 'Ali Rusta Hajiagha · Agile Dev & Design',
       description:
-        'Ali – web developer: about me, skills, experience and projects',
+        'Fullstack developer with a graphic design background and Scrum certifications (PSM II, PSPO II etc.). I build websites that look good, work well and ship.',
     },
     de: {
-      title: 'Ali – Webentwickler',
+      title: 'Ali Rusta Hajiagha · Agile Dev & Design',
       description:
-        'Ali – Webentwickler: Über mich, Skills, Erfahrung und Projekte',
+        'Fullstack-Entwickler mit Grafikdesign-Hintergrund und Scrum-Zertifizierungen (PSM II, PSPO II etc.). Ich baue Websites, die gut aussehen und funktionieren.',
     },
   },
   impressum: {
     en: {
-      title: 'Legal notice – Ali',
-      description: 'Legal notice (Impressum) of Ali’s website',
+      title: 'Legal notice – Ali Rusta Hajiagha',
+      description: 'Legal notice (Impressum) of Ali Rusta Hajiagha’s website',
     },
     de: {
-      title: 'Impressum – Ali',
-      description: 'Impressum der Website von Ali',
+      title: 'Impressum – Ali Rusta Hajiagha',
+      description: 'Impressum der Website von Ali Rusta Hajiagha',
     },
   },
   credentials: {
     en: {
-      title: 'Credentials – Ali',
+      title: 'Credentials – Ali Rusta Hajiagha',
       description:
-        'Certificates and badges of Ali: Scrum.org, Digital Career Institute and myCareerNow',
+        'Certificates and badges of Ali Rusta Hajiagha: Scrum.org, Digital Career Institute and myCareerNow',
     },
     de: {
-      title: 'Nachweise – Ali',
+      title: 'Nachweise – Ali Rusta Hajiagha',
       description:
-        'Zertifikate und Badges von Ali: Scrum.org, Digital Career Institute und myCareerNow',
+        'Zertifikate und Badges von Ali Rusta Hajiagha: Scrum.org, Digital Career Institute und myCareerNow',
     },
   },
   datenschutz: {
     en: {
-      title: 'Privacy policy – Ali',
-      description: 'Privacy policy (Datenschutzerklärung) of Ali’s website',
+      title: 'Privacy policy – Ali Rusta Hajiagha',
+      description: 'Privacy policy (Datenschutzerklärung) of Ali Rusta Hajiagha’s website',
     },
     de: {
-      title: 'Datenschutz – Ali',
-      description: 'Datenschutzerklärung der Website von Ali',
+      title: 'Datenschutz – Ali Rusta Hajiagha',
+      description: 'Datenschutzerklärung der Website von Ali Rusta Hajiagha',
     },
   },
 }

@@ -30,10 +30,10 @@ export const ui = {
 
 export const hero = {
   label: 'Intro',
-  eyebrow: 'Fullstack Dev · Graphic Design · Agile Leadership',
+  eyebrow: 'Fullstack Dev · Graphic Design · Scrum & Agile',
   name: "Hi, I'm Ali.",
   tagline: 'I build websites that feel good.',
-  text: "Placeholder: A sentence or two on what I do and what I'm working on right now.",
+  text: "MERN fullstack developer focused on AI-assisted development (agentic coding), graphic design and agile methods, especially Scrum.",
   scrollHint: 'Scroll',
   // Badge row: group label for screen readers and the link to all of them
   badgesLabel: 'Certifications',

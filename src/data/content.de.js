@@ -29,10 +29,10 @@ export const ui = {
 
 export const hero = {
   label: 'Intro',
-  eyebrow: 'Fullstack Dev · Grafikdesign · Agile Leadership',
+  eyebrow: 'Fullstack Dev · Grafikdesign · Scrum & Agilität',
   name: 'Hi, ich bin Ali.',
   tagline: 'Ich baue Webseiten, die sich gut anfühlen.',
-  text: 'Platzhalter: Ein, zwei Sätze dazu, was ich mache und woran ich gerade arbeite.',
+  text: 'MERN-Fullstack-Entwickler mit Fokus auf KI-gestützte Entwicklung (Agentic Coding), Grafikdesign und agile Methoden, insbesondere Scrum.',
   scrollHint: 'Scrollen',
   // Badge row: group label for screen readers and the link to all of them
   badgesLabel: 'Zertifizierungen',
@@ -69,8 +69,8 @@ export const about = {
     },
   ],
   // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
-  image: null,
-  imageAlt: 'Portrait von Ali',
+  image: '/img/profile-pic.webp',
+  imageAlt: 'Portrait von Ali Rusta Hajiagha',
 }
 
 export const skills = {

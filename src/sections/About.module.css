@@ -5,20 +5,21 @@
 }
 
 .picture {
-  width: min(100%, 280px);
+  width: min(100%, 17.5rem); /* Old value: 280px */
   aspect-ratio: 4 / 5;
   /* same as the picture, so the lit edge follows its corners */
   border-radius: var(--radius);
   /* Radius of the colour circle around the light. The soft edge reaches a
      little further (about 1.35x). Roughly 2x the glow's diameter, so it's
      clearly bigger than the light */
-  --portrait-reveal: 160px;
+  --portrait-reveal: 10rem; /* Old value: 360px */
 }
 
 .picture .grey,
 .picture .colour {
   position: absolute;
   inset: 0;
+  object-position: 50% 15%;
 }
 
 .picture .grey {
@@ -61,7 +62,7 @@
 
 @media (min-width: 768px) {
   .about {
-    grid-template-columns: minmax(200px, 320px) 1fr;
+    grid-template-columns: minmax(12.5rem, 20rem) 1fr; /* Old value: 200px, 320px */
     gap: var(--space-8);
   }
 
@@ -72,7 +73,11 @@
 
 /* In horizontal mode everything has to fit into one viewport height */
 @media (min-width: 1024px) and (orientation: landscape) and (min-height: 560px) {
+  .about {
+    grid-template-columns: auto 1fr;
+  }
   .picture {
-    max-height: 50vh;
+    width: auto;
+    height: min(50vh, 25rem);
   }
 }
