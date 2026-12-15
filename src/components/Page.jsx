@@ -83,13 +83,10 @@ function Page() {
       let top
       // Horizontal, the sections sit side by side in the track. Scrolling 1 px
       // moves the track 1 px, so the target is the section's offset in the
-      // track, measured from the top of the wrapper. Sections narrower than
-      // the stage land centred
+      // track, measured from the top of the wrapper
       const layout = layoutRef.current
       if (horizontal && layout) {
-        const { offsets, widths, stageWidth, range } = layout
-        const x = offsets[index] - Math.max(0, (stageWidth - widths[index]) / 2)
-        top = layout.wrapperTop + Math.min(Math.max(x, 0), range)
+        top = layout.wrapperTop + Math.min(layout.offsets[index], layout.range)
       } else {
         top =
           document.getElementById(id).getBoundingClientRect().top +
