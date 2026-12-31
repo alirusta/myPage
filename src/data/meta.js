@@ -52,4 +52,14 @@ export const metaByPage = {
       description: 'Datenschutzerklärung der Website von Ali Rusta Hajiagha',
     },
   },
+  404: {
+    en: {
+      title: 'Page not found – Ali Rusta',
+      description: 'The page you are looking for does not exist.',
+    },
+    de: {
+      title: 'Seite nicht gefunden – Ali Rusta',
+      description: 'Die gesuchte Seite existiert nicht.',
+    },
+  },
 }

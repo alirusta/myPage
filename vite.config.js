@@ -49,7 +49,10 @@ function seoPlugin() {
       order: 'pre',
       handler(html, { filename }) {
         const page = pageOf(filename)
-        return metaByPage[page] ? { html, tags: seoTags(page) } : html
+        // The 404 page is noindex and stays out of the sitemap
+        return metaByPage[page] && page !== '404'
+          ? { html, tags: seoTags(page) }
+          : html
       },
     },
     generateBundle() {
@@ -104,6 +107,7 @@ export default defineConfig({
         impressum: resolve(import.meta.dirname, 'impressum.html'),
         datenschutz: resolve(import.meta.dirname, 'datenschutz.html'),
         credentials: resolve(import.meta.dirname, 'credentials.html'),
+        404: resolve(import.meta.dirname, '404.html'),
       },
     },
   },

@@ -24,6 +24,9 @@ export const ui = {
   github: 'GitHub profile',
   // Header link on the legal pages, back to the onepager
   back: 'Back to site',
+  notFound: '404 – Page not found',
+  notFoundText: 'The page you are looking for does not exist or has moved.',
+  backHome: 'Back to home',
   // Round button on the legal pages that scrolls back up
   backToTop: 'Back to top',
 }

@@ -5,7 +5,7 @@ import { renderToString } from 'react-dom/server'
 import LanguageProvider from './components/LanguageProvider.jsx'
 import LegalPage from './components/LegalPage.jsx'
 
-export const pages = ['impressum', 'datenschutz', 'credentials']
+export const pages = ['impressum', 'datenschutz', 'credentials', '404']
 
 export function render(page) {
   return renderToString(

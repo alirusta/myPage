@@ -79,6 +79,19 @@ function LegalDoc({ page }) {
   )
 }
 
+function NotFound() {
+  const { ui } = useContent()
+  return (
+    <>
+      <h1>{ui.notFound}</h1>
+      <p>{ui.notFoundText}</p>
+      <p className={styles.section}>
+        <a href="/">← {ui.backHome}</a>
+      </p>
+    </>
+  )
+}
+
 // Impressum, Datenschutz or the credentials: its own page (impressum.html,
 // datenschutz.html, credentials.html) with normal top-to-bottom scrolling,
 // the same background, cursor light and language toggle as the onepager. A
@@ -119,7 +132,13 @@ function LegalPage({ page }) {
       <LanguageToggle autoHide />
       <main className={styles.main}>
         <article className={styles.article}>
-          {page === 'credentials' ? <Credentials /> : <LegalDoc page={page} />}
+          {page === 'credentials' ? (
+            <Credentials />
+          ) : page === '404' ? (
+            <NotFound />
+          ) : (
+            <LegalDoc page={page} />
+          )}
         </article>
       </main>
       <LegalLinks variant="footer" current={page} />
