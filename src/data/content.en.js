@@ -33,7 +33,7 @@ export const hero = {
   eyebrow: 'Fullstack Dev · Graphic Design · Scrum & Agile',
   name: "Hi, I'm Ali.",
   tagline: 'I build websites that feel good.',
-  text: 'MERN fullstack developer focused on AI-assisted development (agentic coding), graphic design and agile methods, especially Scrum.',
+  text: 'Fullstack developer focused on AI-assisted development (agentic coding), graphic design and agile methods, especially Scrum.',
   scrollHint: 'Scroll',
   // Badge row: group label for screen readers and the link to all of them
   badgesLabel: 'Certifications',
@@ -46,7 +46,7 @@ export const hero = {
 export const credentialsPage = {
   title: 'Credentials',
   intro:
-    'Certificates and badges I earned. Each one links to its official verification page.',
+    'Certificates and badges I earned.',
   groups: {
     agile: 'Agile',
     web: 'Web development',
@@ -62,11 +62,11 @@ export const about = {
   paragraphs: [
     {
       id: 'background',
-      text: 'Placeholder: Who I am and how I got into web development.',
+      text: 'Transitioned from media design and UI/UX into AI-native full-stack development and agile product delivery with Scrum.',
     },
     {
       id: 'values',
-      text: 'Placeholder: What matters to me in projects, and what I do in my free time.',
+      text: 'Focused on clean code, intuitive UX, and cross-functional Scrum workflows. Leveraging context engineering, automation, and agentic coding to ship faster.',
     },
   ],
   // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.

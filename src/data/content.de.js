@@ -32,7 +32,7 @@ export const hero = {
   eyebrow: 'Fullstack Dev · Grafikdesign · Scrum & Agilität',
   name: 'Hi, ich bin Ali.',
   tagline: 'Ich baue Webseiten, die sich gut anfühlen.',
-  text: 'MERN-Fullstack-Entwickler mit Fokus auf KI-gestützte Entwicklung (Agentic Coding), Grafikdesign und agile Methoden, insbesondere Scrum.',
+  text: 'Fullstack-Entwickler mit Fokus auf KI-gestützte Entwicklung (Agentic Coding), Grafikdesign und agile Methoden, insbesondere Scrum.',
   scrollHint: 'Scrollen',
   // Badge row: group label for screen readers and the link to all of them
   badgesLabel: 'Zertifizierungen',
@@ -45,7 +45,7 @@ export const hero = {
 export const credentialsPage = {
   title: 'Nachweise',
   intro:
-    'Zertifikate und Badges, die ich erworben habe. Jeder führt zur offiziellen Prüfseite.',
+    'Zertifikate und Badges, die ich erworben habe.',
   groups: {
     agile: 'Agile',
     web: 'Webentwicklung',
@@ -61,11 +61,11 @@ export const about = {
   paragraphs: [
     {
       id: 'background',
-      text: 'Platzhalter: Hier steht, wer ich bin und wie ich zur Webentwicklung gekommen bin.',
+      text: 'Ursprünglich aus der Mediengestaltung kommend, führte mein Weg über UI/UX-Design direkt in die AI-native Fullstack-Entwicklung und agile Produktarbeit mit Scrum.',
     },
     {
       id: 'values',
-      text: 'Platzhalter: Was mir bei Projekten wichtig ist, und was ich privat so mache.',
+      text: 'Fokus auf Clean Code, intuitive UX und cross-funktionale Scrum-Workflows. In der Entwicklung setze ich auf Context-Engineering, Automatisierungen und Agentic Coding zur Beschleunigung von Delivery-Prozessen.',
     },
   ],
   // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
@@ -82,8 +82,14 @@ export const skills = {
       name: 'Frontend',
       items: [
         { id: 'react', label: 'React' },
+        { id: 'vue', label: 'Vue' },
+        { id: 'nextjs', label: 'Next.js' },
         { id: 'javascript', label: 'JavaScript' },
+        { id: 'typescript', label: 'TypeScript' },
         { id: 'html-css', label: 'HTML & CSS' },
+        { id: 'tailwind', label: 'Tailwind' },
+        { id: 'bootstrap', label: 'Bootstrap' },
+        { id: 'motion-js', label: 'Motion' },
         { id: 'vite', label: 'Vite' },
       ],
     },
@@ -93,7 +99,12 @@ export const skills = {
       items: [
         { id: 'nodejs', label: 'Node.js' },
         { id: 'express', label: 'Express' },
+        { id: 'mongodb', label: 'MongoDB' },
         { id: 'postgresql', label: 'PostgreSQL' },
+        { id: 'mysql', label: 'MySQL' },
+        { id: 'firebase', label: 'Firebase' },
+        { id: 'supabase', label: 'Supabase' },
+        { id: 'postman', label: 'Postman' },
       ],
     },
     {
@@ -101,8 +112,12 @@ export const skills = {
       name: 'Tools',
       items: [
         { id: 'git-github', label: 'Git & GitHub' },
+        { id: 'github-actions', label: 'GitHub Actions' },
         { id: 'eslint', label: 'ESLint' },
         { id: 'prettier', label: 'Prettier' },
+        { id: 'filezilla', label: 'FileZilla' },
+        { id: 'vscode', label: 'Visual Studio Code' },
+        { id: 'adobe-cc', label: 'Adobe CC' },
       ],
     },
   ],
