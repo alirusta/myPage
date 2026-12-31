@@ -1,7 +1,5 @@
 // Impressum and privacy policy, German version (the binding one).
 // legal.en.js has the same shape and the same ids.
-// TEMPLATE: everything in [square brackets] is a placeholder and has to be
-// replaced and checked by someone who knows the law before going live.
 //
 // Shape: page -> sections (h2) -> blocks and subsections (h3) -> blocks.
 // Optional `subtitle` (English only): the German term under the heading.
@@ -11,8 +9,6 @@
 export const legal = {
   // Only shown in translations
   bindingNote: null,
-  placeholderNote:
-    'Vorlage: Alle Angaben in [eckigen Klammern] sind Platzhalter und werden noch ersetzt.',
   updated: 'Stand: 31.12.2026',
 
   impressum: {
@@ -81,131 +77,54 @@ export const legal = {
       {
         id: 'hosting',
         title: '2. Hosting',
-        subsections: [
-          {
-            id: 'frontend',
-            title: 'Cloudflare Pages (Frontend)',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Die Website wird über Cloudflare Pages ausgeliefert, einen Dienst der [Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA]. Beim Aufruf der Seiten verarbeitet Cloudflare technisch notwendige Daten wie Ihre IP-Adresse, um die Inhalte auszuliefern und die Website vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. [Grundlage für die Übermittlung in die USA, z. B. EU-US Data Privacy Framework oder Standardvertragsklauseln, ergänzen.]',
-              },
-            ],
-          },
-          {
-            id: 'backend',
-            title: 'Render (Backend)',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Der Server, der das Kontaktformular verarbeitet, läuft bei Render, einem Dienst der [Render Services, Inc., Anschrift]. Er verarbeitet nur die Daten, die Sie über das Formular absenden, sowie technisch notwendige Verbindungsdaten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. [Serverstandort und Übermittlungsgrundlage ergänzen.]',
-              },
-            ],
-          },
-          {
-            id: 'logs',
-            title: 'Server-Logfiles',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Die Hosting-Anbieter erheben bei jedem Aufruf automatisch Informationen in sogenannten Server-Logfiles, die Ihr Browser übermittelt:',
-              },
-              {
-                id: 'list',
-                items: [
-                  'IP-Adresse',
-                  'Datum und Uhrzeit der Anfrage',
-                  'aufgerufene Seite bzw. Datei',
-                  'Browsertyp und -version, Betriebssystem',
-                  'Referrer-URL',
-                ],
-              },
-              {
-                id: 'purpose',
-                text: 'Diese Daten dienen dem sicheren Betrieb der Website und werden nicht mit anderen Daten zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Logfiles werden nach [Speicherdauer] gelöscht.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'contact-form',
-        title: '3. Kontaktformular',
-        subsections: [
-          {
-            id: 'data',
-            title: 'Welche Daten',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Wenn Sie mir über das Kontaktformular schreiben, verarbeite ich die Angaben, die Sie dort machen:',
-              },
-              {
-                id: 'list',
-                items: [
-                  'Name',
-                  'E-Mail-Adresse',
-                  'Betreff (freiwillig)',
-                  'Nachricht',
-                ],
-              },
-            ],
-          },
-          {
-            id: 'purpose',
-            title: 'Zweck und Rechtsgrundlage',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Ich nutze die Daten ausschließlich, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen.',
-              },
-            ],
-          },
-          {
-            id: 'processing',
-            title: 'Verarbeitung und Versand',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Das Formular sendet Ihre Angaben an mein Backend bei Render. Von dort wird die Nachricht über den E-Mail-Dienst Resend ([Resend, Inc., Anschrift]) an mein Postfach zugestellt. [Übermittlungsgrundlage für Resend ergänzen.] Die Daten werden nicht an weitere Dritte weitergegeben.',
-              },
-            ],
-          },
-          {
-            id: 'retention',
-            title: 'Speicherdauer',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Ich lösche Ihre Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens nach [Speicherdauer].',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'turnstile',
-        title: '4. Spamschutz mit Cloudflare Turnstile',
         blocks: [
           {
             id: 'text',
-            text: 'Zum Schutz des Formulars vor Spam und Missbrauch nutze ich Cloudflare Turnstile. Turnstile prüft anhand technischer Merkmale (z. B. IP-Adresse, Browserdaten), ob die Anfrage von einem Menschen stammt, und setzt dafür keine Cookies zu Werbezwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt im Schutz vor automatisierten Anfragen. Weitere Informationen: [Link zur Datenschutzerklärung von Cloudflare].',
+            text: 'Diese Website wird über Cloudflare Workers ausgeliefert, einen Dienst der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Cloudflare verarbeitet Zugriffsdaten und IP-Adressen, um die Website auszuliefern und abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.',
+          },
+          {
+            id: 'transfer',
+            text: 'Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework, nach dem Cloudflare zertifiziert ist, sowie auf Grundlage von Standardvertragsklauseln.',
+          },
+          {
+            id: 'logs',
+            text: 'Ich speichere selbst keine Server-Logfiles. Cloudflare speichert seine Logfiles nach seinen eigenen Aufbewahrungsfristen.',
+          },
+          {
+            id: 'link',
+            text: 'Datenschutzerklärung von Cloudflare',
+            href: 'https://www.cloudflare.com/privacypolicy/',
+          },
+        ],
+      },
+      {
+        id: 'contact',
+        title: '3. Kontakt per E-Mail und WhatsApp',
+        blocks: [
+          {
+            id: 'text',
+            text: 'Sie können mich per E-Mail (ali_rusta@web.de) oder WhatsApp kontaktieren. Ich verwende die Daten, die Sie mir senden, ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen.',
           },
         ],
       },
       {
         id: 'whatsapp',
-        title: '5. WhatsApp-Link',
+        title: '4. WhatsApp-Link',
         blocks: [
           {
             id: 'text',
-            text: 'Auf der Seite gibt es einen Link zu WhatsApp, einem Dienst der Meta Platforms Ireland Ltd. Es handelt sich um einen einfachen externen Link: Solange Sie ihn nicht anklicken, werden keine Daten an WhatsApp oder Meta übertragen. Erst beim Klick öffnet sich WhatsApp, und es gelten die Datenschutzbestimmungen von Meta.',
+            text: 'WhatsApp ist ein eigener Dienst von Meta und wendet seine eigene Datenschutzerklärung an; Anbieter für Nutzer in der EU ist WhatsApp Ireland Ltd. Diese Website enthält nur einen Link, und erst wenn Sie darauf klicken, werden Daten an WhatsApp übertragen.',
+          },
+          {
+            id: 'link',
+            text: 'Datenschutzerklärung von WhatsApp',
+            href: 'https://www.whatsapp.com/legal/privacy-policy-eea',
           },
         ],
       },
       {
         id: 'local-storage',
-        title: '6. Lokale Speicherung der Sprache',
+        title: '5. Cookies, lokale Speicherung und Schriftarten',
         blocks: [
           {
             id: 'text',
@@ -213,13 +132,13 @@ export const legal = {
           },
           {
             id: 'no-tracking',
-            text: 'Darüber hinaus verwendet diese Website keine Cookies, kein Tracking und keine Analyse-Tools.',
+            text: 'Diese Website verwendet keine Cookies, keine Analyse-Tools und kein Tracking. Sie nutzt die Schriftarten Ihres Geräts und lädt keine Schriftarten oder anderen Inhalte von Servern Dritter.',
           },
         ],
       },
       {
         id: 'tls',
-        title: '7. SSL/TLS-Verschlüsselung',
+        title: '6. SSL/TLS-Verschlüsselung',
         blocks: [
           {
             id: 'text',
@@ -229,7 +148,7 @@ export const legal = {
       },
       {
         id: 'rights',
-        title: '8. Ihre Rechte',
+        title: '7. Ihre Rechte',
         blocks: [
           {
             id: 'text',
@@ -254,7 +173,7 @@ export const legal = {
       },
       {
         id: 'complaint',
-        title: '9. Beschwerderecht bei der Aufsichtsbehörde',
+        title: '8. Beschwerderecht bei der Aufsichtsbehörde',
         blocks: [
           {
             id: 'text',

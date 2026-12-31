@@ -93,7 +93,7 @@ function savedLanguagePlugin() {
 
 // https://vite.dev/config/
 // Four real HTML pages: the onepager plus Impressum, Datenschutz and the
-// credentials. They share components and styles. Cloudflare Pages serves them
+// credentials. They share components and styles. Cloudflare Workers serves them
 // as /impressum, /datenschutz and /credentials (without .html)
 export default defineConfig({
   plugins: [react(), savedLanguagePlugin(), seoPlugin()],

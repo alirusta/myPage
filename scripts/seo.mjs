@@ -6,7 +6,7 @@ import { metaByPage } from '../src/data/meta.js'
 
 const base = SITE_URL.replace(/\/$/, '')
 
-// page key -> path on the site (Cloudflare Pages serves without .html)
+// page key -> path on the site (Cloudflare Workers serves without .html)
 const paths = {
   home: '/',
   impressum: '/impressum',

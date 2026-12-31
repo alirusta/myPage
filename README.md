@@ -141,7 +141,7 @@ Put images (portrait, project screenshots) in `public/` and add the path in both
 
 The page titles and descriptions per page and language are in `src/data/meta.js`. They live apart on purpose: `vite.config.js` imports that file, and changing a file the config imports restarts the dev server.
 
-Impressum and privacy policy texts are in `src/data/legal.de.js` (German, binding) and `src/data/legal.en.js` (translation). They're templates for now: everything in `[brackets]` is a placeholder and needs real data and a legal check before going live.
+Impressum and privacy policy texts are in `src/data/legal.de.js` (German, binding) and `src/data/legal.en.js` (translation). Keep both versions in sync when changing legal details.
 
 The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and must match `src/validation/contact.js` in the backend.
 
@@ -155,7 +155,7 @@ The section ids (`#kontakt`, `#ueber-mich`, ...) are the same in both languages 
 
 ## Legal pages
 
-Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Pages serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
+Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Workers serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
 
 Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a fixed "← Back to site" pill top left that stays visible while scrolling, and a round back-to-top button bottom right that shows after about 400 px of scrolling. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
 
@@ -179,7 +179,7 @@ Images are self-hosted: 128 px WebPs in `public/badges/` (not `public/credential
 
 Each page gets its SEO tags straight in the HTML at build time (and in dev), from the `seo` plugin in `vite.config.js` and `scripts/seo.mjs`: canonical link, hreflang alternates for en, de and x-default (all one URL for now), Open Graph and Twitter card tags with `og-image.png`, and on the onepager a JSON-LD `Person`. Titles and descriptions come from `src/data/meta.js` (English, the default language). The same plugin writes `robots.txt` and `sitemap.xml` into `dist/`.
 
-All absolute URLs use `SITE_URL` in `src/data/site.js`. It's a placeholder (`https://example.com`) for now: **TODO** put the real domain there once it exists, nowhere else.
+All absolute URLs use `SITE_URL` in `src/data/site.js`. Set the domain there, nowhere else.
 
 ## Form errors
 
