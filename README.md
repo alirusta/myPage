@@ -61,7 +61,7 @@ scripts/        prerender.mjs: writes the prerendered legal pages into dist/
                 seo.mjs: SEO tags, robots.txt and sitemap.xml (build)
 index.html      the onepager
 impressum.html, datenschutz.html, credentials.html   the subpages
-public/         static files (e.g. favicon.svg, og-image.png for link previews,
+public/         static files (e.g. favicon.ico, apple-touch-icon.png, og-image.png for link previews,
                 badges/ with the badge images)
 ```
 
