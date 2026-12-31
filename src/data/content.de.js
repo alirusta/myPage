@@ -25,7 +25,6 @@ export const ui = {
   back: 'Zurück zur Seite',
   notFound: '404 – Seite nicht gefunden',
   notFoundText: 'Die gesuchte Seite existiert nicht oder wurde verschoben.',
-  backHome: 'Zur Startseite',
   // Round button on the legal pages that scrolls back up
   backToTop: 'Nach oben',
 }

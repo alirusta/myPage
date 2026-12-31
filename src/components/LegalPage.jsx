@@ -85,9 +85,6 @@ function NotFound() {
     <>
       <h1>{ui.notFound}</h1>
       <p>{ui.notFoundText}</p>
-      <p className={styles.section}>
-        <a href="/">← {ui.backHome}</a>
-      </p>
     </>
   )
 }
