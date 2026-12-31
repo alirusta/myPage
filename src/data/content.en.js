@@ -45,8 +45,7 @@ export const hero = {
 // Credentials page (names, issuers and dates live in credentials.js)
 export const credentialsPage = {
   title: 'Credentials',
-  intro:
-    'Certificates and badges I earned.',
+  intro: 'Certificates and badges I earned.',
   groups: {
     agile: 'Agile',
     web: 'Web development',
@@ -83,9 +82,26 @@ export const skills = {
       name: 'Frontend',
       items: [
         { id: 'react', label: 'React' },
+        { id: 'vue', label: 'Vue' },
+        { id: 'nextjs', label: 'Next.js' },
         { id: 'javascript', label: 'JavaScript' },
+        { id: 'typescript', label: 'TypeScript' },
         { id: 'html-css', label: 'HTML & CSS' },
+        { id: 'tailwind', label: 'Tailwind' },
+        { id: 'bootstrap', label: 'Bootstrap' },
+        { id: 'motion-js', label: 'Motion' },
         { id: 'vite', label: 'Vite' },
+      ],
+    },
+    {
+      id: 'design',
+      name: 'Design',
+      items: [
+        { id: 'adobe-cc', label: 'Adobe CC' },
+        { id: 'ui-ux', label: 'UI/UX Design' },
+        { id: 'typography', label: 'Typography' },
+        { id: 'print-digital', label: 'Print & Digital Design' },
+        { id: 'photography', label: 'Photography' },
       ],
     },
     {
@@ -94,7 +110,12 @@ export const skills = {
       items: [
         { id: 'nodejs', label: 'Node.js' },
         { id: 'express', label: 'Express' },
+        { id: 'mongodb', label: 'MongoDB' },
         { id: 'postgresql', label: 'PostgreSQL' },
+        { id: 'mysql', label: 'MySQL' },
+        { id: 'firebase', label: 'Firebase' },
+        { id: 'supabase', label: 'Supabase' },
+        { id: 'postman', label: 'Postman' },
       ],
     },
     {
@@ -102,8 +123,11 @@ export const skills = {
       name: 'Tools',
       items: [
         { id: 'git-github', label: 'Git & GitHub' },
+        { id: 'github-actions', label: 'GitHub Actions' },
         { id: 'eslint', label: 'ESLint' },
         { id: 'prettier', label: 'Prettier' },
+        { id: 'filezilla', label: 'FileZilla' },
+        { id: 'vscode', label: 'Visual Studio Code' },
       ],
     },
   ],
