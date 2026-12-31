@@ -7,5 +7,5 @@ export const LINKEDIN_URL =
   'https://www.linkedin.com/in/ali-rusta-hajiagha-7b63b2268'
 export const GITHUB_URL = 'https://github.com/alirusta'
 
-// Re-enable once email delivery ships.
-export const contactForm = false
+// Contact form, sends via the Worker at /api/contact.
+export const contactForm = true

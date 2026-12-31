@@ -108,8 +108,49 @@ export const legal = {
         ],
       },
       {
+        id: 'contact-form',
+        title: '4. Kontaktformular',
+        blocks: [
+          {
+            id: 'data',
+            text: 'Sie können mir auch über das Kontaktformular auf dieser Website eine Nachricht senden. Dabei werden Ihr Name, Ihre E-Mail-Adresse, der Betreff (optional) und Ihre Nachricht verarbeitet. Zum Schutz vor Missbrauch wird beim Absenden außerdem Ihre IP-Adresse verarbeitet.',
+          },
+          {
+            id: 'purpose',
+            text: 'Ich verwende diese Daten ausschließlich zur Bearbeitung Ihrer Anfrage sowie zum Schutz des Formulars vor Spam und Missbrauch. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen. Für den Schutz vor Missbrauch ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt darin, das Formular vor Spam und Missbrauch zu schützen.',
+          },
+          {
+            id: 'delivery',
+            text: 'Das Formular wird von der Website selbst auf Cloudflare Workers verarbeitet (siehe Abschnitt 2) und mir per E-Mail in mein Postfach zugestellt. Hierfür nutze ich meinen eigenen E-Mail-Anbieter web.de, einen Dienst der 1&1 Mail & Media GmbH, Zweigniederlassung Karlsruhe, Brauerstraße 48, 76135 Karlsruhe.',
+          },
+          {
+            id: 'retention',
+            text: 'Über das Formular gesendete Nachrichten lösche ich, sobald Ihre Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.',
+          },
+        ],
+      },
+      {
+        id: 'turnstile',
+        title: '5. Cloudflare Turnstile',
+        blocks: [
+          {
+            id: 'text',
+            text: 'Zum Schutz des Kontaktformulars vor automatisiertem Spam nutze ich Cloudflare Turnstile, einen Dienst der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Turnstile prüft, ob das Formular von einem Menschen und nicht von einem Bot ausgefüllt wird. Dabei werden technische Daten wie Ihre IP-Adresse sowie Informationen zu Ihrem Browser und Ihrem Gerät verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt darin, das Formular vor Spam und Missbrauch zu schützen.',
+          },
+          {
+            id: 'transfer',
+            text: 'Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework, nach dem Cloudflare zertifiziert ist, sowie auf Grundlage von Standardvertragsklauseln.',
+          },
+          {
+            id: 'link',
+            text: 'Datenschutzerklärung von Cloudflare',
+            href: 'https://www.cloudflare.com/privacypolicy/',
+          },
+        ],
+      },
+      {
         id: 'whatsapp',
-        title: '4. WhatsApp-Link',
+        title: '6. WhatsApp-Link',
         blocks: [
           {
             id: 'text',
@@ -124,7 +165,7 @@ export const legal = {
       },
       {
         id: 'local-storage',
-        title: '5. Cookies, lokale Speicherung und Schriftarten',
+        title: '7. Cookies, lokale Speicherung und Schriftarten',
         blocks: [
           {
             id: 'text',
@@ -132,13 +173,13 @@ export const legal = {
           },
           {
             id: 'no-tracking',
-            text: 'Diese Website verwendet keine Cookies, keine Analyse-Tools und kein Tracking. Sie nutzt die Schriftarten Ihres Geräts und lädt keine Schriftarten oder anderen Inhalte von Servern Dritter.',
+            text: 'Diese Website verwendet keine Cookies, keine Analyse-Tools und kein Tracking. Sie nutzt die Schriftarten Ihres Geräts und lädt keine Schriftarten von Servern Dritter. Die einzige Ausnahme ist das Cloudflare-Turnstile-Skript im Kontaktformular (siehe Abschnitt 5).',
           },
         ],
       },
       {
         id: 'tls',
-        title: '6. SSL/TLS-Verschlüsselung',
+        title: '8. SSL/TLS-Verschlüsselung',
         blocks: [
           {
             id: 'text',
@@ -148,7 +189,7 @@ export const legal = {
       },
       {
         id: 'rights',
-        title: '7. Ihre Rechte',
+        title: '9. Ihre Rechte',
         blocks: [
           {
             id: 'text',
@@ -173,7 +214,7 @@ export const legal = {
       },
       {
         id: 'complaint',
-        title: '8. Beschwerderecht bei der Aufsichtsbehörde',
+        title: '10. Beschwerderecht bei der Aufsichtsbehörde',
         blocks: [
           {
             id: 'text',

@@ -1,6 +1,6 @@
 # myPage
 
-Ali's personal website, built with **React** (JavaScript) and **Vite**. A onepager with the sections Intro, About, Skills, Experience, Portfolio and Contact, plus a contact form that sends to the backend (`myPage-backend`). English by default, with a toggle for German.
+Ali's personal website, built with **React** (JavaScript) and **Vite**. A onepager with the sections Intro, About, Skills, Experience, Portfolio and Contact, plus a contact form that sends through the site's own Cloudflare Worker via web.de SMTP. English by default, with a toggle for German.
 
 ## Stack
 
@@ -35,10 +35,23 @@ npm run dev
 
 Copy `.env.example` to `.env` and adjust:
 
-| Variable                  | Meaning                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------- |
-| `VITE_API_URL`            | Backend address, default `http://localhost:3000`. The form posts to `VITE_API_URL/api/contact` |
-| `VITE_TURNSTILE_SITE_KEY` | Optional. The Turnstile widget only shows up in the form when this is set                      |
+| Variable                  | Meaning                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `VITE_TURNSTILE_SITE_KEY` | Public Turnstile site key, set at build time. Without it the widget isn't shown |
+
+## Contact form
+
+The form posts to `/api/contact` on the same origin. The Worker in `worker/` checks origin, rate limit, honeypot, the fields (same zod schema as the form) and the Turnstile token, then sends the mail through `smtp.web.de` (port 465, TLS). Only `/api/*` runs the Worker, all other requests are served as static assets.
+
+Worker secrets, set with `wrangler secret put <NAME>` (locally in `.dev.vars`, see `.dev.vars.example`):
+
+| Secret             | Meaning                                   |
+| ------------------ | ----------------------------------------- |
+| `WEBDE_SMTP_USER`  | web.de address, ali_rusta@web.de          |
+| `WEBDE_SMTP_PASS`  | web.de password or app password           |
+| `TURNSTILE_SECRET` | Turnstile secret key for the server check |
+
+For local development run `npx wrangler dev` and `npm run dev`; Vite forwards `/api` to port 8787.
 
 ## Folder structure
 
@@ -48,7 +61,7 @@ src/
     react-bits/ BlurText from React Bits (unchanged)
   sections/     one file per section, order in index.js
   hooks/        media query hooks, useLanguage (language state)
-  lib/          contact form: validation rules (zod), error codes, sending to the backend
+  lib/          contact form: validation rules (zod), error codes, sending to the Worker
   data/         content.en.js and content.de.js with all texts, content.js registers them,
                 legal.de.js / legal.en.js (Impressum, privacy), credentials.js (certificates),
                 meta.js (page titles)
@@ -143,7 +156,7 @@ The page titles and descriptions per page and language are in `src/data/meta.js`
 
 Impressum and privacy policy texts are in `src/data/legal.de.js` (German, binding) and `src/data/legal.en.js` (translation). Keep both versions in sync when changing legal details.
 
-The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and must match `src/validation/contact.js` in the backend.
+The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and are shared with the Worker (`worker/contact.js`).
 
 ## Language
 
@@ -183,7 +196,7 @@ All absolute URLs use `SITE_URL` in `src/data/site.js`. Set the domain there, no
 
 ## Form errors
 
-The backend answers a failed validation with `{ error: 'validation', fields: { <field>: <code> } }`, e.g. `too_short` or `invalid_email`. The zod schema in `src/lib/contactSchema.js` uses the same codes. The texts for the codes are in the content files under `contact.form.fieldErrors`, so they follow the language. The list of codes is in `src/lib/fieldErrors.js`. An unknown code shows a generic message.
+The Worker answers a failed validation with `{ error: 'validation', fields: { <field>: <code> } }`, e.g. `too_short` or `invalid_email`. The zod schema in `src/lib/contactSchema.js` uses the same codes. The texts for the codes are in the content files under `contact.form.fieldErrors`, so they follow the language. The list of codes is in `src/lib/fieldErrors.js`. An unknown code shows a generic message.
 
 ## Glossary
 
@@ -196,7 +209,7 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | Sticky stage / track      | In `HorizontalScroller`: the tall wrapper holds a viewport-high stage that sticks while scrolling. Inside it the track with the sections moves left                  |
 | translateX                | CSS shift left/right. Motion sets it on the track via `style={{ x }}`                                                                                                |
 | CSS Modules               | `*.module.css`: class names only apply in the component that imports them                                                                                            |
-| Honeypot                  | Hidden `website` field. People leave it empty, bots fill it in and get filtered out by the backend                                                                   |
+| Honeypot                  | Hidden `website` field. People leave it empty, bots fill it in and get filtered out by the Worker                                                                    |
 | Turnstile                 | Cloudflare captcha, optional. Returns a token that is sent along as `turnstileToken`                                                                                 |
 | zod                       | Library for validating data. Used here for the form fields                                                                                                           |
 | aria-invalid              | Tells screen readers a field has an error. Also turns the field red                                                                                                  |

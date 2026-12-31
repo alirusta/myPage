@@ -31,3 +31,7 @@ dist-ssr
 # Local design sources (PNG originals), never committed or deployed
 design/
 public/img/*.png
+
+# Local Worker secrets
+.dev.vars
+.wrangler/

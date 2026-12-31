@@ -1,6 +1,5 @@
-// Sends the contact form to the backend and turns the response
-// into a simple status the form can display.
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+// Sends the contact form to the Worker on the same origin (POST /api/contact)
+// and turns the response into a simple status the form can display.
 
 const KNOWN_FIELDS = ['name', 'email', 'subject', 'message']
 
@@ -26,7 +25,7 @@ export async function sendContact(payload) {
 
   let response
   try {
-    response = await fetch(`${API_URL}/api/contact`, {
+    response = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

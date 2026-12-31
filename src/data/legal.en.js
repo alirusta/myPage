@@ -106,8 +106,49 @@ export const legal = {
         ],
       },
       {
+        id: 'contact-form',
+        title: '4. Contact form',
+        blocks: [
+          {
+            id: 'data',
+            text: 'You can also send me a message through the contact form on this website. The form processes your name, your email address, the subject (optional) and your message. To protect the form against abuse, your IP address is also processed when you send it.',
+          },
+          {
+            id: 'purpose',
+            text: 'I use this data only to handle your enquiry and to protect the form against spam and abuse. The legal basis is Art. 6(1)(b) GDPR if your enquiry relates to a contract or pre-contractual steps, and otherwise Art. 6(1)(f) GDPR; my legitimate interest is in answering enquiries. For abuse protection, the legal basis is Art. 6(1)(f) GDPR; my legitimate interest is in protecting the form against spam and misuse.',
+          },
+          {
+            id: 'delivery',
+            text: 'The form is processed by the website itself on Cloudflare Workers (see section 2) and delivered to my mailbox by email. For this I use my own email provider web.de, a service of 1&1 Mail & Media GmbH, Zweigniederlassung Karlsruhe, Brauerstraße 48, 76135 Karlsruhe, Germany.',
+          },
+          {
+            id: 'retention',
+            text: 'I delete messages sent through the form once your enquiry has been settled, unless statutory retention obligations apply.',
+          },
+        ],
+      },
+      {
+        id: 'turnstile',
+        title: '5. Cloudflare Turnstile',
+        blocks: [
+          {
+            id: 'text',
+            text: 'To protect the contact form against automated spam, I use Cloudflare Turnstile, a service of Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Turnstile checks whether the form is being filled in by a person and not by a bot. For this, technical data such as your IP address and information about your browser and device is processed. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is in protecting the form against spam and abuse.',
+          },
+          {
+            id: 'transfer',
+            text: 'Transfers to the USA are covered by the EU-US Data Privacy Framework, under which Cloudflare is certified, and by Standard Contractual Clauses.',
+          },
+          {
+            id: 'link',
+            text: 'Cloudflare privacy policy',
+            href: 'https://www.cloudflare.com/privacypolicy/',
+          },
+        ],
+      },
+      {
         id: 'whatsapp',
-        title: '4. WhatsApp link',
+        title: '6. WhatsApp link',
         blocks: [
           {
             id: 'text',
@@ -122,7 +163,7 @@ export const legal = {
       },
       {
         id: 'local-storage',
-        title: '5. Cookies, local storage and fonts',
+        title: '7. Cookies, local storage and fonts',
         blocks: [
           {
             id: 'text',
@@ -130,13 +171,13 @@ export const legal = {
           },
           {
             id: 'no-tracking',
-            text: 'This website uses no cookies, no analytics and no tracking. It uses the fonts on your device and loads no fonts or other assets from third-party servers.',
+            text: 'This website uses no cookies, no analytics and no tracking. It uses the fonts on your device and loads no fonts from third-party servers. The only exception is the Cloudflare Turnstile script in the contact form (see section 5).',
           },
         ],
       },
       {
         id: 'tls',
-        title: '6. SSL/TLS encryption',
+        title: '8. SSL/TLS encryption',
         blocks: [
           {
             id: 'text',
@@ -146,7 +187,7 @@ export const legal = {
       },
       {
         id: 'rights',
-        title: '7. Your rights',
+        title: '9. Your rights',
         blocks: [
           {
             id: 'text',
@@ -171,7 +212,7 @@ export const legal = {
       },
       {
         id: 'complaint',
-        title: '8. Right to lodge a complaint with a supervisory authority',
+        title: '10. Right to lodge a complaint with a supervisory authority',
         blocks: [
           {
             id: 'text',

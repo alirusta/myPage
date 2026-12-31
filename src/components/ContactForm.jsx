@@ -1,4 +1,4 @@
-import { lazy, Suspense, useId, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { MESSAGE_MAX, validate } from '../lib/contactSchema.js'
 import { fieldErrorText } from '../lib/fieldErrors.js'
@@ -12,7 +12,8 @@ import styles from './ContactForm.module.css'
 
 const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
 
-// Only load when a site key is set
+// Only load when a site key is set, and only once the form is near the viewport
+// (see nearForm below), so the Turnstile script isn't fetched on page load
 const Turnstile = TURNSTILE_KEY
   ? lazy(() =>
       import('@marsidev/react-turnstile').then((m) => ({
@@ -54,6 +55,27 @@ function ContactForm() {
   const reduced = usePrefersReducedMotion()
   const horizontal = useHorizontal()
   const formRef = useRef(null)
+  // Turns true when the form comes within 300px of the viewport, then stays true
+  const [nearForm, setNearForm] = useState(false)
+  useEffect(() => {
+    const el = formRef.current
+    if (!Turnstile || !el) return
+    if (!('IntersectionObserver' in window)) {
+      setNearForm(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNearForm(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '300px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
   // Locks immediately, even if React hasn't re-rendered the state yet.
   // disabled on the button only kicks in after the render, so a double click
   // or pressing Enter twice would otherwise get through twice
@@ -295,19 +317,22 @@ function ContactForm() {
         </label>
       </div>
 
+      {/* The box keeps its height before the widget loads, so nothing shifts */}
       {Turnstile && (
         <div className={styles.turnstile}>
-          <Suspense fallback={null}>
-            <Turnstile
-              ref={turnstileRef}
-              siteKey={TURNSTILE_KEY}
-              // language: the widget renders again when the language changes
-              options={{ theme: 'dark', size: 'flexible', language: lang }}
-              onSuccess={setTurnstileToken}
-              onExpire={() => setTurnstileToken('')}
-              onError={() => setTurnstileToken('')}
-            />
-          </Suspense>
+          {nearForm && (
+            <Suspense fallback={null}>
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={TURNSTILE_KEY}
+                // language: the widget renders again when the language changes
+                options={{ theme: 'dark', size: 'flexible', language: lang }}
+                onSuccess={setTurnstileToken}
+                onExpire={() => setTurnstileToken('')}
+                onError={() => setTurnstileToken('')}
+              />
+            </Suspense>
+          )}
         </div>
       )}
 

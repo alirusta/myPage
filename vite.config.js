@@ -100,6 +100,10 @@ function savedLanguagePlugin() {
 // as /impressum, /datenschutz and /credentials (without .html)
 export default defineConfig({
   plugins: [react(), savedLanguagePlugin(), seoPlugin()],
+  // npm run dev forwards /api to wrangler dev (port 8787)
+  server: {
+    proxy: { '/api': 'http://localhost:8787' },
+  },
   build: {
     rolldownOptions: {
       input: {
