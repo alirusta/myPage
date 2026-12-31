@@ -6,3 +6,6 @@ export const SITE_URL = 'https://mypage.alirusta.workers.dev'
 export const LINKEDIN_URL =
   'https://www.linkedin.com/in/ali-rusta-hajiagha-7b63b2268'
 export const GITHUB_URL = 'https://github.com/alirusta'
+
+// Re-enable once email delivery ships.
+export const contactForm = false
