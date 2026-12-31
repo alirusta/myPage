@@ -6,7 +6,7 @@ export const legal = {
     'This is an English translation for convenience. Only the German version is legally binding.',
   placeholderNote:
     'Template: everything in [square brackets] is a placeholder and will be replaced.',
-  updated: 'Last updated: [date]',
+  updated: 'Last updated: 31.12.2026',
 
   impressum: {
     title: 'Legal notice',
@@ -19,19 +19,24 @@ export const legal = {
         blocks: [
           {
             id: 'address',
-            lines: ['[Name]', '[Street No.]', '[Postcode City]'],
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
           },
         ],
       },
       {
         id: 'contact',
         title: 'Contact',
-        blocks: [{ id: 'email', text: 'Email: [email address]' }],
+        blocks: [{ id: 'email', text: 'Email: ali_rusta@web.de' }],
       },
       {
         id: 'responsible',
         title: 'Responsible for content according to § 18 (2) MStV',
-        blocks: [{ id: 'address', lines: ['[Name]', '[Address]'] }],
+        blocks: [
+          {
+            id: 'address',
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
+          },
+        ],
       },
       {
         id: 'links',
@@ -61,10 +66,10 @@ export const legal = {
           {
             id: 'address',
             lines: [
-              '[Name]',
-              '[Street No.]',
-              '[Postcode City]',
-              'Email: [email address]',
+              'Ali Rusta Hajiagha',
+              'Brüsseler Str. 37',
+              '53117 Bonn',
+              'Email: ali_rusta@web.de',
             ],
           },
         ],
@@ -239,7 +244,7 @@ export const legal = {
           },
           {
             id: 'withdraw',
-            text: 'If you have given consent to processing, you can withdraw it at any time with effect for the future (Art. 7(3) GDPR). An informal email to [email address] is enough.',
+            text: 'If you have given consent to processing, you can withdraw it at any time with effect for the future (Art. 7(3) GDPR). An informal email to ali_rusta@web.de is enough.',
           },
         ],
       },

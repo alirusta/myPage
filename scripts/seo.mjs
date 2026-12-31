@@ -34,7 +34,7 @@ export function seoTags(page) {
     { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
     {
       tag: 'meta',
-      attrs: { property: 'og:site_name', content: 'Ali Rusta Hajiagha' },
+      attrs: { property: 'og:site_name', content: 'Ali Rusta' },
     },
     { tag: 'meta', attrs: { property: 'og:title', content: title } },
     {
@@ -66,7 +66,7 @@ export function seoTags(page) {
     const person = {
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: 'Ali Rusta Hajiagha',
+      name: 'Ali Rusta',
       url: base + '/',
       jobTitle, // placeholder, update with the real role
       image,

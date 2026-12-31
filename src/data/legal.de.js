@@ -13,7 +13,7 @@ export const legal = {
   bindingNote: null,
   placeholderNote:
     'Vorlage: Alle Angaben in [eckigen Klammern] sind Platzhalter und werden noch ersetzt.',
-  updated: 'Stand: [Datum]',
+  updated: 'Stand: 31.12.2026',
 
   impressum: {
     title: 'Impressum',
@@ -22,18 +22,26 @@ export const legal = {
         id: 'provider',
         title: 'Angaben gemäß § 5 DDG',
         blocks: [
-          { id: 'address', lines: ['[Name]', '[Straße Nr.]', '[PLZ Ort]'] },
+          {
+            id: 'address',
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
+          },
         ],
       },
       {
         id: 'contact',
         title: 'Kontakt',
-        blocks: [{ id: 'email', text: 'E-Mail: [E-Mail-Adresse]' }],
+        blocks: [{ id: 'email', text: 'E-Mail: ali_rusta@web.de' }],
       },
       {
         id: 'responsible',
-        title: 'Verantwortlich nach § 18 Abs. 2 MStV',
-        blocks: [{ id: 'address', lines: ['[Name]', '[Anschrift]'] }],
+        title: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+        blocks: [
+          {
+            id: 'address',
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
+          },
+        ],
       },
       {
         id: 'links',
@@ -62,10 +70,10 @@ export const legal = {
           {
             id: 'address',
             lines: [
-              '[Name]',
-              '[Straße Nr.]',
-              '[PLZ Ort]',
-              'E-Mail: [E-Mail-Adresse]',
+              'Ali Rusta Hajiagha',
+              'Brüsseler Str. 37',
+              '53117 Bonn',
+              'E-Mail: ali_rusta@web.de',
             ],
           },
         ],
@@ -240,7 +248,7 @@ export const legal = {
           },
           {
             id: 'withdraw',
-            text: 'Haben Sie in eine Verarbeitung eingewilligt, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an [E-Mail-Adresse] genügt.',
+            text: 'Haben Sie in eine Verarbeitung eingewilligt, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an ali_rusta@web.de genügt.',
           },
         ],
       },

@@ -62,9 +62,12 @@ function LegalDoc({ page }) {
           {legal.bindingNote}
         </p>
       )}
-      <p className={styles.placeholder} data-lit="surface">
-        {legal.placeholderNote}
-      </p>
+      {/* The Impressum is complete; the privacy policy still has placeholders */}
+      {page !== 'impressum' && (
+        <p className={styles.placeholder} data-lit="surface">
+          {legal.placeholderNote}
+        </p>
+      )}
       {doc.sections.map((section) => (
         <section key={section.id} className={styles.section}>
           <h2>{section.title}</h2>
