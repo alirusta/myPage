@@ -44,8 +44,7 @@ export const hero = {
 // Credentials page (names, issuers and dates live in credentials.js)
 export const credentialsPage = {
   title: 'Nachweise',
-  intro:
-    'Zertifikate und Badges, die ich erworben habe.',
+  intro: 'Zertifikate und Badges, die ich erworben habe.',
   groups: {
     agile: 'Agile',
     web: 'Webentwicklung',
@@ -94,6 +93,17 @@ export const skills = {
       ],
     },
     {
+      id: 'design',
+      name: 'Design',
+      items: [
+        { id: 'adobe-cc', label: 'Adobe CC' },
+        { id: 'ui-ux', label: 'UI/UX-Design' },
+        { id: 'typography', label: 'Typografie' },
+        { id: 'print-digital', label: 'Print- & Digitaldesign' },
+        { id: 'photography', label: 'Fotografie' },
+      ],
+    },
+    {
       id: 'backend',
       name: 'Backend',
       items: [
@@ -117,7 +127,6 @@ export const skills = {
         { id: 'prettier', label: 'Prettier' },
         { id: 'filezilla', label: 'FileZilla' },
         { id: 'vscode', label: 'Visual Studio Code' },
-        { id: 'adobe-cc', label: 'Adobe CC' },
       ],
     },
   ],

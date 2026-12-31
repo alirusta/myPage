@@ -30,8 +30,9 @@
   font-size: var(--fs-sm);
 }
 
-@media (min-width: 768px) {
+/* 4 groups in a 2×2 grid keep the tags readable */
+@media (min-width: 640px) {
   .groups {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
