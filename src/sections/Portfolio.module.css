@@ -77,3 +77,40 @@
     padding: var(--space-3);
   }
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+/* Keep the original card layout when there are several projects */
+.details {
+  display: contents;
+}
+
+/* Give a single project the full width without making its image too tall */
+@media (min-width: 768px) {
+  .item:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .item:only-child .card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .item:only-child .image {
+    flex: 3;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .item:only-child .details {
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

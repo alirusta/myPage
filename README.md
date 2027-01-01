@@ -1,6 +1,6 @@
 # myPage
 
-Ali's personal website, built with **React** (JavaScript) and **Vite**. A onepager with the sections Intro, About, Skills, Experience, Portfolio and Contact, plus a contact form that sends to the backend (`myPage-backend`). English by default, with a toggle for German.
+Ali's personal website, built with **React** (JavaScript) and **Vite**. A onepager with the sections Intro, About, Skills, Experience, Portfolio and Contact, plus a contact form that sends through the site's own Cloudflare Worker via web.de SMTP. English by default, with a toggle for German.
 
 ## Stack
 
@@ -35,10 +35,23 @@ npm run dev
 
 Copy `.env.example` to `.env` and adjust:
 
-| Variable                  | Meaning                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------- |
-| `VITE_API_URL`            | Backend address, default `http://localhost:3000`. The form posts to `VITE_API_URL/api/contact` |
-| `VITE_TURNSTILE_SITE_KEY` | Optional. The Turnstile widget only shows up in the form when this is set                      |
+| Variable                  | Meaning                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `VITE_TURNSTILE_SITE_KEY` | Public Turnstile site key, set at build time. Without it the widget isn't shown |
+
+## Contact form
+
+The form posts to `/api/contact` on the same origin. The Worker in `worker/` checks origin, rate limit, honeypot, the fields (same zod schema as the form) and the Turnstile token, then sends the mail through `smtp.web.de` (port 465, TLS). Only `/api/*` runs the Worker, all other requests are served as static assets.
+
+Worker secrets, set with `wrangler secret put <NAME>` (locally in `.dev.vars`, see `.dev.vars.example`):
+
+| Secret             | Meaning                                   |
+| ------------------ | ----------------------------------------- |
+| `WEBDE_SMTP_USER`  | web.de address, ali_rusta@web.de          |
+| `WEBDE_SMTP_PASS`  | web.de password or app password           |
+| `TURNSTILE_SECRET` | Turnstile secret key for the server check |
+
+For local development run `npx wrangler dev` and `npm run dev`; Vite forwards `/api` to port 8787.
 
 ## Folder structure
 
@@ -48,7 +61,7 @@ src/
     react-bits/ BlurText from React Bits (unchanged)
   sections/     one file per section, order in index.js
   hooks/        media query hooks, useLanguage (language state)
-  lib/          contact form: validation rules (zod), error codes, sending to the backend
+  lib/          contact form: validation rules (zod), error codes, sending to the Worker
   data/         content.en.js and content.de.js with all texts, content.js registers them,
                 legal.de.js / legal.en.js (Impressum, privacy), credentials.js (certificates),
                 meta.js (page titles)
@@ -141,9 +154,9 @@ Put images (portrait, project screenshots) in `public/` and add the path in both
 
 The page titles and descriptions per page and language are in `src/data/meta.js`. They live apart on purpose: `vite.config.js` imports that file, and changing a file the config imports restarts the dev server.
 
-Impressum and privacy policy texts are in `src/data/legal.de.js` (German, binding) and `src/data/legal.en.js` (translation). They're templates for now: everything in `[brackets]` is a placeholder and needs real data and a legal check before going live.
+Impressum and privacy policy texts are in `src/data/legal.de.js` (German, binding) and `src/data/legal.en.js` (translation). Keep both versions in sync when changing legal details.
 
-The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and must match `src/validation/contact.js` in the backend.
+The section order is in `src/sections/index.js`. The form validation rules are in `src/lib/contactSchema.js` and are shared with the Worker (`worker/contact.js`).
 
 ## Language
 
@@ -155,7 +168,7 @@ The section ids (`#kontakt`, `#ueber-mich`, ...) are the same in both languages 
 
 ## Legal pages
 
-Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Pages serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
+Impressum and Datenschutz are separate pages, not sections: `impressum.html` and `datenschutz.html` are extra Vite entries (see `build.rolldownOptions.input` in `vite.config.js`) that share components and styles with the onepager, so `dist/` has three real HTML files. Cloudflare Workers serves them as `/impressum` and `/datenschutz`, and the dev server does too. No router.
 
 Both use `src/legal.jsx` and `LegalPage.jsx`: normal scrolling, same background, cursor light and EN/DE toggle, and a fixed "← Back to site" pill top left that stays visible while scrolling, and a round back-to-top button bottom right that shows after about 400 px of scrolling. The language choice is shared with the onepager (saved `lang`, otherwise English). German is the main version; in English a note says only the German one is binding, and the heading carries the German term as a subtitle.
 
@@ -179,11 +192,11 @@ Images are self-hosted: 128 px WebPs in `public/badges/` (not `public/credential
 
 Each page gets its SEO tags straight in the HTML at build time (and in dev), from the `seo` plugin in `vite.config.js` and `scripts/seo.mjs`: canonical link, hreflang alternates for en, de and x-default (all one URL for now), Open Graph and Twitter card tags with `og-image.png`, and on the onepager a JSON-LD `Person`. Titles and descriptions come from `src/data/meta.js` (English, the default language). The same plugin writes `robots.txt` and `sitemap.xml` into `dist/`.
 
-All absolute URLs use `SITE_URL` in `src/data/site.js`. It's a placeholder (`https://example.com`) for now: **TODO** put the real domain there once it exists, nowhere else.
+All absolute URLs use `SITE_URL` in `src/data/site.js`. Set the domain there, nowhere else.
 
 ## Form errors
 
-The backend answers a failed validation with `{ error: 'validation', fields: { <field>: <code> } }`, e.g. `too_short` or `invalid_email`. The zod schema in `src/lib/contactSchema.js` uses the same codes. The texts for the codes are in the content files under `contact.form.fieldErrors`, so they follow the language. The list of codes is in `src/lib/fieldErrors.js`. An unknown code shows a generic message.
+The Worker answers a failed validation with `{ error: 'validation', fields: { <field>: <code> } }`, e.g. `too_short` or `invalid_email`. The zod schema in `src/lib/contactSchema.js` uses the same codes. The texts for the codes are in the content files under `contact.form.fieldErrors`, so they follow the language. The list of codes is in `src/lib/fieldErrors.js`. An unknown code shows a generic message.
 
 ## Glossary
 
@@ -196,7 +209,7 @@ The backend answers a failed validation with `{ error: 'validation', fields: { <
 | Sticky stage / track      | In `HorizontalScroller`: the tall wrapper holds a viewport-high stage that sticks while scrolling. Inside it the track with the sections moves left                  |
 | translateX                | CSS shift left/right. Motion sets it on the track via `style={{ x }}`                                                                                                |
 | CSS Modules               | `*.module.css`: class names only apply in the component that imports them                                                                                            |
-| Honeypot                  | Hidden `website` field. People leave it empty, bots fill it in and get filtered out by the backend                                                                   |
+| Honeypot                  | Hidden `website` field. People leave it empty, bots fill it in and get filtered out by the Worker                                                                    |
 | Turnstile                 | Cloudflare captcha, optional. Returns a token that is sent along as `turnstileToken`                                                                                 |
 | zod                       | Library for validating data. Used here for the form fields                                                                                                           |
 | aria-invalid              | Tells screen readers a field has an error. Also turns the field red                                                                                                  |

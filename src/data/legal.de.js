@@ -1,7 +1,5 @@
 // Impressum and privacy policy, German version (the binding one).
 // legal.en.js has the same shape and the same ids.
-// TEMPLATE: everything in [square brackets] is a placeholder and has to be
-// replaced and checked by someone who knows the law before going live.
 //
 // Shape: page -> sections (h2) -> blocks and subsections (h3) -> blocks.
 // Optional `subtitle` (English only): the German term under the heading.
@@ -11,9 +9,7 @@
 export const legal = {
   // Only shown in translations
   bindingNote: null,
-  placeholderNote:
-    'Vorlage: Alle Angaben in [eckigen Klammern] sind Platzhalter und werden noch ersetzt.',
-  updated: 'Stand: [Datum]',
+  updated: 'Stand: 31.12.2026',
 
   impressum: {
     title: 'Impressum',
@@ -22,18 +18,26 @@ export const legal = {
         id: 'provider',
         title: 'Angaben gemäß § 5 DDG',
         blocks: [
-          { id: 'address', lines: ['[Name]', '[Straße Nr.]', '[PLZ Ort]'] },
+          {
+            id: 'address',
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
+          },
         ],
       },
       {
         id: 'contact',
         title: 'Kontakt',
-        blocks: [{ id: 'email', text: 'E-Mail: [E-Mail-Adresse]' }],
+        blocks: [{ id: 'email', text: 'E-Mail: ali_rusta@web.de' }],
       },
       {
         id: 'responsible',
-        title: 'Verantwortlich nach § 18 Abs. 2 MStV',
-        blocks: [{ id: 'address', lines: ['[Name]', '[Anschrift]'] }],
+        title: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+        blocks: [
+          {
+            id: 'address',
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
+          },
+        ],
       },
       {
         id: 'links',
@@ -62,10 +66,10 @@ export const legal = {
           {
             id: 'address',
             lines: [
-              '[Name]',
-              '[Straße Nr.]',
-              '[PLZ Ort]',
-              'E-Mail: [E-Mail-Adresse]',
+              'Ali Rusta Hajiagha',
+              'Brüsseler Str. 37',
+              '53117 Bonn',
+              'E-Mail: ali_rusta@web.de',
             ],
           },
         ],
@@ -73,131 +77,95 @@ export const legal = {
       {
         id: 'hosting',
         title: '2. Hosting',
-        subsections: [
+        blocks: [
           {
-            id: 'frontend',
-            title: 'Cloudflare Pages (Frontend)',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Die Website wird über Cloudflare Pages ausgeliefert, einen Dienst der [Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA]. Beim Aufruf der Seiten verarbeitet Cloudflare technisch notwendige Daten wie Ihre IP-Adresse, um die Inhalte auszuliefern und die Website vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. [Grundlage für die Übermittlung in die USA, z. B. EU-US Data Privacy Framework oder Standardvertragsklauseln, ergänzen.]',
-              },
-            ],
+            id: 'text',
+            text: 'Diese Website wird über Cloudflare Workers ausgeliefert, einen Dienst der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Cloudflare verarbeitet Zugriffsdaten und IP-Adressen, um die Website auszuliefern und abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.',
           },
           {
-            id: 'backend',
-            title: 'Render (Backend)',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Der Server, der das Kontaktformular verarbeitet, läuft bei Render, einem Dienst der [Render Services, Inc., Anschrift]. Er verarbeitet nur die Daten, die Sie über das Formular absenden, sowie technisch notwendige Verbindungsdaten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. [Serverstandort und Übermittlungsgrundlage ergänzen.]',
-              },
-            ],
+            id: 'transfer',
+            text: 'Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework, nach dem Cloudflare zertifiziert ist, sowie auf Grundlage von Standardvertragsklauseln.',
           },
           {
             id: 'logs',
-            title: 'Server-Logfiles',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Die Hosting-Anbieter erheben bei jedem Aufruf automatisch Informationen in sogenannten Server-Logfiles, die Ihr Browser übermittelt:',
-              },
-              {
-                id: 'list',
-                items: [
-                  'IP-Adresse',
-                  'Datum und Uhrzeit der Anfrage',
-                  'aufgerufene Seite bzw. Datei',
-                  'Browsertyp und -version, Betriebssystem',
-                  'Referrer-URL',
-                ],
-              },
-              {
-                id: 'purpose',
-                text: 'Diese Daten dienen dem sicheren Betrieb der Website und werden nicht mit anderen Daten zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Logfiles werden nach [Speicherdauer] gelöscht.',
-              },
-            ],
+            text: 'Ich speichere selbst keine Server-Logfiles. Cloudflare speichert seine Logfiles nach seinen eigenen Aufbewahrungsfristen.',
+          },
+          {
+            id: 'link',
+            text: 'Datenschutzerklärung von Cloudflare',
+            href: 'https://www.cloudflare.com/privacypolicy/',
+          },
+        ],
+      },
+      {
+        id: 'contact',
+        title: '3. Kontakt per E-Mail und WhatsApp',
+        blocks: [
+          {
+            id: 'text',
+            text: 'Sie können mich per E-Mail (ali_rusta@web.de) oder WhatsApp kontaktieren. Ich verwende die Daten, die Sie mir senden, ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen.',
           },
         ],
       },
       {
         id: 'contact-form',
-        title: '3. Kontaktformular',
-        subsections: [
+        title: '4. Kontaktformular',
+        blocks: [
           {
             id: 'data',
-            title: 'Welche Daten',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Wenn Sie mir über das Kontaktformular schreiben, verarbeite ich die Angaben, die Sie dort machen:',
-              },
-              {
-                id: 'list',
-                items: [
-                  'Name',
-                  'E-Mail-Adresse',
-                  'Betreff (freiwillig)',
-                  'Nachricht',
-                ],
-              },
-            ],
+            text: 'Sie können mir auch über das Kontaktformular auf dieser Website eine Nachricht senden. Dabei werden Ihr Name, Ihre E-Mail-Adresse, der Betreff (optional) und Ihre Nachricht verarbeitet. Zum Schutz vor Missbrauch wird beim Absenden außerdem Ihre IP-Adresse verarbeitet.',
           },
           {
             id: 'purpose',
-            title: 'Zweck und Rechtsgrundlage',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Ich nutze die Daten ausschließlich, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen.',
-              },
-            ],
+            text: 'Ich verwende diese Daten ausschließlich zur Bearbeitung Ihrer Anfrage sowie zum Schutz des Formulars vor Spam und Missbrauch. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen. Für den Schutz vor Missbrauch ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt darin, das Formular vor Spam und Missbrauch zu schützen.',
           },
           {
-            id: 'processing',
-            title: 'Verarbeitung und Versand',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Das Formular sendet Ihre Angaben an mein Backend bei Render. Von dort wird die Nachricht über den E-Mail-Dienst Resend ([Resend, Inc., Anschrift]) an mein Postfach zugestellt. [Übermittlungsgrundlage für Resend ergänzen.] Die Daten werden nicht an weitere Dritte weitergegeben.',
-              },
-            ],
+            id: 'delivery',
+            text: 'Das Formular wird von der Website selbst auf Cloudflare Workers verarbeitet (siehe Abschnitt 2) und mir per E-Mail in mein Postfach zugestellt. Hierfür nutze ich meinen eigenen E-Mail-Anbieter web.de, einen Dienst der 1&1 Mail & Media GmbH, Zweigniederlassung Karlsruhe, Brauerstraße 48, 76135 Karlsruhe.',
           },
           {
             id: 'retention',
-            title: 'Speicherdauer',
-            blocks: [
-              {
-                id: 'text',
-                text: 'Ich lösche Ihre Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens nach [Speicherdauer].',
-              },
-            ],
+            text: 'Über das Formular gesendete Nachrichten lösche ich, sobald Ihre Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.',
           },
         ],
       },
       {
         id: 'turnstile',
-        title: '4. Spamschutz mit Cloudflare Turnstile',
+        title: '5. Cloudflare Turnstile',
         blocks: [
           {
             id: 'text',
-            text: 'Zum Schutz des Formulars vor Spam und Missbrauch nutze ich Cloudflare Turnstile. Turnstile prüft anhand technischer Merkmale (z. B. IP-Adresse, Browserdaten), ob die Anfrage von einem Menschen stammt, und setzt dafür keine Cookies zu Werbezwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt im Schutz vor automatisierten Anfragen. Weitere Informationen: [Link zur Datenschutzerklärung von Cloudflare].',
+            text: 'Zum Schutz des Kontaktformulars vor automatisiertem Spam nutze ich Cloudflare Turnstile, einen Dienst der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Turnstile prüft, ob das Formular von einem Menschen und nicht von einem Bot ausgefüllt wird. Dabei werden technische Daten wie Ihre IP-Adresse sowie Informationen zu Ihrem Browser und Ihrem Gerät verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt darin, das Formular vor Spam und Missbrauch zu schützen.',
+          },
+          {
+            id: 'transfer',
+            text: 'Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework, nach dem Cloudflare zertifiziert ist, sowie auf Grundlage von Standardvertragsklauseln.',
+          },
+          {
+            id: 'link',
+            text: 'Datenschutzerklärung von Cloudflare',
+            href: 'https://www.cloudflare.com/privacypolicy/',
           },
         ],
       },
       {
         id: 'whatsapp',
-        title: '5. WhatsApp-Link',
+        title: '6. WhatsApp-Link',
         blocks: [
           {
             id: 'text',
-            text: 'Auf der Seite gibt es einen Link zu WhatsApp, einem Dienst der Meta Platforms Ireland Ltd. Es handelt sich um einen einfachen externen Link: Solange Sie ihn nicht anklicken, werden keine Daten an WhatsApp oder Meta übertragen. Erst beim Klick öffnet sich WhatsApp, und es gelten die Datenschutzbestimmungen von Meta.',
+            text: 'WhatsApp ist ein eigener Dienst von Meta und wendet seine eigene Datenschutzerklärung an; Anbieter für Nutzer in der EU ist WhatsApp Ireland Ltd. Diese Website enthält nur einen Link, und erst wenn Sie darauf klicken, werden Daten an WhatsApp übertragen.',
+          },
+          {
+            id: 'link',
+            text: 'Datenschutzerklärung von WhatsApp',
+            href: 'https://www.whatsapp.com/legal/privacy-policy-eea',
           },
         ],
       },
       {
         id: 'local-storage',
-        title: '6. Lokale Speicherung der Sprache',
+        title: '7. Cookies, lokale Speicherung und Schriftarten',
         blocks: [
           {
             id: 'text',
@@ -205,13 +173,13 @@ export const legal = {
           },
           {
             id: 'no-tracking',
-            text: 'Darüber hinaus verwendet diese Website keine Cookies, kein Tracking und keine Analyse-Tools.',
+            text: 'Diese Website verwendet keine Cookies, keine Analyse-Tools und kein Tracking. Sie nutzt die Schriftarten Ihres Geräts und lädt keine Schriftarten von Servern Dritter. Die einzige Ausnahme ist das Cloudflare-Turnstile-Skript im Kontaktformular (siehe Abschnitt 5).',
           },
         ],
       },
       {
         id: 'tls',
-        title: '7. SSL/TLS-Verschlüsselung',
+        title: '8. SSL/TLS-Verschlüsselung',
         blocks: [
           {
             id: 'text',
@@ -221,7 +189,7 @@ export const legal = {
       },
       {
         id: 'rights',
-        title: '8. Ihre Rechte',
+        title: '9. Ihre Rechte',
         blocks: [
           {
             id: 'text',
@@ -240,13 +208,13 @@ export const legal = {
           },
           {
             id: 'withdraw',
-            text: 'Haben Sie in eine Verarbeitung eingewilligt, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an [E-Mail-Adresse] genügt.',
+            text: 'Haben Sie in eine Verarbeitung eingewilligt, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an ali_rusta@web.de genügt.',
           },
         ],
       },
       {
         id: 'complaint',
-        title: '9. Beschwerderecht bei der Aufsichtsbehörde',
+        title: '10. Beschwerderecht bei der Aufsichtsbehörde',
         blocks: [
           {
             id: 'text',

@@ -49,7 +49,10 @@ function seoPlugin() {
       order: 'pre',
       handler(html, { filename }) {
         const page = pageOf(filename)
-        return metaByPage[page] ? { html, tags: seoTags(page) } : html
+        // The 404 page is noindex and stays out of the sitemap
+        return metaByPage[page] && page !== '404'
+          ? { html, tags: seoTags(page) }
+          : html
       },
     },
     generateBundle() {
@@ -93,10 +96,14 @@ function savedLanguagePlugin() {
 
 // https://vite.dev/config/
 // Four real HTML pages: the onepager plus Impressum, Datenschutz and the
-// credentials. They share components and styles. Cloudflare Pages serves them
+// credentials. They share components and styles. Cloudflare Workers serves them
 // as /impressum, /datenschutz and /credentials (without .html)
 export default defineConfig({
   plugins: [react(), savedLanguagePlugin(), seoPlugin()],
+  // npm run dev forwards /api to wrangler dev (port 8787)
+  server: {
+    proxy: { '/api': 'http://localhost:8787' },
+  },
   build: {
     rolldownOptions: {
       input: {
@@ -104,6 +111,7 @@ export default defineConfig({
         impressum: resolve(import.meta.dirname, 'impressum.html'),
         datenschutz: resolve(import.meta.dirname, 'datenschutz.html'),
         credentials: resolve(import.meta.dirname, 'credentials.html'),
+        404: resolve(import.meta.dirname, '404.html'),
       },
     },
   },

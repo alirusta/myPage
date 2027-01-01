@@ -112,3 +112,16 @@ for (const name of ['index', 'credentials', 'impressum', 'datenschutz']) {
     })
   })
 }
+
+test('404.html', () => {
+  assert.ok(isFile(join(dist, '404.html')), '404.html: missing from dist')
+  const html = readFileSync(join(dist, '404.html'), 'utf8')
+  assert.match(html, /<h1[^>]*>.*404.*<\/h1>/, '404.html: not prerendered')
+})
+
+test('_headers', () => {
+  assert.equal(
+    readFileSync(join(dist, '_headers'), 'utf8'),
+    readFileSync(resolve(dist, '../public/_headers'), 'utf8'),
+  )
+})

@@ -9,12 +9,12 @@ export const LANGUAGE_STORAGE_KEY = 'lang'
 export const metaByPage = {
   home: {
     en: {
-      title: 'Ali Rusta Hajiagha · Agile Dev & Design',
+      title: 'Ali Rusta · Agile Dev & Design',
       description:
         'Fullstack developer with a graphic design background and Scrum certifications (PSM II, PSPO II etc.). I build websites that look good, work well and ship.',
     },
     de: {
-      title: 'Ali Rusta Hajiagha · Agile Dev & Design',
+      title: 'Ali Rusta · Agile Dev & Design',
       description:
         'Fullstack-Entwickler mit Grafikdesign-Hintergrund und Scrum-Zertifizierungen (PSM II, PSPO II etc.). Ich baue Websites, die gut aussehen und funktionieren.',
     },
@@ -31,14 +31,14 @@ export const metaByPage = {
   },
   credentials: {
     en: {
-      title: 'Credentials – Ali Rusta Hajiagha',
+      title: 'Credentials – Ali Rusta',
       description:
-        'Certificates and badges of Ali Rusta Hajiagha: Scrum.org, Digital Career Institute and myCareerNow',
+        'Certificates and badges of Ali Rusta: Scrum.org, Digital Career Institute and myCareerNow',
     },
     de: {
-      title: 'Nachweise – Ali Rusta Hajiagha',
+      title: 'Nachweise – Ali Rusta',
       description:
-        'Zertifikate und Badges von Ali Rusta Hajiagha: Scrum.org, Digital Career Institute und myCareerNow',
+        'Zertifikate und Badges von Ali Rusta: Scrum.org, Digital Career Institute und myCareerNow',
     },
   },
   datenschutz: {
@@ -50,6 +50,16 @@ export const metaByPage = {
     de: {
       title: 'Datenschutz – Ali Rusta Hajiagha',
       description: 'Datenschutzerklärung der Website von Ali Rusta Hajiagha',
+    },
+  },
+  404: {
+    en: {
+      title: 'Page not found – Ali Rusta',
+      description: 'The page you are looking for does not exist.',
+    },
+    de: {
+      title: 'Seite nicht gefunden – Ali Rusta',
+      description: 'Die gesuchte Seite existiert nicht.',
     },
   },
 }

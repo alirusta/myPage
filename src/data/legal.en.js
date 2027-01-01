@@ -4,9 +4,7 @@
 export const legal = {
   bindingNote:
     'This is an English translation for convenience. Only the German version is legally binding.',
-  placeholderNote:
-    'Template: everything in [square brackets] is a placeholder and will be replaced.',
-  updated: 'Last updated: [date]',
+  updated: 'Last updated: 31.12.2026',
 
   impressum: {
     title: 'Legal notice',
@@ -19,19 +17,24 @@ export const legal = {
         blocks: [
           {
             id: 'address',
-            lines: ['[Name]', '[Street No.]', '[Postcode City]'],
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
           },
         ],
       },
       {
         id: 'contact',
         title: 'Contact',
-        blocks: [{ id: 'email', text: 'Email: [email address]' }],
+        blocks: [{ id: 'email', text: 'Email: ali_rusta@web.de' }],
       },
       {
         id: 'responsible',
         title: 'Responsible for content according to § 18 (2) MStV',
-        blocks: [{ id: 'address', lines: ['[Name]', '[Address]'] }],
+        blocks: [
+          {
+            id: 'address',
+            lines: ['Ali Rusta Hajiagha', 'Brüsseler Str. 37', '53117 Bonn'],
+          },
+        ],
       },
       {
         id: 'links',
@@ -61,10 +64,10 @@ export const legal = {
           {
             id: 'address',
             lines: [
-              '[Name]',
-              '[Street No.]',
-              '[Postcode City]',
-              'Email: [email address]',
+              'Ali Rusta Hajiagha',
+              'Brüsseler Str. 37',
+              '53117 Bonn',
+              'Email: ali_rusta@web.de',
             ],
           },
         ],
@@ -72,131 +75,95 @@ export const legal = {
       {
         id: 'hosting',
         title: '2. Hosting',
-        subsections: [
+        blocks: [
           {
-            id: 'frontend',
-            title: 'Cloudflare Pages (frontend)',
-            blocks: [
-              {
-                id: 'text',
-                text: 'The website is delivered via Cloudflare Pages, a service of [Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA]. When you open the pages, Cloudflare processes technically necessary data such as your IP address to deliver the content and protect the website from attacks. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is providing the website securely and reliably. [Add the basis for the transfer to the USA, e.g. EU-US Data Privacy Framework or standard contractual clauses.]',
-              },
-            ],
+            id: 'text',
+            text: 'This website is hosted on Cloudflare Workers, a service of Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Cloudflare processes access data and IP addresses to deliver the website and keep it secure. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is the secure and reliable delivery of the website.',
           },
           {
-            id: 'backend',
-            title: 'Render (backend)',
-            blocks: [
-              {
-                id: 'text',
-                text: 'The server that handles the contact form runs on Render, a service of [Render Services, Inc., address]. It only processes the data you submit through the form and technically necessary connection data. The legal basis is Art. 6(1)(f) GDPR. [Add server location and transfer basis.]',
-              },
-            ],
+            id: 'transfer',
+            text: 'Transfers to the USA are covered by the EU-US Data Privacy Framework, under which Cloudflare is certified, and by Standard Contractual Clauses.',
           },
           {
             id: 'logs',
-            title: 'Server log files',
-            blocks: [
-              {
-                id: 'text',
-                text: 'With every request, the hosting providers automatically collect information that your browser sends, in so-called server log files:',
-              },
-              {
-                id: 'list',
-                items: [
-                  'IP address',
-                  'date and time of the request',
-                  'page or file requested',
-                  'browser type and version, operating system',
-                  'referrer URL',
-                ],
-              },
-              {
-                id: 'purpose',
-                text: 'This data is used to run the website securely and is not combined with other data. The legal basis is Art. 6(1)(f) GDPR. The log files are deleted after [retention period].',
-              },
-            ],
+            text: 'I do not store any server logs myself. Cloudflare retains its logs according to its own retention periods.',
+          },
+          {
+            id: 'link',
+            text: 'Cloudflare privacy policy',
+            href: 'https://www.cloudflare.com/privacypolicy/',
+          },
+        ],
+      },
+      {
+        id: 'contact',
+        title: '3. Contact by email and WhatsApp',
+        blocks: [
+          {
+            id: 'text',
+            text: 'You can contact me by email (ali_rusta@web.de) or WhatsApp. I use the data you send only to handle your request. The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or pre-contractual steps, and otherwise Art. 6(1)(f) GDPR; my legitimate interest is in answering requests.',
           },
         ],
       },
       {
         id: 'contact-form',
-        title: '3. Contact form',
-        subsections: [
+        title: '4. Contact form',
+        blocks: [
           {
             id: 'data',
-            title: 'What data',
-            blocks: [
-              {
-                id: 'text',
-                text: 'When you write to me through the contact form, I process the details you enter there:',
-              },
-              {
-                id: 'list',
-                items: [
-                  'name',
-                  'email address',
-                  'subject (optional)',
-                  'message',
-                ],
-              },
-            ],
+            text: 'You can also send me a message through the contact form on this website. The form processes your name, your email address, the subject (optional) and your message. To protect the form against abuse, your IP address is also processed when you send it.',
           },
           {
             id: 'purpose',
-            title: 'Purpose and legal basis',
-            blocks: [
-              {
-                id: 'text',
-                text: 'I use the data only to answer your request. The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or pre-contractual steps, and otherwise Art. 6(1)(f) GDPR; my legitimate interest is answering requests.',
-              },
-            ],
+            text: 'I use this data only to handle your enquiry and to protect the form against spam and abuse. The legal basis is Art. 6(1)(b) GDPR if your enquiry relates to a contract or pre-contractual steps, and otherwise Art. 6(1)(f) GDPR; my legitimate interest is in answering enquiries. For abuse protection, the legal basis is Art. 6(1)(f) GDPR; my legitimate interest is in protecting the form against spam and misuse.',
           },
           {
-            id: 'processing',
-            title: 'Processing and delivery',
-            blocks: [
-              {
-                id: 'text',
-                text: 'The form sends your details to my backend on Render. From there, the message is delivered to my mailbox via the email service Resend ([Resend, Inc., address]). [Add transfer basis for Resend.] The data is not passed on to any other third parties.',
-              },
-            ],
+            id: 'delivery',
+            text: 'The form is processed by the website itself on Cloudflare Workers (see section 2) and delivered to my mailbox by email. For this I use my own email provider web.de, a service of 1&1 Mail & Media GmbH, Zweigniederlassung Karlsruhe, Brauerstraße 48, 76135 Karlsruhe, Germany.',
           },
           {
             id: 'retention',
-            title: 'Retention',
-            blocks: [
-              {
-                id: 'text',
-                text: 'I delete your request once it has been fully dealt with and no statutory retention obligations apply, at the latest after [retention period].',
-              },
-            ],
+            text: 'I delete messages sent through the form once your enquiry has been settled, unless statutory retention obligations apply.',
           },
         ],
       },
       {
         id: 'turnstile',
-        title: '4. Spam protection with Cloudflare Turnstile',
+        title: '5. Cloudflare Turnstile',
         blocks: [
           {
             id: 'text',
-            text: 'To protect the form from spam and abuse, I use Cloudflare Turnstile. Turnstile uses technical characteristics (e.g. IP address, browser data) to check whether a request comes from a human, and does not set advertising cookies for this. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is protection against automated requests. More information: [link to Cloudflare’s privacy policy].',
+            text: 'To protect the contact form against automated spam, I use Cloudflare Turnstile, a service of Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Turnstile checks whether the form is being filled in by a person and not by a bot. For this, technical data such as your IP address and information about your browser and device is processed. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is in protecting the form against spam and abuse.',
+          },
+          {
+            id: 'transfer',
+            text: 'Transfers to the USA are covered by the EU-US Data Privacy Framework, under which Cloudflare is certified, and by Standard Contractual Clauses.',
+          },
+          {
+            id: 'link',
+            text: 'Cloudflare privacy policy',
+            href: 'https://www.cloudflare.com/privacypolicy/',
           },
         ],
       },
       {
         id: 'whatsapp',
-        title: '5. WhatsApp link',
+        title: '6. WhatsApp link',
         blocks: [
           {
             id: 'text',
-            text: 'The page contains a link to WhatsApp, a service of Meta Platforms Ireland Ltd. It is a plain external link: as long as you don’t click it, no data is sent to WhatsApp or Meta. Only when you click it does WhatsApp open, and Meta’s privacy policy applies.',
+            text: 'WhatsApp is Meta’s own service and applies its own privacy policy; for users in the EU, the provider is WhatsApp Ireland Ltd. The website only contains a link, and no data is sent to WhatsApp until you click it.',
+          },
+          {
+            id: 'link',
+            text: 'WhatsApp privacy policy',
+            href: 'https://www.whatsapp.com/legal/privacy-policy-eea',
           },
         ],
       },
       {
         id: 'local-storage',
-        title: '6. Storing your language locally',
+        title: '7. Cookies, local storage and fonts',
         blocks: [
           {
             id: 'text',
@@ -204,13 +171,13 @@ export const legal = {
           },
           {
             id: 'no-tracking',
-            text: 'Apart from that, this website uses no cookies, no tracking and no analytics tools.',
+            text: 'This website uses no cookies, no analytics and no tracking. It uses the fonts on your device and loads no fonts from third-party servers. The only exception is the Cloudflare Turnstile script in the contact form (see section 5).',
           },
         ],
       },
       {
         id: 'tls',
-        title: '7. SSL/TLS encryption',
+        title: '8. SSL/TLS encryption',
         blocks: [
           {
             id: 'text',
@@ -220,7 +187,7 @@ export const legal = {
       },
       {
         id: 'rights',
-        title: '8. Your rights',
+        title: '9. Your rights',
         blocks: [
           {
             id: 'text',
@@ -239,13 +206,13 @@ export const legal = {
           },
           {
             id: 'withdraw',
-            text: 'If you have given consent to processing, you can withdraw it at any time with effect for the future (Art. 7(3) GDPR). An informal email to [email address] is enough.',
+            text: 'If you have given consent to processing, you can withdraw it at any time with effect for the future (Art. 7(3) GDPR). An informal email to ali_rusta@web.de is enough.',
           },
         ],
       },
       {
         id: 'complaint',
-        title: '9. Right to lodge a complaint with a supervisory authority',
+        title: '10. Right to lodge a complaint with a supervisory authority',
         blocks: [
           {
             id: 'text',
