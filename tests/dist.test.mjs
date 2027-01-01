@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { isAbsolute, join, relative, resolve } from 'node:path'
 
 const dist = resolve(import.meta.dirname, '../dist')
 
@@ -33,7 +33,9 @@ function resolves(page, link) {
   if (!path) return true
   const { pathname } = new URL(path, 'https://local.test/' + page)
   const file = join(dist, decodeURIComponent(pathname))
-  if (file !== dist && !file.startsWith(dist + '/')) return false
+  // Stay inside dist (relative() works with \ on Windows too)
+  const rel = relative(dist, file)
+  if (rel.startsWith('..') || isAbsolute(rel)) return false
   return (
     isFile(file) ||
     isFile(join(file, 'index.html')) ||
@@ -44,14 +46,14 @@ function resolves(page, link) {
 for (const name of ['index', 'credentials', 'impressum', 'datenschutz']) {
   const page = name + '.html'
 
-  test(page, (t) => {
+  test(page, async (t) => {
     assert.ok(
       isFile(join(dist, page)),
       page + ': missing from dist (run npm run build first)',
     )
     const html = readFileSync(join(dist, page), 'utf8')
 
-    t.test('title and meta tags', () => {
+    await t.test('title and meta tags', () => {
       assert.ok(
         html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1].trim(),
         page + ': missing or empty <title>',
@@ -67,7 +69,7 @@ for (const name of ['index', 'credentials', 'impressum', 'datenschutz']) {
       )
     })
 
-    t.test('favicons', () => {
+    await t.test('favicons', () => {
       const links = tags(html, 'link')
       const favicon = links.filter(
         (l) =>
@@ -90,7 +92,7 @@ for (const name of ['index', 'credentials', 'impressum', 'datenschutz']) {
       }
     })
 
-    t.test('internal links and assets', () => {
+    await t.test('internal links and assets', () => {
       const broken = []
       for (const attrs of tags(html, '[a-z][\\w-]*')) {
         for (const attr of ['href', 'src']) {
@@ -104,7 +106,7 @@ for (const name of ['index', 'credentials', 'impressum', 'datenschutz']) {
       assert.deepEqual(broken, [], '\n' + broken.join('\n'))
     })
 
-    t.test('no favicon.svg', () => {
+    await t.test('no favicon.svg', () => {
       assert.ok(
         !html.includes('favicon.svg'),
         page + ': still references favicon.svg',
