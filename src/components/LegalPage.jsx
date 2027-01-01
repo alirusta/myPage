@@ -62,9 +62,6 @@ function LegalDoc({ page }) {
           {legal.bindingNote}
         </p>
       )}
-      <p className={styles.placeholder} data-lit="surface">
-        {legal.placeholderNote}
-      </p>
       {doc.sections.map((section) => (
         <section key={section.id} className={styles.section}>
           <h2>{section.title}</h2>
@@ -78,6 +75,16 @@ function LegalDoc({ page }) {
         </section>
       ))}
       <p className={styles.updated}>{legal.updated}</p>
+    </>
+  )
+}
+
+function NotFound() {
+  const { ui } = useContent()
+  return (
+    <>
+      <h1>{ui.notFound}</h1>
+      <p>{ui.notFoundText}</p>
     </>
   )
 }
@@ -122,7 +129,13 @@ function LegalPage({ page }) {
       <LanguageToggle autoHide />
       <main className={styles.main}>
         <article className={styles.article}>
-          {page === 'credentials' ? <Credentials /> : <LegalDoc page={page} />}
+          {page === 'credentials' ? (
+            <Credentials />
+          ) : page === '404' ? (
+            <NotFound />
+          ) : (
+            <LegalDoc page={page} />
+          )}
         </article>
       </main>
       <LegalLinks variant="footer" current={page} />

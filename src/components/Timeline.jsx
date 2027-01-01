@@ -37,7 +37,7 @@ function Card({ entry }) {
     <>
       <h3>{entry.role}</h3>
       <p className={styles.company}>{entry.company}</p>
-      <p className={styles.text}>{entry.text}</p>
+      {entry.text && <p className={styles.text}>{entry.text}</p>}
     </>
   )
 }

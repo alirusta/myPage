@@ -176,18 +176,13 @@
   margin-top: var(--space-1);
 }
 
-/* translation note and placeholder note, quiet but clearly set apart */
-.note,
-.placeholder {
+/* translation note, quiet but clearly set apart */
+.note {
   padding: var(--space-3) var(--space-4);
   border-left: 2px solid var(--color-accent);
   border-radius: 4px;
   background: var(--color-surface);
   font-size: var(--fs-sm);
-}
-
-.placeholder {
-  border-left-color: var(--color-border);
 }
 
 .updated {

@@ -24,6 +24,8 @@ export const ui = {
   github: 'GitHub profile',
   // Header link on the legal pages, back to the onepager
   back: 'Back to site',
+  notFound: '404 – Page not found',
+  notFoundText: 'The page you are looking for does not exist or has moved.',
   // Round button on the legal pages that scrolls back up
   backToTop: 'Back to top',
 }
@@ -70,7 +72,7 @@ export const about = {
   ],
   // Path to an image (e.g. '/ali.jpg' from public/). null shows a placeholder.
   image: '/img/profile-pic.webp',
-  imageAlt: 'Portrait of Ali Rusta Hajiagha',
+  imageAlt: 'Portrait of Ali Rusta',
 }
 
 export const skills = {
@@ -140,28 +142,44 @@ export const experience = {
   // text: keep it to 1-2 lines, the timeline cards cut off the rest.
   entries: [
     {
-      id: 'company-a',
+      id: 'phoenix',
+      year: '2025',
+      period: '09/2025 – 03/2026',
+      role: 'IT Associate and Scrum Master',
+      company: 'Phönix Stellenangebote GmbH',
+      text: 'Remote',
+    },
+    {
+      id: 'career-threads',
       year: '2024',
-      period: '2024 – present',
-      role: 'Placeholder role',
-      company: 'Company A',
-      text: 'Short description of what was done there.',
+      period: '05/2024 – 08/2025',
+      role: 'IT Associate and Scrum Master',
+      company: 'Career Threads GmbH',
+      text: 'Remote',
     },
     {
-      id: 'company-b',
-      year: '2022',
-      period: '2022 – 2024',
-      role: 'Placeholder role',
-      company: 'Company B',
-      text: 'Short description of what was done there.',
+      id: 'personalburg',
+      year: '2023',
+      period: '09/2023 – 01/2024',
+      role: 'IT Associate',
+      company: 'Personalburg e.K.',
+      text: '',
     },
     {
-      id: 'course',
+      id: 'comexpo',
       year: '2021',
-      period: '2021 – 2022',
-      role: 'Web development course',
-      company: 'Placeholder',
-      text: 'Short description of the content.',
+      period: '11/2021 – 01/2022',
+      role: 'Media Designer (Digital and Print)',
+      company: 'Comexpo Werbewerk',
+      text: '',
+    },
+    {
+      id: 'megalab',
+      year: '2020',
+      period: '08/2020 – 10/2021',
+      role: 'Media Designer (Digital and Print)',
+      company: 'MEGALAB Bildkommunikation AG',
+      text: '',
     },
   ],
 }
@@ -171,50 +189,32 @@ export const portfolio = {
   title: 'Portfolio',
   projects: [
     {
-      id: 'project-one',
-      title: 'Project One',
-      text: 'Placeholder: what it is about and what I built.',
+      id: 'grand-pokedex',
+      title: 'Grand Pokédex',
+      text: 'A Pokédex in English, German and Japanese with a Team Lab and a Battle Arena powered by @pkmn/sim.',
       tags: [
         { id: 'react', label: 'React' },
-        { id: 'vite', label: 'Vite' },
+        { id: 'pkmn-sim', label: '@pkmn/sim' },
       ],
-      href: 'https://github.com/alirusta',
-      image: null,
-    },
-    {
-      id: 'project-two',
-      title: 'Project Two',
-      text: 'Placeholder: what it is about and what I built.',
-      tags: [
-        { id: 'javascript', label: 'JavaScript' },
-        { id: 'css', label: 'CSS' },
-      ],
-      href: 'https://github.com/alirusta',
-      image: null,
-    },
-    {
-      id: 'project-three',
-      title: 'Project Three',
-      text: 'Placeholder: what it is about and what I built.',
-      tags: [
-        { id: 'nodejs', label: 'Node.js' },
-        { id: 'postgresql', label: 'PostgreSQL' },
-      ],
-      href: 'https://github.com/alirusta',
-      image: null,
+      href: 'https://github.com/alirusta/pokedex',
+      demoHref: 'https://pokedex.alirusta.workers.dev',
+      image: '/img/grand-pokedex.webp',
+      imageAlt:
+        'Grand Pokédex logo beside a Poké Ball, with labels for Team Lab and Battle Arena',
     },
   ],
   linkLabel: 'View',
+  demoLabel: 'Live demo',
   previewAlt: 'Preview:',
 }
 
 export const contact = {
   label: 'Contact',
   title: 'Contact',
-  text: 'Placeholder: Got a project or a question? Just write to me.',
-  email: 'hallo@example.com',
+  text: 'Got a project or a question? Just write to me.',
+  email: 'ali_rusta@web.de',
   // Number with country code, digits only (e.g. 491701234567)
-  whatsapp: '491700000000',
+  whatsapp: '4917672693505',
   whatsappText: 'Hi Ali, I have a question about your website.',
   emailLabel: 'Send an email',
   whatsappLabel: 'WhatsApp',

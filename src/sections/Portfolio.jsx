@@ -24,25 +24,43 @@ function Portfolio() {
               <div className={styles.image} data-lit="inset" data-lit-overlay>
                 <Picture
                   src={project.image}
-                  alt={`${portfolio.previewAlt} ${project.title}`}
+                  alt={
+                    project.imageAlt ??
+                    portfolio.previewAlt + ' ' + project.title
+                  }
                 />
               </div>
-              <h3>{project.title}</h3>
-              <p>{project.text}</p>
-              <ul className={styles.tags}>
-                {project.tags.map((tag) => (
-                  <li key={tag.id}>{tag.label}</li>
-                ))}
-              </ul>
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={styles.link}
-              >
-                {portfolio.linkLabel}
-                <span className={styles.srOnly}>: {project.title}</span> ↗
-              </a>
+              <div className={styles.details}>
+                <h3>{project.title}</h3>
+                <p>{project.text}</p>
+                <ul className={styles.tags}>
+                  {project.tags.map((tag) => (
+                    <li key={tag.id}>{tag.label}</li>
+                  ))}
+                </ul>
+                <div className={styles.links}>
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.link}
+                  >
+                    {project.demoHref ? 'GitHub' : portfolio.linkLabel}
+                    <span className={styles.srOnly}>: {project.title}</span> ↗
+                  </a>
+                  {project.demoHref && (
+                    <a
+                      href={project.demoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.link}
+                    >
+                      {portfolio.demoLabel}
+                      <span className={styles.srOnly}>: {project.title}</span> ↗
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           </Reveal>
         ))}

@@ -85,6 +85,8 @@
 
 .turnstile {
   margin-top: var(--space-2);
+  /* Height of the normal Turnstile widget, reserved before it loads */
+  min-height: 65px;
 }
 
 /* Honeypot: off screen, but still in the DOM for bots */
