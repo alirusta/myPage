@@ -42,6 +42,9 @@ const pageOf = (file) => {
 
 // Adds the SEO tags (canonical, hreflang, Open Graph, JSON-LD) to each page
 // and writes robots.txt and sitemap.xml into dist, all from SITE_URL
+const escHtml = (text) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
 function seoPlugin() {
   return {
     name: 'seo',
@@ -49,10 +52,20 @@ function seoPlugin() {
       order: 'pre',
       handler(html, { filename }) {
         const page = pageOf(filename)
+        const meta = metaByPage[page]?.en
+        if (!meta) return html
+        // Title and description always come from src/data/meta.js
+        html = html
+          .replace(
+            /<title>[\s\S]*?<\/title>/,
+            `<title>${escHtml(meta.title)}</title>`,
+          )
+          .replace(
+            /<meta\s+name="description"[\s\S]*?\/>/,
+            `<meta name="description" content="${escHtml(meta.description)}" />`,
+          )
         // The 404 page is noindex and stays out of the sitemap
-        return metaByPage[page] && page !== '404'
-          ? { html, tags: seoTags(page) }
-          : html
+        return page !== '404' ? { html, tags: seoTags(page) } : html
       },
     },
     generateBundle() {
