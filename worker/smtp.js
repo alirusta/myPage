@@ -3,12 +3,12 @@ import { base64, buildMessage } from './message.js'
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
-// Minimal SMTP client for smtp.web.de on port 465 (implicit TLS).
+// Minimal SMTP client for smtp.gmail.com on port 465 (implicit TLS).
 // Port 465 is used because Workers block port 25, and implicit TLS avoids the
 // STARTTLS upgrade step. Only what sending one mail needs: EHLO, AUTH,
 // MAIL FROM, RCPT TO, DATA, QUIT.
 
-const HOST = 'smtp.web.de'
+const HOST = 'smtp.gmail.com'
 const PORT = 465
 const TIMEOUT_MS = 15000
 

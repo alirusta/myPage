@@ -1,6 +1,6 @@
 # Copy to .dev.vars for `wrangler dev`. Never commit real values.
-# In production set them with `wrangler secret put <NAME>`.
-WEBDE_SMTP_USER=ali_rusta@web.de
-WEBDE_SMTP_PASS=your-web-de-password
+# In production set them in the Cloudflare dashboard (Worker, Settings, Variables and Secrets).
+SMTP_USER=alirusta.dev@gmail.com
+SMTP_PASS=your-gmail-app-password
 # Turnstile test secret (always passes), replace with the real one
 TURNSTILE_SECRET=1x0000000000000000000000000000000AA

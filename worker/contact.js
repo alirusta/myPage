@@ -1,10 +1,10 @@
 import { contactSchema } from '../src/lib/contactSchema.js'
 
-// POST /api/contact: checks the request and mails the message to Ali via web.de.
+// POST /api/contact: checks the request and mails the message to Ali via Gmail.
 // Replies use stable codes, never sentences, because the site is bilingual.
 
 const MAX_BODY_BYTES = 10 * 1024
-const MAIL_TO = 'ali_rusta@web.de'
+const MAIL_TO = 'alirusta.dev@gmail.com'
 // Fallback limit when the rate limit binding is missing (per isolate only)
 const FALLBACK_LIMIT = 5
 const FALLBACK_WINDOW_MS = 60_000
@@ -166,12 +166,12 @@ export async function handleContact(request, env, sendMail) {
   ].join('\n')
 
   try {
-    if (!env.WEBDE_SMTP_USER || !env.WEBDE_SMTP_PASS) {
+    if (!env.SMTP_USER || !env.SMTP_PASS) {
       throw new Error('smtp_credentials_missing')
     }
     await sendMail({
-      user: env.WEBDE_SMTP_USER,
-      pass: env.WEBDE_SMTP_PASS,
+      user: env.SMTP_USER,
+      pass: env.SMTP_PASS,
       to: MAIL_TO,
       replyTo: email,
       subject: `myPage contact: ${name}`,
