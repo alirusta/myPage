@@ -1,0 +1,5 @@
+# Keep LF everywhere so Prettier checks pass on Windows CI too
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.webp binary
