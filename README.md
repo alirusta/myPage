@@ -31,9 +31,13 @@ npm run dev
 | `npm run format`       | Formats all files with Prettier                        |
 | `npm run format:check` | Checks formatting without changing files               |
 
+## Deployment
+
+Deployed from the Cloudflare dashboard (Workers Builds, connected to this repo): every push to `main` builds and deploys. `wrangler.jsonc` is the config that build reads (Worker name, `/api` routing, static assets, rate limiter), so keep it.
+
 ## Environment variables
 
-Copy `.env.example` to `.env` and adjust:
+Set in the dashboard under the `mypage` Worker, Settings, Build, build variables (for local builds: copy `.env.example` to `.env`):
 
 | Variable                  | Meaning                                                                         |
 | ------------------------- | ------------------------------------------------------------------------------- |
@@ -43,7 +47,7 @@ Copy `.env.example` to `.env` and adjust:
 
 The form posts to `/api/contact` on the same origin. The Worker in `worker/` checks origin, rate limit, honeypot, the fields (same zod schema as the form) and the Turnstile token, then sends the mail through `smtp.web.de` (port 465, TLS). Only `/api/*` runs the Worker, all other requests are served as static assets.
 
-Worker secrets, set with `wrangler secret put <NAME>` (locally in `.dev.vars`, see `.dev.vars.example`):
+Worker secrets, set in the dashboard under the `mypage` Worker, Settings, Variables and Secrets, type Secret (locally in `.dev.vars`, see `.dev.vars.example`):
 
 | Secret             | Meaning                                   |
 | ------------------ | ----------------------------------------- |
@@ -51,7 +55,7 @@ Worker secrets, set with `wrangler secret put <NAME>` (locally in `.dev.vars`, s
 | `WEBDE_SMTP_PASS`  | web.de password or app password           |
 | `TURNSTILE_SECRET` | Turnstile secret key for the server check |
 
-For local development run `npx wrangler dev` and `npm run dev`; Vite forwards `/api` to port 8787.
+Optional, to test the form locally: `npx wrangler dev` and `npm run dev`; Vite forwards `/api` to port 8787.
 
 ## Folder structure
 
