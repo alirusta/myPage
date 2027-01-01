@@ -18,7 +18,7 @@ import styles from './Timeline.module.css'
 /**
  * @param {object} props
  * @param {React.ReactNode} props.heading section heading, sits before the first stop
- * @param {{ id: string, year: string, period: string, role: string, company: string, text: string }[]} props.entries
+ * @param {{ id: string, year: string, period: string, role: string, company: string, text: string, education?: string }[]} props.entries
  */
 function Timeline({ heading, entries }) {
   const horizontal = useHorizontal()
@@ -31,10 +31,15 @@ function Timeline({ heading, entries }) {
   )
 }
 
+// Education stops have a hollow dot
+const dotClass = (base, entry) =>
+  entry.education ? `${base} ${styles.hollow}` : base
+
 // Card content, the same in all modes
 function Card({ entry }) {
   return (
     <>
+      {entry.education && <p className={styles.education}>{entry.education}</p>}
       <h3>{entry.role}</h3>
       <p className={styles.company}>{entry.company}</p>
       {entry.text && <p className={styles.text}>{entry.text}</p>}
@@ -139,7 +144,10 @@ function MetroStop({ entry, index, u, start, span }) {
       >
         {entry.year}
       </motion.span>
-      <motion.span className={styles.dot} style={{ scale: dot }} />
+      <motion.span
+        className={dotClass(styles.dot, entry)}
+        style={{ scale: dot }}
+      />
       <motion.p className={styles.period} style={{ opacity: label }}>
         {entry.period}
       </motion.p>
@@ -166,12 +174,39 @@ function MetroStop({ entry, index, u, start, span }) {
 
 // --- Vertical --------------------------------------------------------------
 
+// Center of the last dot, measured from the top of the vertical track
+function lastDotCenter(track) {
+  const dots = track.querySelectorAll(`.${styles.vdot}`)
+  const last = dots[dots.length - 1]
+  if (!last) return 0
+  const dot = getComputedStyle(last)
+  return (
+    last.parentElement.getBoundingClientRect().top -
+    track.getBoundingClientRect().top +
+    parseFloat(dot.top) +
+    parseFloat(dot.height) / 2
+  )
+}
+
 function VerticalTimeline({ heading, entries, still }) {
+  const staticRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const track = staticRef.current
+    if (!track) return
+    const measure = () =>
+      track.style.setProperty('--line-end', `${lastDotCenter(track)}px`)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(track)
+    return () => observer.disconnect()
+  }, [still, entries.length])
+
   return (
     <div>
       {heading}
       {still ? (
-        <div className={styles.vtrack}>
+        <div ref={staticRef} className={styles.vtrack}>
           <span className={styles.vrail} aria-hidden="true" />
           <ol className={styles.vlist}>
             {entries.map((entry) => (
@@ -179,7 +214,7 @@ function VerticalTimeline({ heading, entries, still }) {
                 <span className={styles.year} aria-hidden="true">
                   {entry.year}
                 </span>
-                <span className={styles.vdot} />
+                <span className={dotClass(styles.vdot, entry)} />
                 <span className={styles.vstem} aria-hidden="true" />
                 <div className={styles.card} data-lit="surface">
                   <p className={styles.period}>{entry.period}</p>
@@ -199,19 +234,26 @@ function VerticalTimeline({ heading, entries, still }) {
 function AnimatedVerticalList({ entries }) {
   const listRef = useRef(null)
   // height: track height in px, stops: each dot's position as a share of it
-  const [size, setSize] = useState({ height: 1, stops: entries.map(() => 0) })
+  const [size, setSize] = useState({
+    height: 1,
+    end: 0,
+    stops: entries.map(() => 0),
+  })
 
   useLayoutEffect(() => {
     const list = listRef.current
     const measure = () => {
       const height = Math.max(1, list.offsetHeight)
+      const end = lastDotCenter(list)
       const stops = [...list.querySelectorAll('li')].map(
         (li) => (li.offsetTop + 18) / height,
       )
       setSize((prev) =>
-        prev.height === height && prev.stops.join() === stops.join()
+        prev.height === height &&
+        prev.end === end &&
+        prev.stops.join() === stops.join()
           ? prev
-          : { height, stops },
+          : { height, end, stops },
       )
     }
     measure()
@@ -225,14 +267,28 @@ function AnimatedVerticalList({ entries }) {
     target: listRef,
     offset: ['start 0.75', 'end 0.75'],
   })
-  const tipY = useTransform(p, [0, 1], [0, size.height])
+  // Leave enough scroll for the last card to appear completely
+  const progress = useTransform(p, (v) =>
+    size.end ? v * Math.max(1, size.end / size.height + 0.12) : v,
+  )
+  // Stop drawing at the last dot
+  const tipY = useTransform(progress, (v) =>
+    Math.min(v * size.height, size.end),
+  )
+  const fillY = useTransform(progress, (v) =>
+    size.end ? Math.min((v * size.height) / size.end, 1) : 0,
+  )
 
   return (
-    <div ref={listRef} className={styles.vtrack}>
+    <div
+      ref={listRef}
+      className={styles.vtrack}
+      style={{ '--line-end': size.end ? `${size.end}px` : undefined }}
+    >
       <span className={styles.vrail} aria-hidden="true" />
       <motion.span
         className={styles.vfill}
-        style={{ scaleY: p }}
+        style={{ scaleY: fillY }}
         aria-hidden="true"
       />
       <motion.span
@@ -245,7 +301,7 @@ function AnimatedVerticalList({ entries }) {
           <VerticalStop
             key={entry.id}
             entry={entry}
-            p={p}
+            p={progress}
             start={size.stops[i] ?? 0}
           />
         ))}
@@ -274,7 +330,10 @@ function VerticalStop({ entry, p, start }) {
       >
         {entry.year}
       </motion.span>
-      <motion.span className={styles.vdot} style={{ scale: dot }} />
+      <motion.span
+        className={dotClass(styles.vdot, entry)}
+        style={{ scale: dot }}
+      />
       <motion.span
         className={styles.vstem}
         style={{ scaleX: stem }}

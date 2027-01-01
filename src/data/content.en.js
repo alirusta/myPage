@@ -136,6 +136,15 @@ export const experience = {
   // text: keep it to 1-2 lines, the timeline cards cut off the rest.
   entries: [
     {
+      id: 'mycareernow',
+      year: '2026',
+      period: '04/2026 – 09/2026',
+      role: 'Advanced Agile Management Professional (scrum.org certifications)',
+      company: 'mycareerNow GmbH',
+      text: 'Remote',
+      education: 'Education',
+    },
+    {
       id: 'phoenix',
       year: '2025',
       period: '09/2025 – 03/2026',
@@ -158,6 +167,15 @@ export const experience = {
       role: 'IT Associate',
       company: 'Personalburg e.K.',
       text: '',
+    },
+    {
+      id: 'dci',
+      year: '2022',
+      period: '06/2022 – 08/2023',
+      role: 'Web and Software Developer (Fullstack) – further training',
+      company: 'DCI – Digital Career Institute',
+      text: 'Remote · Completed',
+      education: 'Education',
     },
     {
       id: 'comexpo',

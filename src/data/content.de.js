@@ -135,6 +135,15 @@ export const experience = {
   // text: keep it to 1-2 lines, the timeline cards cut off the rest.
   entries: [
     {
+      id: 'mycareernow',
+      year: '2026',
+      period: '04/2026 – 09/2026',
+      role: 'Advanced Agile Management Professional (Zertifizierungen von scrum.org)',
+      company: 'mycareerNow GmbH',
+      text: 'Remote',
+      education: 'Weiterbildung',
+    },
+    {
       id: 'phoenix',
       year: '2025',
       period: '09/2025 – 03/2026',
@@ -157,6 +166,15 @@ export const experience = {
       role: 'IT-Mitarbeiter',
       company: 'Personalburg e.K.',
       text: '',
+    },
+    {
+      id: 'dci',
+      year: '2022',
+      period: '06/2022 – 08/2023',
+      role: 'Weiterbildung Web- und Softwareentwickler/-in (Fullstack)',
+      company: 'DCI – Digital Career Institute',
+      text: 'Remote · Abgeschlossen',
+      education: 'Weiterbildung',
     },
     {
       id: 'comexpo',
