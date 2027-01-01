@@ -87,6 +87,12 @@ function ContactForm() {
   const turnstileToken =
     turnstileState.lang === lang ? turnstileState.token : ''
   const setTurnstileToken = (token) => setTurnstileState({ token, lang })
+  // The hidden widget still takes up width, so it stays out of the flow until
+  // Cloudflare actually shows it
+  const [challenge, setChallenge] = useState({ lang, visible: false })
+  const turnstileVisible = challenge.lang === lang && challenge.visible
+  const setTurnstileVisible = (visible) => setChallenge({ lang, visible })
+  if (challenge.lang !== lang) setChallenge({ lang, visible: false })
   const [values, setValues] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState({})
@@ -317,25 +323,6 @@ function ContactForm() {
         </label>
       </div>
 
-      {/* The box keeps its height before the widget loads, so nothing shifts */}
-      {Turnstile && (
-        <div className={styles.turnstile}>
-          {nearForm && (
-            <Suspense fallback={null}>
-              <Turnstile
-                ref={turnstileRef}
-                siteKey={TURNSTILE_KEY}
-                // language: the widget renders again when the language changes
-                options={{ theme: 'dark', size: 'flexible', language: lang }}
-                onSuccess={setTurnstileToken}
-                onExpire={() => setTurnstileToken('')}
-                onError={() => setTurnstileToken('')}
-              />
-            </Suspense>
-          )}
-        </div>
-      )}
-
       <div className={styles.footer}>
         <button
           type="submit"
@@ -345,7 +332,35 @@ function ContactForm() {
         >
           {sending ? text.sending : text.submit}
         </button>
-        <div className={styles.status}>
+        {Turnstile && (
+          <div
+            className={styles.turnstile}
+            data-visible={turnstileVisible || undefined}
+          >
+            {nearForm && (
+              <Suspense fallback={null}>
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={TURNSTILE_KEY}
+                  // language: the widget renders again when the language changes
+                  options={{
+                    appearance: 'interaction-only',
+                    theme: 'dark',
+                    size: 'normal',
+                    language: lang,
+                  }}
+                  // Keep the hidden widget out of the row until interaction is needed
+                  onBeforeInteractive={() => setTurnstileVisible(true)}
+                  onAfterInteractive={() => setTurnstileVisible(false)}
+                  onSuccess={setTurnstileToken}
+                  onExpire={() => setTurnstileToken('')}
+                  onError={() => setTurnstileToken('')}
+                />
+              </Suspense>
+            )}
+          </div>
+        )}
+        <div className={styles.status} data-reserve={text.errorTurnstile}>
           {status === 'success' && (
             <p role="status" className={styles.success}>
               {text.success}
