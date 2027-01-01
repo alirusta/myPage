@@ -8,14 +8,14 @@ import Contact from './Contact.jsx'
 // List of sections, Page builds the page and the navigation from it.
 // Order here = order on the page. `key` is the entry in the content files that
 // holds the section's label, so the label follows the current language.
-// The ids stay the same in both languages, so links like /#kontakt keep working.
+// The ids stay the same in both languages, so links like /#contact keep working.
 // `wide`: in horizontal mode the section can be wider than one stage (the
 // timeline grows with its entries).
 export const sections = [
   { id: 'intro', key: 'hero', Component: Hero },
-  { id: 'ueber-mich', key: 'about', Component: About },
+  { id: 'about', key: 'about', Component: About },
   { id: 'skills', key: 'skills', Component: Skills },
-  { id: 'erfahrung', key: 'experience', Component: Experience, wide: true },
+  { id: 'experience', key: 'experience', Component: Experience, wide: true },
   { id: 'portfolio', key: 'portfolio', Component: Portfolio },
-  { id: 'kontakt', key: 'contact', Component: Contact },
+  { id: 'contact', key: 'contact', Component: Contact },
 ]

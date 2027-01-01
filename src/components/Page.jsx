@@ -195,7 +195,7 @@ function Page() {
     }
   }, [updateActive])
 
-  // Hash change on the same page, e.g. typing /#kontakt directly.
+  // Hash change on the same page, e.g. typing /#contact directly.
   // The browser would jump to the section itself, but horizontal it sits
   // off to the side in the track, so we take over with goTo
   useEffect(() => {
