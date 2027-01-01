@@ -141,7 +141,7 @@ export const experience = {
       period: '04/2026 – 09/2026',
       role: 'Advanced Agile Management Professional (scrum.org certifications)',
       company: 'mycareerNow GmbH',
-      text: 'Remote',
+      text: 'Remote · Completed',
       education: 'Education',
     },
     {
@@ -172,7 +172,7 @@ export const experience = {
       id: 'dci',
       year: '2022',
       period: '06/2022 – 08/2023',
-      role: 'Web and Software Developer (Fullstack) – further training',
+      role: 'Web and Software Developer (Fullstack)',
       company: 'DCI – Digital Career Institute',
       text: 'Remote · Completed',
       education: 'Education',
