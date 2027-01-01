@@ -222,7 +222,7 @@ export const contact = {
   label: 'Kontakt',
   title: 'Kontakt',
   text: 'Lass uns zusammen etwas spannendes bauen!',
-  email: 'ali_rusta@web.de',
+  email: 'alirusta.dev@gmail.com',
   // Number with country code, digits only (e.g. 491701234567)
   whatsapp: '4917672693505',
   whatsappText: 'Hallo Ali, ich habe eine Frage zu deiner Webseite.',

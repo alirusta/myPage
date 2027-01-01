@@ -1,6 +1,6 @@
 # myPage
 
-Ali's personal website, built with **React** (JavaScript) and **Vite**. A onepager with the sections Intro, About, Skills, Experience, Portfolio and Contact, plus a contact form that sends through the site's own Cloudflare Worker via web.de SMTP. English by default, with a toggle for German.
+Ali's personal website, built with **React** (JavaScript) and **Vite**. A onepager with the sections Intro, About, Skills, Experience, Portfolio and Contact, plus a contact form that sends through the site's own Cloudflare Worker via Gmail SMTP. English by default, with a toggle for German.
 
 ## Stack
 
@@ -45,14 +45,14 @@ Set in the dashboard under the `mypage` Worker, Settings, Build, build variables
 
 ## Contact form
 
-The form posts to `/api/contact` on the same origin. The Worker in `worker/` checks origin, rate limit, honeypot, the fields (same zod schema as the form) and the Turnstile token, then sends the mail through `smtp.web.de` (port 465, TLS). Only `/api/*` runs the Worker, all other requests are served as static assets.
+The form posts to `/api/contact` on the same origin. The Worker in `worker/` checks origin, rate limit, honeypot, the fields (same zod schema as the form) and the Turnstile token, then sends the mail through `smtp.gmail.com` (port 465, TLS). Only `/api/*` runs the Worker, all other requests are served as static assets.
 
 Worker secrets, set in the dashboard under the `mypage` Worker, Settings, Variables and Secrets, type Secret (locally in `.dev.vars`, see `.dev.vars.example`):
 
 | Secret             | Meaning                                   |
 | ------------------ | ----------------------------------------- |
-| `WEBDE_SMTP_USER`  | web.de address, ali_rusta@web.de          |
-| `WEBDE_SMTP_PASS`  | web.de password or app password           |
+| `SMTP_USER`        | Gmail address, alirusta.dev@gmail.com     |
+| `SMTP_PASS`        | Gmail app password (16 characters)        |
 | `TURNSTILE_SECRET` | Turnstile secret key for the server check |
 
 Optional, to test the form locally: `npx wrangler dev` and `npm run dev`; Vite forwards `/api` to port 8787.

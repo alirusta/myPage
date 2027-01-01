@@ -4,7 +4,7 @@
 export const legal = {
   bindingNote:
     'This is an English translation for convenience. Only the German version is legally binding.',
-  updated: 'Last updated: 31.12.2026',
+  updated: 'Last updated: 01.01.2027',
 
   impressum: {
     title: 'Legal notice',
@@ -24,7 +24,7 @@ export const legal = {
       {
         id: 'contact',
         title: 'Contact',
-        blocks: [{ id: 'email', text: 'Email: ali_rusta@web.de' }],
+        blocks: [{ id: 'email', text: 'Email: alirusta.dev@gmail.com' }],
       },
       {
         id: 'responsible',
@@ -67,7 +67,7 @@ export const legal = {
               'Ali Rusta Hajiagha',
               'Brüsseler Str. 37',
               '53117 Bonn',
-              'Email: ali_rusta@web.de',
+              'Email: alirusta.dev@gmail.com',
             ],
           },
         ],
@@ -101,7 +101,7 @@ export const legal = {
         blocks: [
           {
             id: 'text',
-            text: 'You can contact me by email (ali_rusta@web.de) or WhatsApp. I use the data you send only to handle your request. The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or pre-contractual steps, and otherwise Art. 6(1)(f) GDPR; my legitimate interest is in answering requests.',
+            text: 'You can contact me by email (alirusta.dev@gmail.com) or WhatsApp. I use the data you send only to handle your request. The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or pre-contractual steps, and otherwise Art. 6(1)(f) GDPR; my legitimate interest is in answering requests.',
           },
         ],
       },
@@ -119,7 +119,7 @@ export const legal = {
           },
           {
             id: 'delivery',
-            text: 'The form is processed by the website itself on Cloudflare Workers (see section 2) and delivered to my mailbox by email. For this I use my own email provider web.de, a service of 1&1 Mail & Media GmbH, Zweigniederlassung Karlsruhe, Brauerstraße 48, 76135 Karlsruhe, Germany.',
+            text: 'The form is processed by the website itself on Cloudflare Workers (see section 2) and delivered to my mailbox by email. For this I use Gmail, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may process data in the USA; Google LLC is certified under the EU-US Data Privacy Framework, on the basis of the European Commission’s adequacy decision (Art. 45 GDPR).',
           },
           {
             id: 'retention',
@@ -206,7 +206,7 @@ export const legal = {
           },
           {
             id: 'withdraw',
-            text: 'If you have given consent to processing, you can withdraw it at any time with effect for the future (Art. 7(3) GDPR). An informal email to ali_rusta@web.de is enough.',
+            text: 'If you have given consent to processing, you can withdraw it at any time with effect for the future (Art. 7(3) GDPR). An informal email to alirusta.dev@gmail.com is enough.',
           },
         ],
       },

@@ -47,8 +47,8 @@ function post(body, headers = {}) {
 
 const env = () => ({
   TURNSTILE_SECRET: 'secret',
-  WEBDE_SMTP_USER: 'ali_rusta@web.de',
-  WEBDE_SMTP_PASS: 'pw',
+  SMTP_USER: 'alirusta.dev@gmail.com',
+  SMTP_PASS: 'pw',
 })
 
 async function call(body, headers, e = env()) {
@@ -63,7 +63,7 @@ test('valid message is sent with reply-to and subject', async () => {
   assert.equal(sent.length, 1)
   assert.equal(sent[0].replyTo, 'joerg@example.com')
   assert.equal(sent[0].subject, "myPage contact: Jörg-Peter O'Neil")
-  assert.equal(sent[0].to, 'ali_rusta@web.de')
+  assert.equal(sent[0].to, 'alirusta.dev@gmail.com')
   assert.match(sent[0].text, /Subject: Hello/)
 })
 
@@ -158,7 +158,7 @@ test('mail failure returns 502 without details', async () => {
   const res = await handleContact(post(valid), env(), failing)
   assert.equal(res.status, 502)
   assert.deepEqual(await res.json(), { error: 'mail_failed' })
-  const noCreds = await call(valid, {}, { ...env(), WEBDE_SMTP_PASS: '' })
+  const noCreds = await call(valid, {}, { ...env(), SMTP_PASS: '' })
   assert.equal(noCreds.status, 502)
 })
 
@@ -172,8 +172,8 @@ test('oversized or broken body', async () => {
 
 test('mail headers encode non-ASCII names and keep ASCII plain', () => {
   const mail = buildMessage({
-    from: 'ali_rusta@web.de',
-    to: 'ali_rusta@web.de',
+    from: 'alirusta.dev@gmail.com',
+    to: 'alirusta.dev@gmail.com',
     replyTo: 'joerg@example.com',
     subject: 'myPage contact: Jörg',
     text: 'Hallo\nWelt',

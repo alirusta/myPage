@@ -9,7 +9,7 @@
 export const legal = {
   // Only shown in translations
   bindingNote: null,
-  updated: 'Stand: 31.12.2026',
+  updated: 'Stand: 01.01.2027',
 
   impressum: {
     title: 'Impressum',
@@ -27,7 +27,7 @@ export const legal = {
       {
         id: 'contact',
         title: 'Kontakt',
-        blocks: [{ id: 'email', text: 'E-Mail: ali_rusta@web.de' }],
+        blocks: [{ id: 'email', text: 'E-Mail: alirusta.dev@gmail.com' }],
       },
       {
         id: 'responsible',
@@ -69,7 +69,7 @@ export const legal = {
               'Ali Rusta Hajiagha',
               'Brüsseler Str. 37',
               '53117 Bonn',
-              'E-Mail: ali_rusta@web.de',
+              'E-Mail: alirusta.dev@gmail.com',
             ],
           },
         ],
@@ -103,7 +103,7 @@ export const legal = {
         blocks: [
           {
             id: 'text',
-            text: 'Sie können mich per E-Mail (ali_rusta@web.de) oder WhatsApp kontaktieren. Ich verwende die Daten, die Sie mir senden, ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen.',
+            text: 'Sie können mich per E-Mail (alirusta.dev@gmail.com) oder WhatsApp kontaktieren. Ich verwende die Daten, die Sie mir senden, ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung von Anfragen.',
           },
         ],
       },
@@ -121,7 +121,7 @@ export const legal = {
           },
           {
             id: 'delivery',
-            text: 'Das Formular wird von der Website selbst auf Cloudflare Workers verarbeitet (siehe Abschnitt 2) und mir per E-Mail in mein Postfach zugestellt. Hierfür nutze ich meinen eigenen E-Mail-Anbieter web.de, einen Dienst der 1&1 Mail & Media GmbH, Zweigniederlassung Karlsruhe, Brauerstraße 48, 76135 Karlsruhe.',
+            text: 'Das Formular wird von der Website selbst auf Cloudflare Workers verarbeitet (siehe Abschnitt 2) und mir per E-Mail in mein Postfach zugestellt. Hierfür nutze ich Gmail, einen Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann Daten in den USA verarbeiten; Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert, Grundlage ist der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).',
           },
           {
             id: 'retention',
@@ -208,7 +208,7 @@ export const legal = {
           },
           {
             id: 'withdraw',
-            text: 'Haben Sie in eine Verarbeitung eingewilligt, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an ali_rusta@web.de genügt.',
+            text: 'Haben Sie in eine Verarbeitung eingewilligt, können Sie diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an alirusta.dev@gmail.com genügt.',
           },
         ],
       },
