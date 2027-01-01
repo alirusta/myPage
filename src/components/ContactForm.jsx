@@ -93,6 +93,13 @@ function ContactForm() {
   const turnstileVisible = challenge.lang === lang && challenge.visible
   const setTurnstileVisible = (visible) => setChallenge({ lang, visible })
   if (challenge.lang !== lang) setChallenge({ lang, visible: false })
+  // Keep the same size for the lifetime of the form so resizing doesn't reset it
+  const [turnstileSize] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(max-width: 359px)').matches
+      ? 'compact'
+      : 'normal',
+  )
   const [values, setValues] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState({})
@@ -335,6 +342,7 @@ function ContactForm() {
         {Turnstile && (
           <div
             className={styles.turnstile}
+            data-size={turnstileSize}
             data-visible={turnstileVisible || undefined}
           >
             {nearForm && (
@@ -346,13 +354,18 @@ function ContactForm() {
                   options={{
                     appearance: 'interaction-only',
                     theme: 'dark',
-                    size: 'normal',
+                    size: turnstileSize,
                     language: lang,
                   }}
                   // Keep the hidden widget out of the row until interaction is needed
                   onBeforeInteractive={() => setTurnstileVisible(true)}
                   onAfterInteractive={() => setTurnstileVisible(false)}
-                  onSuccess={setTurnstileToken}
+                  onSuccess={(token) => {
+                    setTurnstileToken(token)
+                    setFormError((prev) =>
+                      prev === 'errorTurnstile' ? '' : prev,
+                    )
+                  }}
                   onExpire={() => setTurnstileToken('')}
                   onError={() => setTurnstileToken('')}
                 />

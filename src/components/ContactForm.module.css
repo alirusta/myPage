@@ -95,6 +95,11 @@
   position: static;
 }
 
+.turnstile[data-size='compact'] {
+  flex-basis: 150px;
+  width: 150px;
+}
+
 /* Honeypot: off screen, but still in the DOM for bots */
 .trap {
   position: absolute;
@@ -203,5 +208,10 @@
 @media (max-width: 420px) {
   .form {
     padding-inline: var(--space-4);
+  }
+
+  /* The widget wraps below Send, so line it up with the fields */
+  .turnstile[data-visible] {
+    margin-left: 0;
   }
 }
