@@ -96,7 +96,7 @@ export const skills = {
       name: 'Design',
       items: [
         { id: 'adobe-cc', label: 'Adobe CC' },
-        { id: 'ui-ux', label: 'UI/UX Design' },
+        { id: 'ui-ux', label: 'UI / UX Design' },
         { id: 'typography', label: 'Typography' },
         { id: 'cd', label: 'Corporate Design' },
       ],
@@ -119,11 +119,10 @@ export const skills = {
       name: 'Tools',
       items: [
         { id: 'git-github', label: 'Git & GitHub' },
-        { id: 'cicd', label: 'CI/CD' },
+        { id: 'cicd', label: 'CI / CD' },
         { id: 'eslint', label: 'ESLint' },
-        { id: 'prettier', label: 'Prettier' },
+        { id: 'grokcursor', label: 'Grok / Cursor' },
         { id: 'jira', label: 'Jira' },
-        { id: 'postman', label: 'Postman' },
       ],
     },
   ],
