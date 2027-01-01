@@ -49,9 +49,9 @@ function Hero() {
           {hero.primaryCta}
         </Button>
         <Button
-          href="#kontakt"
+          href="#contact"
           variant="ghost"
-          onClick={jump('kontakt')}
+          onClick={jump('contact')}
           data-lit="surface"
         >
           {hero.secondaryCta}
