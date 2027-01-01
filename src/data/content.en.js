@@ -123,7 +123,7 @@ export const skills = {
         { id: 'eslint', label: 'ESLint' },
         { id: 'prettier', label: 'Prettier' },
         { id: 'jira', label: 'Jira' },
-        { id: 'postman', label: 'Postman' }
+        { id: 'postman', label: 'Postman' },
       ],
     },
   ],
