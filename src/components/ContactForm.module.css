@@ -84,9 +84,20 @@
 }
 
 .turnstile {
-  margin-top: var(--space-2);
-  /* Height of the normal Turnstile widget, reserved before it loads */
-  min-height: 65px;
+  position: absolute;
+  right: 0;
+  flex: 0 0 300px;
+  width: 300px;
+  margin-left: auto;
+}
+
+.turnstile[data-visible] {
+  position: static;
+}
+
+.turnstile[data-size='compact'] {
+  flex-basis: 150px;
+  width: 150px;
 }
 
 /* Honeypot: off screen, but still in the DOM for bots */
@@ -102,8 +113,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  position: relative;
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-2);
 }
 
 .submit {
@@ -130,9 +141,21 @@
 }
 
 .status {
-  flex: 1 1 12rem;
+  display: grid;
+  flex: 0 0 100%;
   min-width: 0;
   font-size: var(--fs-sm);
+}
+
+/* Reserve the security message's space so showing it doesn't move anything */
+.status::before {
+  content: attr(data-reserve);
+  visibility: hidden;
+}
+
+.status::before,
+.status > * {
+  grid-area: 1 / 1;
 }
 
 .success {
@@ -178,5 +201,17 @@
 
   .field textarea {
     height: 3.25rem;
+  }
+}
+
+/* Give the 300px widget room on small phones without widening the form */
+@media (max-width: 420px) {
+  .form {
+    padding-inline: var(--space-4);
+  }
+
+  /* The widget wraps below Send, so line it up with the fields */
+  .turnstile[data-visible] {
+    margin-left: 0;
   }
 }
