@@ -88,7 +88,6 @@ export const skills = {
         { id: 'nextjs', label: 'Next.js' },
         { id: 'javascript', label: 'JavaScript' },
         { id: 'typescript', label: 'TypeScript' },
-        { id: 'html-css', label: 'HTML & CSS' },
         { id: 'motion', label: 'Motion' },
       ],
     },
@@ -100,8 +99,6 @@ export const skills = {
         { id: 'ui-ux', label: 'UI/UX Design' },
         { id: 'typography', label: 'Typography' },
         { id: 'cd', label: 'Corporate Design' },
-        { id: 'photography', label: 'Photography' },
-        { id: 'print-digital', label: 'Print & Digital' },
       ],
     },
     {
@@ -125,7 +122,8 @@ export const skills = {
         { id: 'cicd', label: 'CI/CD' },
         { id: 'eslint', label: 'ESLint' },
         { id: 'prettier', label: 'Prettier' },
-        { id: 'postman', label: 'Postman' },
+        { id: 'jira', label: 'Jira' },
+        { id: 'postman', label: 'Postman' }
       ],
     },
   ],
